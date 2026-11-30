@@ -34,12 +34,17 @@ export async function GET(request) {
       );
     }
 
-    if (verification.expiresAt < new Date()) {
-      return NextResponse.json(
-        { error: 'This verification link has expired. Please request a new one.' },
-        { status: 400 }
-      );
-    }
+   // REPLACE WITH:
+if (verification.expiresAt < new Date()) {
+  return NextResponse.json(
+    { 
+      error: 'This verification link has expired. Please request a new one.',
+      email: verification.user.email,  // ← ADD: email for frontend
+      expired: true                     // ← ADD: flag for frontend
+    },
+    { status: 400 }
+  );
+}
 
     // Mark verified
     await prisma.$transaction([

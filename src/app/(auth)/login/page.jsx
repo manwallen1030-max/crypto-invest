@@ -356,12 +356,17 @@ export default function LoginPage() {
                   <span style={{ fontSize: 13, color: '#5a5a78' }}>Remember me</span>
                 </label>
 
-                <Link href="/forgot-password" style={{
+                              <Link href="/forgot-password" style={{
                   fontSize: 13, color: '#c9a84c', textDecoration: 'none', fontWeight: 600,
                 }}>
                   Forgot password?
                 </Link>
-              </div>
+                                <Link href="/resend-verification" style={{
+                  fontSize: 13, color: '#c9a84c', textDecoration: 'none', fontWeight: 600, marginLeft: 12,
+                }}>
+                  Didn't verify email?
+                </Link>
+                </div>
 
               {/* Submit */}
               <div className="form-field">
