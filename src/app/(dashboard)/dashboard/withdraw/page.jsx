@@ -97,7 +97,7 @@ export default function WithdrawOverviewPage() {
         />
         <QuickLink
           href="/dashboard/withdraw/history" label="Withdrawal History" desc="Track every withdrawal"
-          icon="fas fa-clock-rotate-left" color="#c9a84c" badge={badges.WITHDRAWAL}
+          icon="fas fa-clock-rotate-left" color="var(--accent-primary)" badge={badges.WITHDRAWAL}
         />
       </QuickLinkGrid>
     </div>

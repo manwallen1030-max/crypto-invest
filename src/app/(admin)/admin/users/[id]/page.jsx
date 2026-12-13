@@ -15,7 +15,7 @@ const STATUS_META = {
 };
 
 const KYC_META = {
-  NOT_SUBMITTED:       { label: 'Not Submitted',  color: '#5a5a78' },
+  NOT_SUBMITTED:       { label: 'Not Submitted',  color: 'var(--text-muted)' },
   PENDING:              { label: 'Pending Review', color: '#eab308' },
   APPROVED:              { label: 'Verified',        color: '#22c55e' },
   REJECTED:               { label: 'Rejected',          color: '#ef4444' },
@@ -25,11 +25,11 @@ const KYC_META = {
 function StatCard({ label, value, color }) {
   return (
     <div style={{
-      background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.06)',
+      background: 'var(--fill-1)', border: '1px solid var(--border-subtle)',
       borderRadius: 12, padding: '14px 16px',
     }}>
-      <div style={{ fontSize: 10.5, color: '#5a5a78', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: 4 }}>{label}</div>
-      <div style={{ fontSize: 17, fontWeight: 800, color: color || '#f0f0fa' }}>{value}</div>
+      <div style={{ fontSize: 10.5, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: 4 }}>{label}</div>
+      <div style={{ fontSize: 17, fontWeight: 800, color: color || 'var(--text-primary)' }}>{value}</div>
     </div>
   );
 }
@@ -41,7 +41,7 @@ function Toggle({ checked, onChange, disabled }) {
       disabled={disabled}
       style={{
         width: 40, height: 22, borderRadius: 100, border: 'none', cursor: disabled ? 'not-allowed' : 'pointer',
-        background: checked ? 'linear-gradient(135deg, #c9a84c, #a8722a)' : 'rgba(255,255,255,0.1)',
+        background: checked ? 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))' : 'var(--border-strong)',
         position: 'relative', transition: 'background 0.2s ease', flexShrink: 0,
       }}
     >
@@ -147,7 +147,7 @@ export default function AdminUserDetailPage() {
   if (loading) {
     return (
       <div style={{ display: 'flex', justifyContent: 'center', padding: '80px 0' }}>
-        <i className="fas fa-spinner fa-spin" style={{ color: '#c9a84c', fontSize: 20 }}></i>
+        <i className="fas fa-spinner fa-spin" style={{ color: 'var(--accent-primary)', fontSize: 20 }}></i>
       </div>
     );
   }
@@ -160,7 +160,7 @@ export default function AdminUserDetailPage() {
         onClick={() => router.push('/admin/users')}
         style={{
           display: 'flex', alignItems: 'center', gap: 8, background: 'none', border: 'none',
-          color: '#9898b8', fontSize: 13, cursor: 'pointer', marginBottom: 18, padding: 0,
+          color: 'var(--text-secondary)', fontSize: 13, cursor: 'pointer', marginBottom: 18, padding: 0,
         }}
       >
         <i className="fas fa-arrow-left" style={{ fontSize: 11 }}></i> Back to users
@@ -170,7 +170,7 @@ export default function AdminUserDetailPage() {
       <div className="detail-section" style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 24, flexWrap: 'wrap' }}>
         <div style={{
           width: 60, height: 60, borderRadius: '50%', overflow: 'hidden', flexShrink: 0,
-          background: user.avatarUrl ? 'transparent' : 'linear-gradient(135deg, #c9a84c, #a8722a)',
+          background: user.avatarUrl ? 'transparent' : 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           fontSize: 20, fontWeight: 700, color: '#0a0a0f',
         }}>
@@ -182,20 +182,20 @@ export default function AdminUserDetailPage() {
           )}
         </div>
         <div style={{ flex: 1, minWidth: 200 }}>
-          <div style={{ fontSize: 20, fontWeight: 800, color: '#f0f0fa' }}>{user.firstName} {user.lastName}</div>
-          <div style={{ fontSize: 13, color: '#5a5a78' }}>{user.email}</div>
+          <div style={{ fontSize: 20, fontWeight: 800, color: 'var(--text-primary)' }}>{user.firstName} {user.lastName}</div>
+          <div style={{ fontSize: 13, color: 'var(--text-muted)' }}>{user.email}</div>
         </div>
         <div style={{ display: 'flex', gap: 8 }}>
           <span style={{
             fontSize: 11, fontWeight: 700, color: STATUS_META[user.status].color,
-            background: `${STATUS_META[user.status].color}18`, border: `1px solid ${STATUS_META[user.status].color}35`,
+            background: `color-mix(in srgb, ${STATUS_META[user.status].color} 9%, transparent)`, border: `1px solid color-mix(in srgb, ${STATUS_META[user.status].color} 21%, transparent)`,
             padding: '5px 12px', borderRadius: 100,
           }}>
             {STATUS_META[user.status].label}
           </span>
           <span style={{
             fontSize: 11, fontWeight: 700, color: KYC_META[user.kycStatus].color,
-            background: `${KYC_META[user.kycStatus].color}18`, border: `1px solid ${KYC_META[user.kycStatus].color}35`,
+            background: `color-mix(in srgb, ${KYC_META[user.kycStatus].color} 9%, transparent)`, border: `1px solid color-mix(in srgb, ${KYC_META[user.kycStatus].color} 21%, transparent)`,
             padding: '5px 12px', borderRadius: 100,
           }}>
             {KYC_META[user.kycStatus].label}
@@ -205,7 +205,7 @@ export default function AdminUserDetailPage() {
 
       {/* Stats grid */}
       <div className="detail-section" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: 10, marginBottom: 24 }}>
-        <StatCard label="Balance" value={formatCurrency(user.balance)} color="#c9a84c" />
+        <StatCard label="Balance" value={formatCurrency(user.balance)} color="var(--accent-primary)" />
         <StatCard label="Deposited" value={formatCurrency(user.totalDeposited)} />
         <StatCard label="Withdrawn" value={formatCurrency(user.totalWithdrawn)} />
         <StatCard label="Profit" value={formatCurrency(user.totalProfit)} color="#22c55e" />
@@ -215,14 +215,14 @@ export default function AdminUserDetailPage() {
 
       {/* Account moderation */}
       <div className="detail-section" style={{
-        background: 'linear-gradient(145deg, rgba(20,20,36,0.85), rgba(12,12,22,0.9))',
-        border: '1px solid rgba(255,255,255,0.06)', borderRadius: 16, padding: '22px', marginBottom: 20,
+        background: 'linear-gradient(145deg, color-mix(in srgb, var(--bg-card) 85%, transparent), color-mix(in srgb, var(--bg-surface) 90%, transparent))',
+        border: '1px solid var(--border-subtle)', borderRadius: 16, padding: '22px', marginBottom: 20,
       }}>
-        <div style={{ fontSize: 15, fontWeight: 700, color: '#f0f0fa', marginBottom: 16 }}>Account Controls</div>
+        <div style={{ fontSize: 15, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 16 }}>Account Controls</div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
           <div>
-            <div style={{ fontSize: 12.5, fontWeight: 600, color: '#9898b8', marginBottom: 8 }}>Account Status</div>
+            <div style={{ fontSize: 12.5, fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 8 }}>Account Status</div>
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
               {Object.entries(STATUS_META).map(([key, meta]) => (
                 <button
@@ -231,9 +231,9 @@ export default function AdminUserDetailPage() {
                   disabled={savingField === 'status'}
                   style={{
                     padding: '8px 14px', borderRadius: 9, fontSize: 12.5, fontWeight: 600, cursor: 'pointer',
-                    background: user.status === key ? `${meta.color}18` : 'rgba(255,255,255,0.03)',
-                    border: `1px solid ${user.status === key ? `${meta.color}50` : 'rgba(255,255,255,0.08)'}`,
-                    color: user.status === key ? meta.color : '#9898b8',
+                    background: user.status === key ? `color-mix(in srgb, ${meta.color} 9%, transparent)` : 'var(--fill-1)',
+                    border: `1px solid ${user.status === key ? `color-mix(in srgb, ${meta.color} 31%, transparent)` : 'var(--border-strong)'}`,
+                    color: user.status === key ? meta.color : 'var(--text-secondary)',
                   }}
                 >
                   {meta.label}
@@ -249,7 +249,7 @@ export default function AdminUserDetailPage() {
               { key: 'canInvest', label: 'Can Invest' },
             ].map(({ key, label }) => (
               <div key={key} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                <span style={{ fontSize: 13, color: '#f0f0fa' }}>{label}</span>
+                <span style={{ fontSize: 13, color: 'var(--text-primary)' }}>{label}</span>
                 <Toggle checked={user[key]} onChange={(v) => updateField(key, v)} disabled={savingField === key} />
               </div>
             ))}
@@ -259,17 +259,17 @@ export default function AdminUserDetailPage() {
 
       {/* Balance adjustment */}
       <div className="detail-section" style={{
-        background: 'linear-gradient(145deg, rgba(20,20,36,0.85), rgba(12,12,22,0.9))',
-        border: '1px solid rgba(255,255,255,0.06)', borderRadius: 16, padding: '22px', marginBottom: 20,
+        background: 'linear-gradient(145deg, color-mix(in srgb, var(--bg-card) 85%, transparent), color-mix(in srgb, var(--bg-surface) 90%, transparent))',
+        border: '1px solid var(--border-subtle)', borderRadius: 16, padding: '22px', marginBottom: 20,
       }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: showAdjust ? 16 : 0 }}>
-          <div style={{ fontSize: 15, fontWeight: 700, color: '#f0f0fa' }}>Manual Balance Adjustment</div>
+          <div style={{ fontSize: 15, fontWeight: 700, color: 'var(--text-primary)' }}>Manual Balance Adjustment</div>
           {!showAdjust && (
             <button
               onClick={() => setShowAdjust(true)}
               style={{
                 padding: '8px 16px', borderRadius: 9, fontSize: 12.5, fontWeight: 700,
-                background: 'linear-gradient(135deg, #c9a84c, #a8722a)', color: '#0a0a0f', border: 'none', cursor: 'pointer',
+                background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))', color: '#0a0a0f', border: 'none', cursor: 'pointer',
               }}
             >
               Adjust Balance
@@ -280,7 +280,7 @@ export default function AdminUserDetailPage() {
         {showAdjust && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
             <div>
-              <label style={{ fontSize: 12, color: '#9898b8', display: 'block', marginBottom: 5 }}>
+              <label style={{ fontSize: 12, color: 'var(--text-secondary)', display: 'block', marginBottom: 5 }}>
                 Amount ($) — use a negative number to deduct
               </label>
               <input
@@ -288,33 +288,33 @@ export default function AdminUserDetailPage() {
                 placeholder="e.g. 50 or -25" autoFocus
                 style={{
                   width: '100%', padding: '11px 14px', borderRadius: 9,
-                  background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)',
-                  color: '#f0f0fa', fontSize: 14, outline: 'none',
+                  background: 'var(--fill-2)', border: '1px solid var(--border-strong)',
+                  color: 'var(--text-primary)', fontSize: 14, outline: 'none',
                 }}
               />
             </div>
             <div>
-              <label style={{ fontSize: 12, color: '#9898b8', display: 'block', marginBottom: 5 }}>Note (shown in transaction history)</label>
+              <label style={{ fontSize: 12, color: 'var(--text-secondary)', display: 'block', marginBottom: 5 }}>Note (shown in transaction history)</label>
               <input
                 value={adjustNote} onChange={(e) => setAdjustNote(e.target.value)} placeholder="Reason for adjustment"
                 style={{
                   width: '100%', padding: '11px 14px', borderRadius: 9,
-                  background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)',
-                  color: '#f0f0fa', fontSize: 13, outline: 'none',
+                  background: 'var(--fill-2)', border: '1px solid var(--border-strong)',
+                  color: 'var(--text-primary)', fontSize: 13, outline: 'none',
                 }}
               />
             </div>
             <div style={{ display: 'flex', gap: 10 }}>
               <button onClick={handleAdjust} disabled={adjusting} style={{
                 flex: 1, padding: '11px', borderRadius: 9, fontSize: 13.5, fontWeight: 700,
-                background: adjusting ? 'rgba(201,168,76,0.4)' : 'linear-gradient(135deg, #c9a84c, #a8722a)',
+                background: adjusting ? 'rgba(201,168,76,0.4)' : 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
                 color: '#0a0a0f', border: 'none', cursor: adjusting ? 'not-allowed' : 'pointer',
               }}>
                 {adjusting ? 'Applying...' : 'Apply Adjustment'}
               </button>
               <button onClick={() => { setShowAdjust(false); setAdjustAmount(''); setAdjustNote(''); }} disabled={adjusting} style={{
                 padding: '11px 18px', borderRadius: 9, fontSize: 13.5, fontWeight: 600,
-                background: 'transparent', color: '#9898b8', border: '1px solid rgba(255,255,255,0.1)', cursor: 'pointer',
+                background: 'transparent', color: 'var(--text-secondary)', border: '1px solid var(--border-strong)', cursor: 'pointer',
               }}>
                 Cancel
               </button>
@@ -325,22 +325,22 @@ export default function AdminUserDetailPage() {
 
       {/* Recent transactions */}
       <div className="detail-section">
-        <div style={{ fontSize: 15, fontWeight: 700, color: '#f0f0fa', marginBottom: 12 }}>Recent Transactions</div>
+        <div style={{ fontSize: 15, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 12 }}>Recent Transactions</div>
         {transactions.length === 0 ? (
-          <div style={{ fontSize: 13, color: '#5a5a78', padding: '20px 0', textAlign: 'center' }}>No transactions yet</div>
+          <div style={{ fontSize: 13, color: 'var(--text-muted)', padding: '20px 0', textAlign: 'center' }}>No transactions yet</div>
         ) : (
           <div style={{
-            background: 'linear-gradient(145deg, rgba(20,20,36,0.85), rgba(12,12,22,0.9))',
-            border: '1px solid rgba(255,255,255,0.06)', borderRadius: 16, overflow: 'hidden',
+            background: 'linear-gradient(145deg, color-mix(in srgb, var(--bg-card) 85%, transparent), color-mix(in srgb, var(--bg-surface) 90%, transparent))',
+            border: '1px solid var(--border-subtle)', borderRadius: 16, overflow: 'hidden',
           }}>
             {transactions.map((tx, i) => (
               <div key={tx.id} style={{
                 display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 18px',
-                borderBottom: i < transactions.length - 1 ? '1px solid rgba(255,255,255,0.05)' : 'none',
+                borderBottom: i < transactions.length - 1 ? '1px solid var(--fill-2)' : 'none',
               }}>
                 <div>
-                  <div style={{ fontSize: 13, color: '#f0f0fa' }}>{tx.description || tx.type}</div>
-                  <div style={{ fontSize: 11, color: '#5a5a78' }}>{new Date(tx.createdAt).toLocaleString()}</div>
+                  <div style={{ fontSize: 13, color: 'var(--text-primary)' }}>{tx.description || tx.type}</div>
+                  <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>{new Date(tx.createdAt).toLocaleString()}</div>
                 </div>
                 <div style={{ fontSize: 13.5, fontWeight: 700, color: tx.amount >= 0 ? '#22c55e' : '#ef4444' }}>
                   {tx.amount >= 0 ? '+' : ''}{formatCurrency(tx.amount)}

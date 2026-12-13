@@ -58,7 +58,7 @@ export default function LegalDocument({ slug }) {
           .legal-grid { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 56px; }
           .legal-toc { position: sticky; top: 110px; align-self: start; }
           .legal-toc-link { transition: color .2s ease, border-color .2s ease, background .2s ease; }
-          .legal-toc-link:hover { color: #f0f0fa !important; }
+          .legal-toc-link:hover { color: var(--text-primary) !important; }
           .legal-section { scroll-margin-top: 110px; }
           .legal-related { transition: transform .25s ease, border-color .25s ease, background .25s ease; }
           .legal-related:hover { transform: translateY(-4px); border-color: rgba(201,168,76,0.35) !important; background: rgba(201,168,76,0.05) !important; }
@@ -74,11 +74,11 @@ export default function LegalDocument({ slug }) {
           <aside className="legal-toc" aria-label="On this page">
             <div style={{
               fontSize: 11, fontWeight: 700, letterSpacing: '0.12em',
-              textTransform: 'uppercase', color: '#5a5a78', marginBottom: 14,
+              textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: 14,
             }}>
               On this page
             </div>
-            <div style={{ display: 'flex', flexDirection: 'column', borderLeft: '1px solid rgba(255,255,255,0.06)' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', borderLeft: '1px solid var(--border-subtle)' }}>
               {doc.sections.map((s) => {
                 const active = s.id === activeId;
                 return (
@@ -93,9 +93,9 @@ export default function LegalDocument({ slug }) {
                       fontSize: 13,
                       lineHeight: 1.45,
                       textDecoration: 'none',
-                      color: active ? '#c9a84c' : '#8888a8',
+                      color: active ? 'var(--accent-primary)' : 'var(--text-secondary)',
                       fontWeight: active ? 600 : 400,
-                      borderLeft: `2px solid ${active ? '#c9a84c' : 'transparent'}`,
+                      borderLeft: `2px solid ${active ? 'var(--accent-primary)' : 'transparent'}`,
                     }}
                   >
                     {s.heading}
@@ -112,10 +112,10 @@ export default function LegalDocument({ slug }) {
                 key={s.id}
                 id={s.id}
                 className="legal-section"
-                style={{ marginBottom: 44, paddingBottom: 44, borderBottom: '1px solid rgba(255,255,255,0.05)' }}
+                style={{ marginBottom: 44, paddingBottom: 44, borderBottom: '1px solid var(--fill-2)' }}
               >
                 <h2 style={{
-                  fontSize: 22, fontWeight: 700, color: '#f0f0fa',
+                  fontSize: 22, fontWeight: 700, color: 'var(--text-primary)',
                   letterSpacing: '-0.01em', marginBottom: 16,
                 }}>
                   {s.heading}
@@ -123,14 +123,14 @@ export default function LegalDocument({ slug }) {
 
                 {s.content.map((block, i) =>
                   typeof block === 'string' ? (
-                    <p key={i} style={{ fontSize: 15.5, lineHeight: 1.85, color: '#9898b8', marginBottom: 14 }}>
+                    <p key={i} style={{ fontSize: 15.5, lineHeight: 1.85, color: 'var(--text-secondary)', marginBottom: 14 }}>
                       {block}
                     </p>
                   ) : (
                     <ul key={i} style={{ listStyle: 'none', margin: '4px 0 14px', display: 'flex', flexDirection: 'column', gap: 10 }}>
                       {block.list.map((item, j) => (
-                        <li key={j} style={{ display: 'flex', gap: 12, fontSize: 15, lineHeight: 1.75, color: '#9898b8' }}>
-                          <i className="fas fa-circle" style={{ fontSize: 5, color: '#c9a84c', marginTop: 11, flexShrink: 0 }}></i>
+                        <li key={j} style={{ display: 'flex', gap: 12, fontSize: 15, lineHeight: 1.75, color: 'var(--text-secondary)' }}>
+                          <i className="fas fa-circle" style={{ fontSize: 5, color: 'var(--accent-primary)', marginTop: 11, flexShrink: 0 }}></i>
                           <span>{item}</span>
                         </li>
                       ))}
@@ -148,17 +148,17 @@ export default function LegalDocument({ slug }) {
               display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 20, flexWrap: 'wrap',
             }}>
               <div>
-                <div style={{ fontSize: 15.5, fontWeight: 700, color: '#f0f0fa', marginBottom: 4 }}>
+                <div style={{ fontSize: 15.5, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 4 }}>
                   Questions about this document?
                 </div>
-                <div style={{ fontSize: 13.5, color: '#8888a8' }}>
+                <div style={{ fontSize: 13.5, color: 'var(--text-secondary)' }}>
                   Our team is happy to explain anything that isn’t clear.
                 </div>
               </div>
               <Link href="/contact" style={{
                 padding: '11px 22px', borderRadius: 10, fontSize: 13.5, fontWeight: 700,
                 textDecoration: 'none', color: '#0a0a0f',
-                background: 'linear-gradient(135deg, #c9a84c, #a8722a)',
+                background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
               }}>
                 Contact us
               </Link>
@@ -167,7 +167,7 @@ export default function LegalDocument({ slug }) {
             {/* Related documents */}
             <div style={{
               fontSize: 11, fontWeight: 700, letterSpacing: '0.12em',
-              textTransform: 'uppercase', color: '#5a5a78', marginBottom: 16,
+              textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: 16,
             }}>
               Related documents
             </div>
@@ -179,7 +179,7 @@ export default function LegalDocument({ slug }) {
                   className="legal-related"
                   style={{
                     padding: '18px', borderRadius: 14, textDecoration: 'none',
-                    background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.07)',
+                    background: 'var(--fill-1)', border: '1px solid var(--border-subtle)',
                     display: 'flex', alignItems: 'center', gap: 12,
                   }}
                 >
@@ -188,9 +188,9 @@ export default function LegalDocument({ slug }) {
                     background: 'rgba(201,168,76,0.08)', border: '1px solid rgba(201,168,76,0.18)',
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                   }}>
-                    <i className={o.icon} style={{ color: '#c9a84c', fontSize: 14 }}></i>
+                    <i className={o.icon} style={{ color: 'var(--accent-primary)', fontSize: 14 }}></i>
                   </div>
-                  <span style={{ fontSize: 13.5, fontWeight: 600, color: '#e4e4f0' }}>{o.title}</span>
+                  <span style={{ fontSize: 13.5, fontWeight: 600, color: 'var(--text-primary)' }}>{o.title}</span>
                 </Link>
               ))}
             </div>

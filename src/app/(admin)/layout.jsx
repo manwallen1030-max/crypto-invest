@@ -35,7 +35,7 @@ export default function AdminLayout({ children }) {
     return (
       <div style={{
         minHeight: '100vh',
-        background: '#0a0a0f',
+        background: 'var(--bg-primary)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -44,18 +44,18 @@ export default function AdminLayout({ children }) {
       }}>
         <div style={{
           width: 48, height: 48, borderRadius: 12,
-          background: 'linear-gradient(135deg, #c9a84c, #a8722a)',
+          background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
         }}>
           <i className="fas fa-shield-halved" style={{ color: '#0a0a0f', fontSize: 20 }}></i>
         </div>
-        <i className="fas fa-spinner fa-spin" style={{ color: '#c9a84c', fontSize: 20 }}></i>
+        <i className="fas fa-spinner fa-spin" style={{ color: 'var(--accent-primary)', fontSize: 20 }}></i>
       </div>
     );
   }
 
   return (
-    <div style={{ minHeight: '100vh', background: '#0a0a0f', display: 'flex' }}>
+    <div style={{ minHeight: '100vh', background: 'var(--bg-primary)', display: 'flex' }}>
 
          <AuthSession />
       {/* Sidebar */}

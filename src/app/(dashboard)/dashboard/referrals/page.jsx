@@ -53,7 +53,7 @@ export default function ReferralsPage() {
   if (loading) {
     return (
       <div style={{ display: 'flex', justifyContent: 'center', padding: '60px 0' }}>
-        <FaIcon className="fas fa-spinner fa-spin" style={{ color: '#c9a84c', fontSize: 22 }} />
+        <FaIcon className="fas fa-spinner fa-spin" style={{ color: 'var(--accent-primary)', fontSize: 22 }} />
       </div>
     );
   }
@@ -65,12 +65,12 @@ export default function ReferralsPage() {
       <div style={{ marginBottom: 28 }}>
         <h1 style={{
           fontSize: 24, fontWeight: 800,
-          color: '#f0f0fa', marginBottom: 4,
+          color: 'var(--text-primary)', marginBottom: 4,
           letterSpacing: '-0.02em',
         }}>
           Referrals
         </h1>
-        <p style={{ fontSize: 13.5, color: '#6a6a88' }}>
+        <p style={{ fontSize: 13.5, color: 'var(--text-muted)' }}>
           Invite friends and earn commission when they invest.
         </p>
       </div>
@@ -110,8 +110,8 @@ export default function ReferralsPage() {
             key={i}
             className="ref-card"
             style={{
-              background: '#13131f',
-              border: '1px solid rgba(255,255,255,0.06)',
+              background: 'var(--bg-card)',
+              border: '1px solid var(--border-subtle)',
               borderRadius: '4px 16px 16px 16px',
               padding: '20px',
               position: 'relative', overflow: 'hidden',
@@ -120,17 +120,17 @@ export default function ReferralsPage() {
           >
             <div style={{
               width: 38, height: 38, borderRadius: 10,
-              background: `${stat.color}15`,
-              border: `1px solid ${stat.color}25`,
+              background: `color-mix(in srgb, ${stat.color} 8%, transparent)`,
+              border: `1px solid color-mix(in srgb, ${stat.color} 15%, transparent)`,
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               marginBottom: 12,
             }}>
               <FaIcon className={stat.icon} style={{ color: stat.color, fontSize: 15 }} />
             </div>
-            <div style={{ fontSize: 11, color: '#6a6a88', marginBottom: 4 }}>
+            <div style={{ fontSize: 11, color: 'var(--text-muted)', marginBottom: 4 }}>
               {stat.label}
             </div>
-            <div style={{ fontSize: 22, fontWeight: 800, color: '#f0f0fa' }}>
+            <div style={{ fontSize: 22, fontWeight: 800, color: 'var(--text-primary)' }}>
               {stat.format(stat.value)}
             </div>
           </div>
@@ -141,7 +141,7 @@ export default function ReferralsPage() {
       <div
         className="ref-card"
         style={{
-          background: '#13131f',
+          background: 'var(--bg-card)',
           border: '1px solid rgba(201,168,76,0.2)',
           borderRadius: '4px 20px 20px 20px',
           padding: '28px',
@@ -152,18 +152,18 @@ export default function ReferralsPage() {
       >
         <div style={{
           fontSize: 15, fontWeight: 700,
-          color: '#f0f0fa', marginBottom: 6,
+          color: 'var(--text-primary)', marginBottom: 6,
         }}>
           Your Referral Link
         </div>
-        <p style={{ fontSize: 13, color: '#6a6a88', marginBottom: 20, lineHeight: 1.6 }}>
+        <p style={{ fontSize: 13, color: 'var(--text-muted)', marginBottom: 20, lineHeight: 1.6 }}>
           Share this link with friends. When they register and invest,
           you earn a commission automatically.
         </p>
 
         {/* Referral link */}
         <div style={{ marginBottom: 14 }}>
-          <div style={{ fontSize: 11, color: '#6a6a88', marginBottom: 6, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+          <div style={{ fontSize: 11, color: 'var(--text-muted)', marginBottom: 6, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
             Referral Link
           </div>
           <div style={{
@@ -172,9 +172,9 @@ export default function ReferralsPage() {
             <div style={{
               flex: 1, padding: '11px 14px',
               borderRadius: 10,
-              background: 'rgba(255,255,255,0.03)',
-              border: '1px solid rgba(255,255,255,0.08)',
-              fontSize: 13, color: '#9898b8',
+              background: 'var(--fill-1)',
+              border: '1px solid var(--border-strong)',
+              fontSize: 13, color: 'var(--text-secondary)',
               wordBreak: 'break-all', lineHeight: 1.5,
             }}>
               {data?.referralLink}
@@ -187,8 +187,8 @@ export default function ReferralsPage() {
                 borderRadius: 10, fontSize: 13, fontWeight: 700,
                 background: copied
                   ? 'rgba(22,199,132,0.15)'
-                  : 'linear-gradient(135deg, #c9a84c, #a8722a)',
-                color: copied ? '#16c784' : '#0a0a0f',
+                  : 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
+                color: copied ? '#16c784' : 'var(--bg-primary)',
                 border: copied ? '1px solid rgba(22,199,132,0.3)' : 'none',
                 cursor: 'pointer',
                 display: 'flex', alignItems: 'center', gap: 7,
@@ -203,7 +203,7 @@ export default function ReferralsPage() {
 
         {/* Referral code */}
         <div>
-          <div style={{ fontSize: 11, color: '#6a6a88', marginBottom: 6, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+          <div style={{ fontSize: 11, color: 'var(--text-muted)', marginBottom: 6, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
             Referral Code
           </div>
           <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
@@ -213,7 +213,7 @@ export default function ReferralsPage() {
               background: 'rgba(201,168,76,0.06)',
               border: '1px solid rgba(201,168,76,0.2)',
               fontSize: 18, fontWeight: 800,
-              color: '#c9a84c', letterSpacing: '0.1em',
+              color: 'var(--accent-primary)', letterSpacing: '0.1em',
             }}>
               {data?.referralCode}
             </div>
@@ -222,19 +222,19 @@ export default function ReferralsPage() {
               style={{
                 padding: '11px 16px', borderRadius: 10,
                 fontSize: 13, fontWeight: 600,
-                background: 'rgba(255,255,255,0.04)',
-                border: '1px solid rgba(255,255,255,0.08)',
-                color: '#9898b8', cursor: 'pointer',
+                background: 'var(--fill-2)',
+                border: '1px solid var(--border-strong)',
+                color: 'var(--text-secondary)', cursor: 'pointer',
                 display: 'flex', alignItems: 'center', gap: 6,
                 transition: 'all 0.2s ease',
               }}
               onMouseEnter={(e) => {
                 e.currentTarget.style.borderColor = 'rgba(201,168,76,0.3)';
-                e.currentTarget.style.color = '#c9a84c';
+                e.currentTarget.style.color = 'var(--accent-primary)';
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = 'rgba(255,255,255,0.08)';
-                e.currentTarget.style.color = '#9898b8';
+                e.currentTarget.style.borderColor = 'var(--border-strong)';
+                e.currentTarget.style.color = 'var(--text-secondary)';
               }}
             >
               <FaIcon className="fas fa-copy" /> Copy Code
@@ -259,7 +259,7 @@ export default function ReferralsPage() {
               'You earn commission when they invest',
               'Commission is credited to your balance',
             ].map((step, i) => (
-              <div key={i} style={{ display: 'flex', gap: 8, fontSize: 12, color: '#9898b8' }}>
+              <div key={i} style={{ display: 'flex', gap: 8, fontSize: 12, color: 'var(--text-secondary)' }}>
                 <span style={{ color: '#34b8a6', fontWeight: 700, flexShrink: 0 }}>{i + 1}.</span>
                 {step}
               </div>
@@ -272,8 +272,8 @@ export default function ReferralsPage() {
       <div
         className="ref-card"
         style={{
-          background: '#13131f',
-          border: '1px solid rgba(255,255,255,0.06)',
+          background: 'var(--bg-card)',
+          border: '1px solid var(--border-subtle)',
           borderRadius: '4px 16px 16px 16px',
           overflow: 'hidden',
           opacity: 0,
@@ -281,8 +281,8 @@ export default function ReferralsPage() {
       >
         <div style={{
           padding: '16px 20px',
-          borderBottom: '1px solid rgba(255,255,255,0.04)',
-          fontSize: 14, fontWeight: 700, color: '#f0f0fa',
+          borderBottom: '1px solid var(--fill-2)',
+          fontSize: 14, fontWeight: 700, color: 'var(--text-primary)',
         }}>
           People You Referred ({data?.totalReferrals ?? 0})
         </div>
@@ -290,13 +290,13 @@ export default function ReferralsPage() {
         {!data?.referrals?.length ? (
           <div style={{ padding: '48px 20px', textAlign: 'center' }}>
             <FaIcon className="fas fa-user-plus" style={{
-              fontSize: 28, color: '#3a3a52',
+              fontSize: 28, color: 'var(--text-faint)',
               marginBottom: 12, display: 'block',
             }} />
-            <div style={{ fontSize: 14, color: '#6a6a88', marginBottom: 4 }}>
+            <div style={{ fontSize: 14, color: 'var(--text-muted)', marginBottom: 4 }}>
               No referrals yet
             </div>
-            <div style={{ fontSize: 12, color: '#3a3a52' }}>
+            <div style={{ fontSize: 12, color: 'var(--text-faint)' }}>
               Share your link to start earning
             </div>
           </div>
@@ -307,7 +307,7 @@ export default function ReferralsPage() {
                 display: 'flex', alignItems: 'center',
                 gap: 14, padding: '14px 20px',
                 borderBottom: i < data.referrals.length - 1
-                  ? '1px solid rgba(255,255,255,0.04)'
+                  ? '1px solid var(--fill-2)'
                   : 'none',
               }}>
                 {/* Avatar */}
@@ -322,10 +322,10 @@ export default function ReferralsPage() {
 
                 {/* Info */}
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ fontSize: 13.5, fontWeight: 600, color: '#f0f0fa' }}>
+                  <div style={{ fontSize: 13.5, fontWeight: 600, color: 'var(--text-primary)' }}>
                     {ref.referee.firstName} {ref.referee.lastName}
                   </div>
-                  <div style={{ fontSize: 11.5, color: '#6a6a88' }}>
+                  <div style={{ fontSize: 11.5, color: 'var(--text-muted)' }}>
                     Joined {new Date(ref.referee.createdAt).toLocaleDateString()}
                   </div>
                 </div>
@@ -340,7 +340,7 @@ export default function ReferralsPage() {
                       ? formatCurrency(ref.commissionEarned)
                       : 'Pending'}
                   </div>
-                  <div style={{ fontSize: 11, color: '#6a6a88' }}>
+                  <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>
                     {ref.commissionRate}% commission
                   </div>
                 </div>

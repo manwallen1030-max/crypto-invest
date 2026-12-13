@@ -10,7 +10,7 @@ export const metadata = {
 
 const values = [
   { icon: 'fas fa-eye',           color: '#818cf8', title: 'Transparency',   text: 'Plan terms are shown before you invest, and every deposit, payout and balance change is visible in your dashboard.' },
-  { icon: 'fas fa-shield-halved', color: '#c9a84c', title: 'Security',       text: 'Verified accounts, optional two-factor authentication and an audit trail of administrator actions keep the platform accountable.' },
+  { icon: 'fas fa-shield-halved', color: 'var(--accent-primary)', title: 'Security',       text: 'Verified accounts, optional two-factor authentication and an audit trail of administrator actions keep the platform accountable.' },
   { icon: 'fas fa-handshake',     color: '#22c55e', title: 'Accountability', text: 'We explain risk plainly, never guarantee outcomes, and own our mistakes when we make them.' },
   { icon: 'fas fa-headset',       color: '#ef4444', title: 'Real support',   text: 'Every account has access to support tickets, and every ticket is answered by a person on our team.' },
 ];
@@ -54,38 +54,38 @@ export default function AboutPage() {
       <section style={{ padding: '88px 24px' }}>
         <div className="about-grid-2" style={{ maxWidth: 1100, margin: '0 auto' }}>
           <div>
-            <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: '#c9a84c', marginBottom: 14 }}>
+            <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--accent-primary)', marginBottom: 14 }}>
               Our mission
             </div>
-            <h2 style={{ fontSize: 'clamp(26px, 3.4vw, 38px)', fontWeight: 800, letterSpacing: '-0.02em', lineHeight: 1.2, color: '#f0f0fa', marginBottom: 20 }}>
+            <h2 style={{ fontSize: 'clamp(26px, 3.4vw, 38px)', fontWeight: 800, letterSpacing: '-0.02em', lineHeight: 1.2, color: 'var(--text-primary)', marginBottom: 20 }}>
               Make professional-style investing accessible to everyone
             </h2>
-            <p style={{ fontSize: 15.5, lineHeight: 1.85, color: '#9898b8', marginBottom: 16 }}>
+            <p style={{ fontSize: 15.5, lineHeight: 1.85, color: 'var(--text-secondary)', marginBottom: 16 }}>
               Many people are curious about crypto but put off by complicated products and unclear terms. We set out to build a platform where you can pick a plan, see exactly what it involves and follow your progress without guesswork.
             </p>
-            <p style={{ fontSize: 15.5, lineHeight: 1.85, color: '#9898b8' }}>
-              We also believe honesty matters more than hype. Investing in digital assets carries real risk, so we explain it clearly, and we ask you to read our <Link href="/legal/risk-disclosure" style={{ color: '#c9a84c', textDecoration: 'none', fontWeight: 600 }}>Risk Disclosure</Link> before you invest.
+            <p style={{ fontSize: 15.5, lineHeight: 1.85, color: 'var(--text-secondary)' }}>
+              We also believe honesty matters more than hype. Investing in digital assets carries real risk, so we explain it clearly, and we ask you to read our <Link href="/legal/risk-disclosure" style={{ color: 'var(--accent-primary)', textDecoration: 'none', fontWeight: 600 }}>Risk Disclosure</Link> before you invest.
             </p>
           </div>
 
           <div style={{
             padding: 34, borderRadius: 22, position: 'relative', overflow: 'hidden',
-            background: 'linear-gradient(145deg, rgba(20,20,36,0.95), rgba(12,12,22,0.98))',
+            background: 'linear-gradient(145deg, color-mix(in srgb, var(--bg-card) 95%, transparent), color-mix(in srgb, var(--bg-surface) 98%, transparent))',
             border: '1px solid rgba(201,168,76,0.15)',
           }}>
-            <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 2, background: 'linear-gradient(90deg, transparent, #c9a84c, transparent)' }} />
-            <div style={{ fontSize: 13, fontWeight: 700, color: '#c9a84c', marginBottom: 20, letterSpacing: '0.04em' }}>WHAT YOU CAN EXPECT</div>
+            <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 2, background: 'linear-gradient(90deg, transparent, var(--accent-primary), transparent)' }} />
+            <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--accent-primary)', marginBottom: 20, letterSpacing: '0.04em' }}>WHAT YOU CAN EXPECT</div>
             {[
               'Plan details shown before you commit',
               'Deposits in BTC, ETH, USDT, BNB and SOL',
               'A dashboard that tracks every transaction',
               'Human support when you need it',
             ].map((t) => (
-              <div key={t} style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '13px 0', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
+              <div key={t} style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '13px 0', borderBottom: '1px solid var(--fill-2)' }}>
                 <div style={{ width: 26, height: 26, borderRadius: '50%', background: 'rgba(34,197,94,0.1)', border: '1px solid rgba(34,197,94,0.25)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                   <i className="fas fa-check" style={{ fontSize: 10, color: '#22c55e' }}></i>
                 </div>
-                <span style={{ fontSize: 14.5, color: '#e4e4f0' }}>{t}</span>
+                <span style={{ fontSize: 14.5, color: 'var(--text-primary)' }}>{t}</span>
               </div>
             ))}
           </div>
@@ -96,21 +96,21 @@ export default function AboutPage() {
       <section style={{ padding: '24px 24px 88px' }}>
         <div style={{ maxWidth: 1100, margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: 44 }}>
-            <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: '#c9a84c', marginBottom: 12 }}>What we stand for</div>
-            <h2 style={{ fontSize: 'clamp(26px, 3.4vw, 36px)', fontWeight: 800, letterSpacing: '-0.02em', color: '#f0f0fa' }}>Our values</h2>
+            <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--accent-primary)', marginBottom: 12 }}>What we stand for</div>
+            <h2 style={{ fontSize: 'clamp(26px, 3.4vw, 36px)', fontWeight: 800, letterSpacing: '-0.02em', color: 'var(--text-primary)' }}>Our values</h2>
           </div>
           <div className="about-values">
             {values.map((v) => (
               <div key={v.title} className="about-card" style={{
                 padding: 26, borderRadius: '6px 18px 18px 18px',
-                background: 'linear-gradient(145deg, rgba(20,20,36,0.95), rgba(12,12,22,0.98))',
-                border: '1px solid rgba(255,255,255,0.06)',
+                background: 'linear-gradient(145deg, color-mix(in srgb, var(--bg-card) 95%, transparent), color-mix(in srgb, var(--bg-surface) 98%, transparent))',
+                border: '1px solid var(--border-subtle)',
               }}>
-                <div style={{ width: 46, height: 46, borderRadius: 12, marginBottom: 18, background: `${v.color}15`, border: `1px solid ${v.color}25`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <div style={{ width: 46, height: 46, borderRadius: 12, marginBottom: 18, background: `color-mix(in srgb, ${v.color} 8%, transparent)`, border: `1px solid color-mix(in srgb, ${v.color} 15%, transparent)`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   <i className={v.icon} style={{ color: v.color, fontSize: 18 }}></i>
                 </div>
-                <h3 style={{ fontSize: 16.5, fontWeight: 700, color: '#f0f0fa', marginBottom: 8 }}>{v.title}</h3>
-                <p style={{ fontSize: 13.5, lineHeight: 1.75, color: '#8888a8' }}>{v.text}</p>
+                <h3 style={{ fontSize: 16.5, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 8 }}>{v.title}</h3>
+                <p style={{ fontSize: 13.5, lineHeight: 1.75, color: 'var(--text-secondary)' }}>{v.text}</p>
               </div>
             ))}
           </div>
@@ -118,21 +118,21 @@ export default function AboutPage() {
       </section>
 
       {/* How we operate */}
-      <section style={{ padding: '88px 24px', background: '#0c0c13', borderTop: '1px solid rgba(255,255,255,0.04)', borderBottom: '1px solid rgba(255,255,255,0.04)' }}>
+      <section style={{ padding: '88px 24px', background: 'var(--bg-surface)', borderTop: '1px solid var(--fill-2)', borderBottom: '1px solid var(--fill-2)' }}>
         <div style={{ maxWidth: 1100, margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: 44 }}>
-            <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: '#c9a84c', marginBottom: 12 }}>Behind the scenes</div>
-            <h2 style={{ fontSize: 'clamp(26px, 3.4vw, 36px)', fontWeight: 800, letterSpacing: '-0.02em', color: '#f0f0fa', marginBottom: 12 }}>How we run the platform</h2>
-            <p style={{ fontSize: 15.5, color: '#8888a8', maxWidth: 560, margin: '0 auto', lineHeight: 1.7 }}>
+            <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--accent-primary)', marginBottom: 12 }}>Behind the scenes</div>
+            <h2 style={{ fontSize: 'clamp(26px, 3.4vw, 36px)', fontWeight: 800, letterSpacing: '-0.02em', color: 'var(--text-primary)', marginBottom: 12 }}>How we run the platform</h2>
+            <p style={{ fontSize: 15.5, color: 'var(--text-secondary)', maxWidth: 560, margin: '0 auto', lineHeight: 1.7 }}>
               A few simple practices sit behind every account.
             </p>
           </div>
           <div className="about-steps">
             {steps.map((s) => (
-              <div key={s.n} className="about-card" style={{ padding: 26, borderRadius: 18, background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.06)' }}>
-                <div style={{ fontSize: 30, fontWeight: 800, letterSpacing: '-0.03em', marginBottom: 14, background: 'linear-gradient(135deg, #c9a84c, #a8722a)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>{s.n}</div>
-                <h3 style={{ fontSize: 16, fontWeight: 700, color: '#f0f0fa', marginBottom: 8 }}>{s.title}</h3>
-                <p style={{ fontSize: 13.5, lineHeight: 1.75, color: '#8888a8' }}>{s.text}</p>
+              <div key={s.n} className="about-card" style={{ padding: 26, borderRadius: 18, background: 'var(--fill-1)', border: '1px solid var(--border-subtle)' }}>
+                <div style={{ fontSize: 30, fontWeight: 800, letterSpacing: '-0.03em', marginBottom: 14, background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>{s.n}</div>
+                <h3 style={{ fontSize: 16, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 8 }}>{s.title}</h3>
+                <p style={{ fontSize: 13.5, lineHeight: 1.75, color: 'var(--text-secondary)' }}>{s.text}</p>
               </div>
             ))}
           </div>
@@ -143,23 +143,23 @@ export default function AboutPage() {
       <Team />
 
       {/* CTA */}
-      <section style={{ padding: '24px 24px 100px', background: '#0a0a0f' }}>
+      <section style={{ padding: '24px 24px 100px', background: 'var(--bg-primary)' }}>
         <div style={{
           maxWidth: 900, margin: '0 auto', padding: '48px 32px', textAlign: 'center', borderRadius: 24,
           background: 'linear-gradient(135deg, rgba(201,168,76,0.09), rgba(201,168,76,0.02))',
           border: '1px solid rgba(201,168,76,0.18)',
         }}>
-          <h2 style={{ fontSize: 'clamp(24px, 3vw, 32px)', fontWeight: 800, letterSpacing: '-0.02em', color: '#f0f0fa', marginBottom: 12 }}>
+          <h2 style={{ fontSize: 'clamp(24px, 3vw, 32px)', fontWeight: 800, letterSpacing: '-0.02em', color: 'var(--text-primary)', marginBottom: 12 }}>
             Ready to take a closer look?
           </h2>
-          <p style={{ fontSize: 15, color: '#8888a8', marginBottom: 28, lineHeight: 1.7 }}>
+          <p style={{ fontSize: 15, color: 'var(--text-secondary)', marginBottom: 28, lineHeight: 1.7 }}>
             Create a free account to explore the plans, or get in touch if you have questions first.
           </p>
           <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Link href="/register" style={{ padding: '13px 28px', borderRadius: 10, fontSize: 14, fontWeight: 700, textDecoration: 'none', color: '#0a0a0f', background: 'linear-gradient(135deg, #c9a84c, #a8722a)' }}>
+            <Link href="/register" style={{ padding: '13px 28px', borderRadius: 10, fontSize: 14, fontWeight: 700, textDecoration: 'none', color: '#0a0a0f', background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))' }}>
               Get started
             </Link>
-            <Link href="/contact" style={{ padding: '13px 28px', borderRadius: 10, fontSize: 14, fontWeight: 600, textDecoration: 'none', color: '#e4e4f0', border: '1px solid rgba(255,255,255,0.14)' }}>
+            <Link href="/contact" style={{ padding: '13px 28px', borderRadius: 10, fontSize: 14, fontWeight: 600, textDecoration: 'none', color: 'var(--text-primary)', border: '1px solid var(--border-strong)' }}>
               Contact us
             </Link>
           </div>

@@ -104,7 +104,7 @@ export default function DepositOverviewPage() {
         />
         <QuickLink
           href="/dashboard/deposit/history" label="Deposit History" desc="Track every deposit"
-          icon="fas fa-clock-rotate-left" color="#c9a84c" badge={badges.DEPOSIT}
+          icon="fas fa-clock-rotate-left" color="var(--accent-primary)" badge={badges.DEPOSIT}
         />
       </QuickLinkGrid>
     </div>

@@ -9,7 +9,7 @@ const STATUS_META = {
   OPEN:        { label: 'Open',        color: '#818cf8' },
   IN_PROGRESS: { label: 'In Progress', color: '#eab308' },
   RESOLVED:    { label: 'Resolved',    color: '#22c55e' },
-  CLOSED:      { label: 'Closed',      color: '#5a5a78' },
+  CLOSED:      { label: 'Closed',      color: 'var(--text-muted)' },
 };
 
 function StatusPill({ status }) {
@@ -17,7 +17,7 @@ function StatusPill({ status }) {
   return (
     <span style={{
       fontSize: 11, fontWeight: 700, color: meta.color,
-      background: `${meta.color}18`, border: `1px solid ${meta.color}35`,
+      background: `color-mix(in srgb, ${meta.color} 9%, transparent)`, border: `1px solid color-mix(in srgb, ${meta.color} 21%, transparent)`,
       padding: '3px 10px', borderRadius: 100, whiteSpace: 'nowrap',
     }}>
       {meta.label}
@@ -109,7 +109,7 @@ function TicketDetail({ ticketId, onBack }) {
   if (loading) {
     return (
       <div style={{ display: 'flex', justifyContent: 'center', padding: '60px 0' }}>
-        <i className="fas fa-spinner fa-spin" style={{ color: '#c9a84c', fontSize: 20 }}></i>
+        <i className="fas fa-spinner fa-spin" style={{ color: 'var(--accent-primary)', fontSize: 20 }}></i>
       </div>
     );
   }
@@ -117,15 +117,15 @@ function TicketDetail({ ticketId, onBack }) {
 
   return (
     <div>
-      <button onClick={onBack} style={{ display: 'flex', alignItems: 'center', gap: 8, background: 'none', border: 'none', color: '#9898b8', fontSize: 13, cursor: 'pointer', marginBottom: 16, padding: 0 }}>
+      <button onClick={onBack} style={{ display: 'flex', alignItems: 'center', gap: 8, background: 'none', border: 'none', color: 'var(--text-secondary)', fontSize: 13, cursor: 'pointer', marginBottom: 16, padding: 0 }}>
         <i className="fas fa-arrow-left" style={{ fontSize: 11 }}></i> Back to tickets
       </button>
 
-      <div style={{ background: 'linear-gradient(145deg, rgba(20,20,36,0.85), rgba(12,12,22,0.9))', border: '1px solid rgba(255,255,255,0.06)', borderRadius: 16, overflow: 'hidden' }}>
-        <div style={{ padding: '20px 22px', borderBottom: '1px solid rgba(255,255,255,0.06)', display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
+      <div style={{ background: 'linear-gradient(145deg, color-mix(in srgb, var(--bg-card) 85%, transparent), color-mix(in srgb, var(--bg-surface) 90%, transparent))', border: '1px solid var(--border-subtle)', borderRadius: 16, overflow: 'hidden' }}>
+        <div style={{ padding: '20px 22px', borderBottom: '1px solid var(--border-subtle)', display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
           <div>
-            <div style={{ fontSize: 16, fontWeight: 700, color: '#f0f0fa', marginBottom: 4 }}>{ticket.subject}</div>
-            <div style={{ fontSize: 12, color: '#5a5a78' }}>
+            <div style={{ fontSize: 16, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 4 }}>{ticket.subject}</div>
+            <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>
               {ticket.user.firstName} {ticket.user.lastName} ({ticket.user.email}) · {ticket.category} · Opened {timeAgo(ticket.createdAt)}
             </div>
           </div>
@@ -135,8 +135,8 @@ function TicketDetail({ ticketId, onBack }) {
             disabled={changingStatus}
             style={{
               padding: '7px 12px', borderRadius: 8, fontSize: 12, fontWeight: 700,
-              background: `${STATUS_META[ticket.status].color}18`,
-              border: `1px solid ${STATUS_META[ticket.status].color}40`,
+              background: `color-mix(in srgb, ${STATUS_META[ticket.status].color} 9%, transparent)`,
+              border: `1px solid color-mix(in srgb, ${STATUS_META[ticket.status].color} 25%, transparent)`,
               color: STATUS_META[ticket.status].color, cursor: 'pointer', outline: 'none',
             }}
           >
@@ -149,10 +149,10 @@ function TicketDetail({ ticketId, onBack }) {
             <div key={r.id} style={{ display: 'flex', gap: 10, flexDirection: r.isAdminReply ? 'row-reverse' : 'row' }}>
               <div style={{
                 width: 30, height: 30, borderRadius: '50%', flexShrink: 0, overflow: 'hidden',
-                background: r.isAdminReply ? 'linear-gradient(135deg, #c9a84c, #a8722a)' : 'rgba(129,140,248,0.15)',
+                background: r.isAdminReply ? 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))' : 'rgba(129,140,248,0.15)',
                 border: r.isAdminReply ? 'none' : '1px solid rgba(129,140,248,0.3)',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
-                fontSize: 11, fontWeight: 700, color: r.isAdminReply ? '#0a0a0f' : '#818cf8',
+                fontSize: 11, fontWeight: 700, color: r.isAdminReply ? 'var(--bg-primary)' : '#818cf8',
               }}>
                 {r.author.avatarUrl ? (
                   // eslint-disable-next-line @next/next/no-img-element
@@ -168,11 +168,11 @@ function TicketDetail({ ticketId, onBack }) {
                   padding: '10px 14px', borderRadius: 12,
                   background: r.isAdminReply ? 'rgba(201,168,76,0.1)' : 'rgba(129,140,248,0.08)',
                   border: `1px solid ${r.isAdminReply ? 'rgba(201,168,76,0.2)' : 'rgba(129,140,248,0.2)'}`,
-                  fontSize: 13.5, color: '#e8e8f0', lineHeight: 1.6,
+                  fontSize: 13.5, color: 'var(--text-primary)', lineHeight: 1.6,
                 }}>
                   {r.message}
                 </div>
-                <span style={{ fontSize: 10.5, color: '#5a5a78' }}>
+                <span style={{ fontSize: 10.5, color: 'var(--text-muted)' }}>
                   {r.isAdminReply ? 'You (Admin)' : `${r.author.firstName}`} · {timeAgo(r.createdAt)}
                 </span>
               </div>
@@ -181,14 +181,14 @@ function TicketDetail({ ticketId, onBack }) {
           <div ref={threadEndRef} />
         </div>
 
-        <form onSubmit={handleReply} style={{ display: 'flex', gap: 10, padding: '16px 22px', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
+        <form onSubmit={handleReply} style={{ display: 'flex', gap: 10, padding: '16px 22px', borderTop: '1px solid var(--border-subtle)' }}>
           <input
             value={reply} onChange={(e) => setReply(e.target.value)} placeholder="Type a reply..."
-            style={{ flex: 1, padding: '11px 14px', borderRadius: 10, background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', color: '#f0f0fa', fontSize: 13.5, outline: 'none' }}
+            style={{ flex: 1, padding: '11px 14px', borderRadius: 10, background: 'var(--fill-2)', border: '1px solid var(--border-strong)', color: 'var(--text-primary)', fontSize: 13.5, outline: 'none' }}
           />
           <button type="submit" disabled={sending || !reply.trim()} style={{
             padding: '11px 18px', borderRadius: 10, fontSize: 13, fontWeight: 700,
-            background: (sending || !reply.trim()) ? 'rgba(201,168,76,0.3)' : 'linear-gradient(135deg, #c9a84c, #a8722a)',
+            background: (sending || !reply.trim()) ? 'rgba(201,168,76,0.3)' : 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
             color: '#0a0a0f', border: 'none', cursor: (sending || !reply.trim()) ? 'not-allowed' : 'pointer',
           }}>
             {sending ? <i className="fas fa-spinner fa-spin"></i> : <i className="fas fa-paper-plane"></i>}
@@ -239,20 +239,20 @@ export default function AdminSupportPage() {
   return (
     <div ref={pageRef}>
       <div style={{ marginBottom: 24 }}>
-        <h1 style={{ fontSize: 24, fontWeight: 800, color: '#f0f0fa', marginBottom: 4, letterSpacing: '-0.02em' }}>Support Tickets</h1>
-        <p style={{ fontSize: 13.5, color: '#5a5a78' }}>Respond to user inquiries across your platform.</p>
+        <h1 style={{ fontSize: 24, fontWeight: 800, color: 'var(--text-primary)', marginBottom: 4, letterSpacing: '-0.02em' }}>Support Tickets</h1>
+        <p style={{ fontSize: 13.5, color: 'var(--text-muted)' }}>Respond to user inquiries across your platform.</p>
       </div>
 
       <div style={{ display: 'flex', gap: 8, marginBottom: 20, overflowX: 'auto', paddingBottom: 4 }}>
         {['ALL', ...Object.keys(STATUS_META)].map((s) => {
-          const meta = s === 'ALL' ? { label: 'All', color: '#c9a84c' } : STATUS_META[s];
+          const meta = s === 'ALL' ? { label: 'All', color: 'var(--accent-primary)' } : STATUS_META[s];
           const active = status === s;
           return (
             <button key={s} onClick={() => setStatus(s)} style={{
               flexShrink: 0, padding: '8px 16px', borderRadius: 100, fontSize: 12.5, fontWeight: 600,
-              background: active ? `${meta.color}18` : 'rgba(255,255,255,0.03)',
-              border: `1px solid ${active ? `${meta.color}50` : 'rgba(255,255,255,0.08)'}`,
-              color: active ? meta.color : '#9898b8', cursor: 'pointer', whiteSpace: 'nowrap',
+              background: active ? `color-mix(in srgb, ${meta.color} 9%, transparent)` : 'var(--fill-1)',
+              border: `1px solid ${active ? `color-mix(in srgb, ${meta.color} 31%, transparent)` : 'var(--border-strong)'}`,
+              color: active ? meta.color : 'var(--text-secondary)', cursor: 'pointer', whiteSpace: 'nowrap',
             }}>
               {meta.label}
             </button>
@@ -262,28 +262,28 @@ export default function AdminSupportPage() {
 
       {loading ? (
         <div style={{ display: 'flex', justifyContent: 'center', padding: '60px 0' }}>
-          <i className="fas fa-spinner fa-spin" style={{ color: '#c9a84c', fontSize: 20 }}></i>
+          <i className="fas fa-spinner fa-spin" style={{ color: 'var(--accent-primary)', fontSize: 20 }}></i>
         </div>
       ) : tickets.length === 0 ? (
-        <div style={{ textAlign: 'center', padding: '60px 20px', background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.06)', borderRadius: 16 }}>
-          <i className="fas fa-headset" style={{ fontSize: 28, color: '#3a3a52', marginBottom: 12, display: 'block' }}></i>
-          <div style={{ fontSize: 14, color: '#5a5a78' }}>No {status !== 'ALL' ? status.toLowerCase().replace('_', ' ') : ''} tickets</div>
+        <div style={{ textAlign: 'center', padding: '60px 20px', background: 'var(--fill-1)', border: '1px solid var(--border-subtle)', borderRadius: 16 }}>
+          <i className="fas fa-headset" style={{ fontSize: 28, color: 'var(--text-faint)', marginBottom: 12, display: 'block' }}></i>
+          <div style={{ fontSize: 14, color: 'var(--text-muted)' }}>No {status !== 'ALL' ? status.toLowerCase().replace('_', ' ') : ''} tickets</div>
         </div>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
           {tickets.map((t) => (
             <div key={t.id} className="ticket-row" onClick={() => setActiveTicketId(t.id)} style={{
-              background: 'linear-gradient(145deg, rgba(20,20,36,0.85), rgba(12,12,22,0.9))',
-              border: '1px solid rgba(255,255,255,0.06)', borderRadius: 14, padding: '16px 18px',
+              background: 'linear-gradient(145deg, color-mix(in srgb, var(--bg-card) 85%, transparent), color-mix(in srgb, var(--bg-surface) 90%, transparent))',
+              border: '1px solid var(--border-subtle)', borderRadius: 14, padding: '16px 18px',
               display: 'flex', alignItems: 'center', gap: 14, cursor: 'pointer', opacity: 0,
               transition: 'border-color 0.2s ease',
             }}
             onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'rgba(201,168,76,0.3)'; }}
-            onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'rgba(255,255,255,0.06)'; }}
+            onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'var(--border-subtle)'; }}
             >
               <div style={{
                 width: 38, height: 38, borderRadius: 10, flexShrink: 0, overflow: 'hidden',
-                background: t.user.avatarUrl ? 'transparent' : 'linear-gradient(135deg, #c9a84c, #a8722a)',
+                background: t.user.avatarUrl ? 'transparent' : 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 fontSize: 12, fontWeight: 700, color: '#0a0a0f',
               }}>
@@ -295,13 +295,13 @@ export default function AdminSupportPage() {
                 )}
               </div>
               <div style={{ flex: 1, minWidth: 0 }}>
-                <div style={{ fontSize: 14, fontWeight: 600, color: '#f0f0fa', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{t.subject}</div>
-                <div style={{ fontSize: 12, color: '#5a5a78', marginTop: 2 }}>
+                <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--text-primary)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{t.subject}</div>
+                <div style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 2 }}>
                   {t.user.firstName} {t.user.lastName} · {t.category} · {t._count.replies} msg{t._count.replies === 1 ? '' : 's'} · {timeAgo(t.updatedAt)}
                 </div>
               </div>
               <StatusPill status={t.status} />
-              <i className="fas fa-chevron-right" style={{ fontSize: 11, color: '#5a5a78' }}></i>
+              <i className="fas fa-chevron-right" style={{ fontSize: 11, color: 'var(--text-muted)' }}></i>
             </div>
           ))}
         </div>

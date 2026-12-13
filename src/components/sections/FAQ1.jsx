@@ -16,7 +16,7 @@ const faqs = [
   {
     q: 'Which cryptocurrencies do you accept?',
     a: 'We currently accept BTC, ETH, USDT, BNB, and SOL for deposits and withdrawals, with more networks being added regularly based on demand.',
-    color: '#c9a84c',
+    color: 'var(--accent-primary)',
   },
   {
     q: 'How are returns calculated and paid out?',
@@ -36,7 +36,7 @@ const faqs = [
   {
     q: 'What\'s the minimum amount I can invest?',
     a: 'Our Starter plan begins at just $100, making it easy to get started regardless of your budget. Higher-tier plans unlock better rates as your investment grows.',
-    color: '#c9a84c',
+    color: 'var(--accent-primary)',
   },
   {
     q: 'How long does withdrawal processing take?',
@@ -144,7 +144,7 @@ export default function FAQ() {
       ref={sectionRef}
       id="faq"
       style={{
-        background: '#0a0a0f',
+        background: 'var(--bg-primary)',
         padding: '110px 0 130px',
         position: 'relative',
         overflow: 'hidden',
@@ -159,7 +159,7 @@ export default function FAQ() {
           transition: background 0.25s ease;
         }
         .faq-question:hover {
-          background: rgba(255,255,255,0.02);
+          background: var(--fill-1);
         }
       `}</style>
 
@@ -188,7 +188,7 @@ export default function FAQ() {
             border: '1px solid rgba(201,168,76,0.2)',
             fontSize: 11,
             fontWeight: 700,
-            color: '#c9a84c',
+            color: 'var(--accent-primary)',
             letterSpacing: '0.12em',
             textTransform: 'uppercase',
             marginBottom: 20,
@@ -201,13 +201,13 @@ export default function FAQ() {
             fontSize: 'clamp(28px, 4vw, 46px)',
             fontWeight: 900,
             letterSpacing: '-0.02em',
-            color: '#f0f0fa',
+            color: 'var(--text-primary)',
             marginBottom: 14,
             lineHeight: 1.1,
           }}>
             Frequently Asked{' '}
             <span style={{
-              background: 'linear-gradient(135deg, #c9a84c, #e8c96a)',
+              background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-light))',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
               backgroundClip: 'text',
@@ -218,7 +218,7 @@ export default function FAQ() {
 
           <p style={{
             fontSize: 16,
-            color: '#5a5a78',
+            color: 'var(--text-muted)',
             maxWidth: 460,
             margin: '0 auto',
             lineHeight: 1.7,
@@ -237,9 +237,9 @@ export default function FAQ() {
                 className="faq-item"
                 ref={(el) => (itemsRef.current[i] = el)}
                 style={{
-                  background: 'linear-gradient(145deg, rgba(22,22,42,0.9) 0%, rgba(14,14,24,0.95) 100%)',
-                  border: `1px solid ${isOpen ? `${faq.color}35` : 'rgba(255,255,255,0.06)'}`,
-                  borderLeft: `2px solid ${isOpen ? faq.color : 'rgba(255,255,255,0.06)'}`,
+                  background: 'linear-gradient(145deg, color-mix(in srgb, var(--bg-card) 90%, transparent) 0%, color-mix(in srgb, var(--bg-surface) 95%, transparent) 100%)',
+                  border: `1px solid ${isOpen ? `color-mix(in srgb, ${faq.color} 21%, transparent)` : 'var(--border-subtle)'}`,
+                  borderLeft: `2px solid ${isOpen ? faq.color : 'var(--border-subtle)'}`,
                   borderRadius: 14,
                   overflow: 'hidden',
                   transition: 'border-color 0.3s ease',
@@ -259,7 +259,7 @@ export default function FAQ() {
                   <span style={{
                     fontSize: 15,
                     fontWeight: 600,
-                    color: isOpen ? '#f0f0fa' : '#d8d8ea',
+                    color: isOpen ? 'var(--text-primary)' : 'var(--text-primary)',
                     letterSpacing: '-0.005em',
                   }}>
                     {faq.q}
@@ -269,14 +269,14 @@ export default function FAQ() {
                     style={{
                       width: 26, height: 26,
                       borderRadius: '50%',
-                      background: isOpen ? `${faq.color}20` : 'rgba(255,255,255,0.05)',
-                      border: `1px solid ${isOpen ? `${faq.color}50` : 'rgba(255,255,255,0.08)'}`,
+                      background: isOpen ? `color-mix(in srgb, ${faq.color} 13%, transparent)` : 'var(--fill-2)',
+                      border: `1px solid ${isOpen ? `color-mix(in srgb, ${faq.color} 31%, transparent)` : 'var(--border-strong)'}`,
                       display: 'flex', alignItems: 'center', justifyContent: 'center',
                       flexShrink: 0,
                       transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
                     }}
                   >
-                    <i className="fas fa-chevron-down" style={{ fontSize: 10, color: isOpen ? faq.color : '#9898b8' }}></i>
+                    <i className="fas fa-chevron-down" style={{ fontSize: 10, color: isOpen ? faq.color : 'var(--text-secondary)' }}></i>
                   </div>
                 </div>
 
@@ -287,7 +287,7 @@ export default function FAQ() {
                 >
                   <p style={{
                     fontSize: 13.5,
-                    color: '#9898b8',
+                    color: 'var(--text-secondary)',
                     lineHeight: 1.8,
                     padding: '0 22px 20px',
                   }}>
@@ -324,13 +324,13 @@ export default function FAQ() {
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               flexShrink: 0,
             }}>
-              <i className="fas fa-headset" style={{ color: '#c9a84c', fontSize: 17 }}></i>
+              <i className="fas fa-headset" style={{ color: 'var(--accent-primary)', fontSize: 17 }}></i>
             </div>
             <div>
-              <div style={{ fontSize: 15.5, fontWeight: 700, color: '#f0f0fa', marginBottom: 3 }}>
+              <div style={{ fontSize: 15.5, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 3 }}>
                 Still have questions?
               </div>
-              <div style={{ fontSize: 13, color: '#9898b8' }}>
+              <div style={{ fontSize: 13, color: 'var(--text-secondary)' }}>
                 Our support team is online 24/7 to help you out.
               </div>
             </div>
@@ -343,7 +343,7 @@ export default function FAQ() {
               fontSize: 14,
               fontWeight: 700,
               cursor: 'pointer',
-              background: 'linear-gradient(135deg, #c9a84c, #a8722a)',
+              background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
               color: '#0a0a0f',
               border: 'none',
               display: 'flex',

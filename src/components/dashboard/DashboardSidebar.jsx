@@ -4,12 +4,13 @@ import { useEffect, useRef, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { gsap } from 'gsap';
-import { X, ChevronDown, LogOut, TrendingUp } from 'lucide-react';
+import { X, ChevronDown, LogOut, } from 'lucide-react';
 import { companyLinks, legalLinks } from '@/lib/siteConfig';
 import { useBadges } from '@/lib/notificationBadges';
 import NotificationBadge from '@/components/dashboard/NotificationBadge';
 import WalletCard from '@/components/dashboard/WalletCard';
 import FaIcon from '@/components/ui/FaIcon';
+import Logo from '@/components/ui/Logo';
 
 // A link with `children` becomes an expandable dropdown. Its own href is the
 // section's overview page; each child is a page inside the section. A child
@@ -63,7 +64,7 @@ const navItems = [
   },
 ];
 
-const ACCENT = '#c9a84c';
+const ACCENT = 'var(--accent-primary)';
 
 function groupHrefFor(pathname) {
   for (const section of navItems) {
@@ -93,21 +94,21 @@ function NavDropdown({ link, pathname, open, onToggle, badges }) {
         <Link href={link.href} style={{
           textDecoration: 'none', flex: 1, minWidth: 0, display: 'flex', alignItems: 'center', gap: 12, padding: '12px 0 12px 12px',
         }}>
-          <FaIcon className={link.icon} style={{ fontSize: 15, color: inGroup ? ACCENT : '#6a6a88' }} />
-          <span style={{ fontSize: 14, fontWeight: inGroup ? 700 : 500, color: inGroup ? '#fff' : '#a8a8c4' }}>{link.label}</span>
+          <FaIcon className={link.icon} style={{ fontSize: 15, color: inGroup ? ACCENT : 'var(--text-muted)' }} />
+          <span style={{ fontSize: 14, fontWeight: inGroup ? 700 : 500, color: inGroup ? 'var(--text-primary)' : 'var(--text-secondary)' }}>{link.label}</span>
           {!open && <NotificationBadge count={total} style={{ marginLeft: 'auto' }} />}
         </Link>
         <button
           type="button" onClick={onToggle} aria-expanded={open} aria-controls={panelId}
           aria-label={`${open ? 'Collapse' : 'Expand'} ${link.label} menu`}
-          style={{ background: 'none', border: 'none', cursor: 'pointer', padding: '12px 14px', display: 'flex', alignItems: 'center', color: '#6a6a88' }}
+          style={{ background: 'none', border: 'none', cursor: 'pointer', padding: '12px 14px', display: 'flex', alignItems: 'center', color: 'var(--text-muted)' }}
         >
           <ChevronDown size={15} style={{ transform: open ? 'rotate(180deg)' : 'none', transition: 'transform .25s ease' }} />
         </button>
       </div>
 
       {open && (
-        <div id={panelId} style={{ marginTop: 4, marginLeft: 20, paddingLeft: 10, borderLeft: '1px solid rgba(255,255,255,0.07)' }}>
+        <div id={panelId} style={{ marginTop: 4, marginLeft: 20, paddingLeft: 10, borderLeft: '1px solid var(--border-subtle)' }}>
           {link.children.map((child) => {
             const active = pathname === child.href;
             const count = child.badge ? badges[child.badge] || 0 : 0;
@@ -116,7 +117,7 @@ function NavDropdown({ link, pathname, open, onToggle, badges }) {
                 textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 8,
                 padding: '9px 10px', borderRadius: 8, marginBottom: 2,
                 background: active ? 'rgba(201,168,76,0.1)' : 'transparent',
-                fontSize: 13, fontWeight: active ? 700 : 500, color: active ? '#e8c96a' : '#9898b8',
+                fontSize: 13, fontWeight: active ? 700 : 500, color: active ? 'var(--accent-light)' : 'var(--text-secondary)',
               }}>
                 {child.label}
                 <NotificationBadge count={count} style={{ marginLeft: 'auto' }} />
@@ -231,8 +232,8 @@ export default function DashboardSidebar({ user, isOpen, onClose }) {
         style={{
           position: 'fixed', top: 0, left: 0, bottom: 0,
           width: 'min(340px, 90vw)',
-          background: '#10101a',
-          borderRight: '1px solid rgba(255,255,255,0.07)',
+          background: 'var(--bg-surface)',
+          borderRight: '1px solid var(--border-subtle)',
           display: 'flex', flexDirection: 'column', zIndex: 70,
           overflowY: 'auto', overscrollBehavior: 'contain',
           visibility: 'hidden',
@@ -241,18 +242,13 @@ export default function DashboardSidebar({ user, isOpen, onClose }) {
       >
         {/* Brand + close */}
         <div style={{ padding: '18px 18px 10px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <Link href="/" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 10 }}>
-            <div style={{
-              width: 34, height: 34, borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center',
-              background: 'linear-gradient(135deg,#c9a84c,#a8722a)', boxShadow: '0 6px 18px rgba(168,114,42,0.4)',
-            }}>
-              <TrendingUp size={18} color="#0a0a0f" strokeWidth={2.6} />
-            </div>
-            <span style={{ fontSize: 17, fontWeight: 900, letterSpacing: '0.04em', color: '#fff' }}>VAULTEX</span>
-          </Link>
+                      <Link href="/" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 10 }}>
+              <Logo size={34} />
+              <span style={{ fontSize: 17, fontWeight: 900, letterSpacing: '0.04em', color: 'var(--text-primary)' }}>VAULTEX</span>
+            </Link>
           <button type="button" onClick={onClose} aria-label="Close menu" style={{
             width: 36, height: 36, borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center',
-            background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.08)', color: '#a8a8c4', cursor: 'pointer',
+            background: 'var(--fill-2)', border: '1px solid var(--border-strong)', color: 'var(--text-secondary)', cursor: 'pointer',
           }}>
             <X size={18} />
           </button>
@@ -275,7 +271,7 @@ export default function DashboardSidebar({ user, isOpen, onClose }) {
           {navItems.map((group, gi) => (
             <div key={gi} style={{ marginBottom: 18 }}>
               <div className="drawer-group-title" style={{
-                fontSize: 10.5, fontWeight: 700, color: '#5a5a78', letterSpacing: '0.12em',
+                fontSize: 10.5, fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.12em',
                 textTransform: 'uppercase', padding: '0 8px', marginBottom: 6,
               }}>
                 {group.group}
@@ -298,8 +294,8 @@ export default function DashboardSidebar({ user, isOpen, onClose }) {
                       background: isActive ? 'rgba(201,168,76,0.1)' : 'transparent',
                       border: `1px solid ${isActive ? 'rgba(201,168,76,0.22)' : 'transparent'}`,
                     }}>
-                      <FaIcon className={link.icon} style={{ fontSize: 15, color: isActive ? ACCENT : '#6a6a88' }} />
-                      <span style={{ fontSize: 14, fontWeight: isActive ? 700 : 500, color: isActive ? '#fff' : '#a8a8c4' }}>{link.label}</span>
+                      <FaIcon className={link.icon} style={{ fontSize: 15, color: isActive ? ACCENT : 'var(--text-muted)' }} />
+                      <span style={{ fontSize: 14, fontWeight: isActive ? 700 : 500, color: isActive ? 'var(--text-primary)' : 'var(--text-secondary)' }}>{link.label}</span>
                       {isActive && <span style={{ marginLeft: 'auto', width: 6, height: 6, borderRadius: '50%', background: ACCENT, boxShadow: `0 0 10px ${ACCENT}` }} />}
                       <NotificationBadge count={link.badge ? badges[link.badge] || 0 : 0} style={{ marginLeft: isActive ? 8 : 'auto' }} />
                     </div>
@@ -320,17 +316,17 @@ export default function DashboardSidebar({ user, isOpen, onClose }) {
               }}
             >
               <span style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                <FaIcon className="fas fa-circle-info" style={{ fontSize: 15, color: '#6a6a88' }} />
-                <span style={{ fontSize: 14, fontWeight: 500, color: '#a8a8c4' }}>Legal &amp; Info</span>
+                <FaIcon className="fas fa-circle-info" style={{ fontSize: 15, color: 'var(--text-muted)' }} />
+                <span style={{ fontSize: 14, fontWeight: 500, color: 'var(--text-secondary)' }}>Legal &amp; Info</span>
               </span>
-              <ChevronDown size={15} color="#6a6a88" style={{ transform: infoOpen ? 'rotate(180deg)' : 'none', transition: 'transform .25s ease' }} />
+              <ChevronDown size={15} color="var(--text-muted)" style={{ transform: infoOpen ? 'rotate(180deg)' : 'none', transition: 'transform .25s ease' }} />
             </button>
 
             {infoOpen && (
-              <div id="sidebar-info-links" style={{ marginTop: 4, marginLeft: 20, paddingLeft: 10, borderLeft: '1px solid rgba(255,255,255,0.07)' }}>
+              <div id="sidebar-info-links" style={{ marginTop: 4, marginLeft: 20, paddingLeft: 10, borderLeft: '1px solid var(--border-subtle)' }}>
                 {[...companyLinks, ...legalLinks].map((link) => (
                   <Link key={link.href} href={link.href} onClick={onClose} className="drawer-sub"
-                    style={{ textDecoration: 'none', display: 'block', padding: '9px 10px', borderRadius: 8, fontSize: 13, color: '#9898b8' }}>
+                    style={{ textDecoration: 'none', display: 'block', padding: '9px 10px', borderRadius: 8, fontSize: 13, color: 'var(--text-secondary)' }}>
                     {link.label}
                   </Link>
                 ))}
@@ -340,7 +336,7 @@ export default function DashboardSidebar({ user, isOpen, onClose }) {
         </nav>
 
         {/* Logout */}
-        <div style={{ padding: '14px 14px calc(14px + env(safe-area-inset-bottom, 0px))', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
+        <div style={{ padding: '14px 14px calc(14px + env(safe-area-inset-bottom, 0px))', borderTop: '1px solid var(--border-subtle)' }}>
           <button type="button" onClick={handleLogout} style={{
             width: '100%', padding: '12px', borderRadius: 10, cursor: 'pointer',
             background: 'rgba(234,57,67,0.08)', border: '1px solid rgba(234,57,67,0.2)',

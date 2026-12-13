@@ -32,7 +32,7 @@ const plans = [
     max: 4999,
     rate: 12,
     duration: 60,
-    color: '#c9a84c',
+    color: 'var(--accent-primary)',
     icon: 'fas fa-chart-line',
     coinImg: 'https://cryptologos.cc/logos/ethereum-eth-logo.png',
     featured: true,
@@ -200,7 +200,7 @@ export default function InvestmentPlans() {
       ref={sectionRef}
       id="plans"
       style={{
-        background: '#0a0a0f',
+        background: 'var(--bg-primary)',
         padding: '110px 0 120px',
         position: 'relative',
         overflow: 'hidden',
@@ -296,7 +296,7 @@ export default function InvestmentPlans() {
             border: '1px solid rgba(201,168,76,0.2)',
             fontSize: 11,
             fontWeight: 700,
-            color: '#c9a84c',
+            color: 'var(--accent-primary)',
             letterSpacing: '0.12em',
             textTransform: 'uppercase',
             marginBottom: 20,
@@ -309,13 +309,13 @@ export default function InvestmentPlans() {
             fontSize: 'clamp(28px, 4vw, 46px)',
             fontWeight: 900,
             letterSpacing: '-0.02em',
-            color: '#f0f0fa',
+            color: 'var(--text-primary)',
             marginBottom: 14,
             lineHeight: 1.1,
           }}>
             Choose Your{' '}
             <span style={{
-              background: 'linear-gradient(135deg, #c9a84c, #e8c96a)',
+              background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-light))',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
               backgroundClip: 'text',
@@ -326,7 +326,7 @@ export default function InvestmentPlans() {
 
           <p style={{
             fontSize: 16,
-            color: '#5a5a78',
+            color: 'var(--text-muted)',
             maxWidth: 480,
             margin: '0 auto',
             lineHeight: 1.7,
@@ -351,7 +351,7 @@ export default function InvestmentPlans() {
                   left: '50%',
                   transform: 'translateX(-50%)',
                   zIndex: 5,
-                  background: 'linear-gradient(135deg, #c9a84c, #a8722a)',
+                  background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
                   borderRadius: 20,
                   padding: '5px 16px',
                   fontSize: 11,
@@ -377,7 +377,7 @@ export default function InvestmentPlans() {
                   height: 44,
                   zIndex: 4,
                   opacity: 0,
-                  filter: `drop-shadow(0 6px 16px ${plan.color}60)`,
+                  filter: `drop-shadow(0 6px 16px color-mix(in srgb, ${plan.color} 38%, transparent))`,
                 }}
               >
                 <img
@@ -391,11 +391,11 @@ export default function InvestmentPlans() {
               <div
                 style={{
                   background: plan.featured
-                    ? `linear-gradient(145deg, rgba(30,26,16,0.98) 0%, rgba(20,18,10,0.99) 100%)`
-                    : 'linear-gradient(145deg, rgba(20,20,36,0.95) 0%, rgba(12,12,22,0.98) 100%)',
+                    ? `linear-gradient(145deg, color-mix(in srgb, var(--bg-card) 98%, transparent) 0%, color-mix(in srgb, var(--bg-card) 99%, transparent) 100%)`
+                    : 'linear-gradient(145deg, color-mix(in srgb, var(--bg-card) 95%, transparent) 0%, color-mix(in srgb, var(--bg-surface) 98%, transparent) 100%)',
                   border: plan.featured
                     ? `1px solid rgba(201,168,76,0.35)`
-                    : `1px solid rgba(255,255,255,0.06)`,
+                    : `1px solid var(--border-subtle)`,
                   borderRadius: cardRadius[i],
                   clipPath: clips[i],
                   padding: '32px 24px 28px',
@@ -420,7 +420,7 @@ export default function InvestmentPlans() {
                   bottom: -20, right: -8,
                   fontSize: 72,
                   fontWeight: 900,
-                  color: `${plan.color}07`,
+                  color: `color-mix(in srgb, ${plan.color} 3%, transparent)`,
                   lineHeight: 1,
                   pointerEvents: 'none',
                   userSelect: 'none',
@@ -436,12 +436,12 @@ export default function InvestmentPlans() {
                     width: 42,
                     height: 42,
                     clipPath: 'polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%)',
-                    background: `linear-gradient(135deg, ${plan.color}cc, ${plan.color}55)`,
+                    background: `linear-gradient(135deg, color-mix(in srgb, ${plan.color} 80%, transparent), color-mix(in srgb, ${plan.color} 33%, transparent))`,
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
                     marginBottom: 14,
-                    boxShadow: `0 0 20px ${plan.color}40`,
+                    boxShadow: `0 0 20px color-mix(in srgb, ${plan.color} 25%, transparent)`,
                   }}>
                     <i
                       className={plan.icon}
@@ -463,7 +463,7 @@ export default function InvestmentPlans() {
                   <div style={{
                     fontSize: 'clamp(28px, 3vw, 36px)',
                     fontWeight: 900,
-                    color: '#f0f0fa',
+                    color: 'var(--text-primary)',
                     letterSpacing: '-0.03em',
                     lineHeight: 1,
                     marginBottom: 4,
@@ -478,7 +478,7 @@ export default function InvestmentPlans() {
 
                   <div style={{
                     fontSize: 12,
-                    color: '#5a5a78',
+                    color: 'var(--text-muted)',
                     marginBottom: 16,
                   }}>
                     return in {plan.duration} days
@@ -491,15 +491,15 @@ export default function InvestmentPlans() {
                     gap: 6,
                     padding: '8px 12px',
                     borderRadius: 8,
-                    background: `${plan.color}10`,
-                    border: `1px solid ${plan.color}20`,
+                    background: `color-mix(in srgb, ${plan.color} 6%, transparent)`,
+                    border: `1px solid color-mix(in srgb, ${plan.color} 13%, transparent)`,
                     marginBottom: 20,
                   }}>
                     <i
                       className="fas fa-dollar-sign"
                       style={{ fontSize: 10, color: plan.color }}
                     ></i>
-                    <span style={{ fontSize: 12, color: '#9898b8', fontWeight: 500 }}>
+                    <span style={{ fontSize: 12, color: 'var(--text-secondary)', fontWeight: 500 }}>
                       {formatMoney(plan.min)} —{' '}
                       {plan.max ? formatMoney(plan.max) : 'Unlimited'}
                     </span>
@@ -509,7 +509,7 @@ export default function InvestmentPlans() {
                 {/* Divider */}
                 <div style={{
                   height: 1,
-                  background: `linear-gradient(90deg, ${plan.color}30, transparent)`,
+                  background: `linear-gradient(90deg, color-mix(in srgb, ${plan.color} 19%, transparent), transparent)`,
                   marginBottom: 16,
                 }} />
 
@@ -530,8 +530,8 @@ export default function InvestmentPlans() {
                         width: 18,
                         height: 18,
                         clipPath: 'polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%)',
-                        background: `${plan.color}18`,
-                        border: `1px solid ${plan.color}35`,
+                        background: `color-mix(in srgb, ${plan.color} 9%, transparent)`,
+                        border: `1px solid color-mix(in srgb, ${plan.color} 21%, transparent)`,
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
@@ -544,7 +544,7 @@ export default function InvestmentPlans() {
                       </div>
                       <span style={{
                         fontSize: 'clamp(11px, 1.2vw, 13px)',
-                        color: '#9898b8',
+                        color: 'var(--text-secondary)',
                         fontWeight: 500,
                       }}>
                         {perk}
@@ -565,10 +565,10 @@ export default function InvestmentPlans() {
                       cursor: 'pointer',
                       border: 'none',
                       background: plan.featured
-                        ? 'linear-gradient(135deg, #c9a84c, #a8722a)'
-                        : `${plan.color}18`,
-                      color: plan.featured ? '#0a0a0f' : plan.color,
-                      border: plan.featured ? 'none' : `1px solid ${plan.color}35`,
+                        ? 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))'
+                        : `color-mix(in srgb, ${plan.color} 9%, transparent)`,
+                      color: plan.featured ? 'var(--bg-primary)' : plan.color,
+                      border: plan.featured ? 'none' : `1px solid color-mix(in srgb, ${plan.color} 21%, transparent)`,
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -584,9 +584,9 @@ export default function InvestmentPlans() {
                         e.currentTarget.style.transform = 'translateY(-2px)';
                         e.currentTarget.style.boxShadow = '0 10px 32px rgba(201,168,76,0.45)';
                       } else {
-                        e.currentTarget.style.background = `${plan.color}28`;
+                        e.currentTarget.style.background = `color-mix(in srgb, ${plan.color} 16%, transparent)`;
                         e.currentTarget.style.transform = 'translateY(-2px)';
-                        e.currentTarget.style.boxShadow = `0 8px 24px ${plan.color}25`;
+                        e.currentTarget.style.boxShadow = `0 8px 24px color-mix(in srgb, ${plan.color} 15%, transparent)`;
                       }
                     }}
                     onMouseLeave={(e) => {
@@ -595,7 +595,7 @@ export default function InvestmentPlans() {
                         ? '0 4px 20px rgba(201,168,76,0.3)'
                         : 'none';
                       if (!plan.featured) {
-                        e.currentTarget.style.background = `${plan.color}18`;
+                        e.currentTarget.style.background = `color-mix(in srgb, ${plan.color} 9%, transparent)`;
                       }
                     }}
                     onMouseDown={(e) => {
@@ -620,7 +620,7 @@ export default function InvestmentPlans() {
           ref={calcRef}
           style={{
             opacity: 0,
-            background: 'linear-gradient(145deg, rgba(20,20,36,0.95), rgba(12,12,22,0.98))',
+            background: 'linear-gradient(145deg, color-mix(in srgb, var(--bg-card) 95%, transparent), color-mix(in srgb, var(--bg-surface) 98%, transparent))',
             border: '1px solid rgba(201,168,76,0.15)',
             borderRadius: '4px 40px 40px 40px',
             padding: 'clamp(28px, 4vw, 48px)',
@@ -633,7 +633,7 @@ export default function InvestmentPlans() {
             position: 'absolute',
             top: 0, left: 0, right: 0,
             height: 2,
-            background: 'linear-gradient(90deg, transparent, #c9a84c, transparent)',
+            background: 'linear-gradient(90deg, transparent, var(--accent-primary), transparent)',
           }} />
 
           <div className="calc-grid">
@@ -643,7 +643,7 @@ export default function InvestmentPlans() {
               <div style={{
                 fontSize: 11,
                 fontWeight: 700,
-                color: '#c9a84c',
+                color: 'var(--accent-primary)',
                 letterSpacing: '0.1em',
                 textTransform: 'uppercase',
                 marginBottom: 10,
@@ -654,7 +654,7 @@ export default function InvestmentPlans() {
               <h3 style={{
                 fontSize: 'clamp(20px, 3vw, 28px)',
                 fontWeight: 800,
-                color: '#f0f0fa',
+                color: 'var(--text-primary)',
                 marginBottom: 8,
                 letterSpacing: '-0.02em',
               }}>
@@ -662,7 +662,7 @@ export default function InvestmentPlans() {
               </h3>
               <p style={{
                 fontSize: 14,
-                color: '#5a5a78',
+                color: 'var(--text-muted)',
                 marginBottom: 28,
                 lineHeight: 1.6,
               }}>
@@ -687,14 +687,14 @@ export default function InvestmentPlans() {
                       fontSize: 12,
                       fontWeight: 600,
                       background: selectedPlan.name === plan.name
-                        ? `${plan.color}22`
-                        : 'rgba(255,255,255,0.04)',
+                        ? `color-mix(in srgb, ${plan.color} 13%, transparent)`
+                        : 'var(--fill-2)',
                       color: selectedPlan.name === plan.name
                         ? plan.color
-                        : '#5a5a78',
+                        : 'var(--text-muted)',
                       border: selectedPlan.name === plan.name
-                        ? `1px solid ${plan.color}40`
-                        : '1px solid rgba(255,255,255,0.06)',
+                        ? `1px solid color-mix(in srgb, ${plan.color} 25%, transparent)`
+                        : '1px solid var(--border-subtle)',
                     }}
                   >
                     {plan.name}
@@ -710,7 +710,7 @@ export default function InvestmentPlans() {
                   top: '50%',
                   transform: 'translateY(-50%)',
                   fontSize: 14,
-                  color: '#c9a84c',
+                  color: 'var(--accent-primary)',
                   fontWeight: 700,
                 }}>
                   $
@@ -724,13 +724,13 @@ export default function InvestmentPlans() {
                     width: '100%',
                     padding: '14px 14px 14px 32px',
                     borderRadius: 10,
-                    background: 'rgba(255,255,255,0.04)',
+                    background: 'var(--fill-2)',
                     border: `1px solid ${
                       calcAmount && !isValid
                         ? 'rgba(239,68,68,0.4)'
-                        : 'rgba(255,255,255,0.08)'
+                        : 'var(--border-strong)'
                     }`,
-                    color: '#f0f0fa',
+                    color: 'var(--text-primary)',
                     fontSize: 15,
                     fontWeight: 600,
                     outline: 'none',
@@ -742,7 +742,7 @@ export default function InvestmentPlans() {
                   onBlur={(e) => {
                     e.currentTarget.style.borderColor = calcAmount && !isValid
                       ? 'rgba(239,68,68,0.4)'
-                      : 'rgba(255,255,255,0.08)';
+                      : 'var(--border-strong)';
                   }}
                 />
               </div>
@@ -759,8 +759,8 @@ export default function InvestmentPlans() {
             {/* Right — results */}
             <div>
               <div style={{
-                background: 'rgba(255,255,255,0.02)',
-                border: `1px solid ${selectedPlan.color}20`,
+                background: 'var(--fill-1)',
+                border: `1px solid color-mix(in srgb, ${selectedPlan.color} 13%, transparent)`,
                 borderRadius: '16px 16px 16px 4px',
                 padding: '28px 24px',
                 position: 'relative',
@@ -780,7 +780,7 @@ export default function InvestmentPlans() {
                   gap: 10,
                   marginBottom: 24,
                   paddingBottom: 16,
-                  borderBottom: '1px solid rgba(255,255,255,0.04)',
+                  borderBottom: '1px solid var(--fill-2)',
                 }}>
                   <img
                     src={selectedPlan.coinImg}
@@ -795,7 +795,7 @@ export default function InvestmentPlans() {
                     }}>
                       {selectedPlan.name} Plan
                     </div>
-                    <div style={{ fontSize: 11, color: '#5a5a78' }}>
+                    <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>
                       {selectedPlan.rate}% in {selectedPlan.duration} days
                     </div>
                   </div>
@@ -803,19 +803,19 @@ export default function InvestmentPlans() {
 
                 {/* Result rows */}
                 {[
-                  { label: 'Principal',       value: amount > 0 ? `$${amount.toLocaleString()}` : '—', color: '#9898b8' },
+                  { label: 'Principal',       value: amount > 0 ? `$${amount.toLocaleString()}` : '—', color: 'var(--text-secondary)' },
                   { label: 'Expected Profit', value: amount > 0 && isValid ? `+$${profit.toFixed(2)}` : '—', color: '#22c55e' },
                   { label: 'Daily Return',    value: amount > 0 && isValid ? `+$${daily.toFixed(2)}/day` : '—', color: selectedPlan.color },
-                  { label: 'Total Return',    value: amount > 0 && isValid ? `$${total.toFixed(2)}` : '—', color: '#f0f0fa' },
+                  { label: 'Total Return',    value: amount > 0 && isValid ? `$${total.toFixed(2)}` : '—', color: 'var(--text-primary)' },
                 ].map((row, j) => (
                   <div key={j} style={{
                     display: 'flex',
                     justifyContent: 'space-between',
                     alignItems: 'center',
                     padding: '10px 0',
-                    borderBottom: j < 3 ? '1px solid rgba(255,255,255,0.03)' : 'none',
+                    borderBottom: j < 3 ? '1px solid var(--fill-1)' : 'none',
                   }}>
-                    <span style={{ fontSize: 13, color: '#5a5a78' }}>{row.label}</span>
+                    <span style={{ fontSize: 13, color: 'var(--text-muted)' }}>{row.label}</span>
                     <span style={{
                       fontSize: j === 3 ? 18 : 14,
                       fontWeight: j === 3 ? 800 : 600,
@@ -833,8 +833,8 @@ export default function InvestmentPlans() {
                     marginTop: 16,
                     padding: '10px 14px',
                     borderRadius: 8,
-                    background: `${selectedPlan.color}10`,
-                    border: `1px solid ${selectedPlan.color}20`,
+                    background: `color-mix(in srgb, ${selectedPlan.color} 6%, transparent)`,
+                    border: `1px solid color-mix(in srgb, ${selectedPlan.color} 13%, transparent)`,
                     display: 'flex',
                     alignItems: 'center',
                     gap: 8,
@@ -843,7 +843,7 @@ export default function InvestmentPlans() {
                       className="fas fa-calendar-check"
                       style={{ color: selectedPlan.color, fontSize: 12 }}
                     ></i>
-                    <span style={{ fontSize: 12, color: '#9898b8' }}>
+                    <span style={{ fontSize: 12, color: 'var(--text-secondary)' }}>
                       Matures on{' '}
                       <strong style={{ color: selectedPlan.color }}>
                         {new Date(
@@ -868,7 +868,7 @@ export default function InvestmentPlans() {
                       fontSize: 14,
                       fontWeight: 700,
                       cursor: 'pointer',
-                      background: 'linear-gradient(135deg, #c9a84c, #a8722a)',
+                      background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
                       color: '#0a0a0f',
                       border: 'none',
                       display: 'flex',

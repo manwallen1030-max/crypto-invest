@@ -7,7 +7,7 @@ import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import FAQModal from '../shared/FAQModal';
 import { platformLinks, companyLinks, legalLinks } from '@/lib/siteConfig';
-
+import Logo from '@/components/ui/Logo';
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const linkColumns = [
@@ -19,7 +19,7 @@ const linkColumns = [
 
 const socials = [
   { icon: 'fab fa-x-twitter',  href: '#', color: '#818cf8' },
-  { icon: 'fab fa-telegram',   href: '#', color: '#c9a84c' },
+  { icon: 'fab fa-telegram',   href: '#', color: 'var(--accent-primary)' },
   { icon: 'fab fa-discord',    href: '#', color: '#22c55e' },
   { icon: 'fab fa-instagram',  href: '#', color: '#ef4444' },
   { icon: 'fab fa-linkedin-in', href: '#', color: '#818cf8' },
@@ -87,7 +87,7 @@ export default function Footer() {
     <footer
       ref={sectionRef}
       style={{
-        background: '#08080d',
+        background: 'var(--bg-surface)',
         borderTop: '1px solid rgba(201,168,76,0.1)',
         position: 'relative',
         overflow: 'hidden',
@@ -110,7 +110,7 @@ export default function Footer() {
           display: inline-block;
         }
         .footer-link:hover {
-          color: #c9a84c !important;
+          color: var(--accent-primary) !important;
           padding-left: 4px;
         }
         .footer-newsletter-btn {
@@ -158,29 +158,11 @@ export default function Footer() {
 
           {/* Brand column */}
           <div ref={(el) => (columnsRef.current[0] = el)} style={{ opacity: 0 }}>
-            <Link
-              href="/"
-              style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none', marginBottom: 18 }}
-            >
-              <div style={{
-                width: 36, height: 36,
-                borderRadius: 10,
-                background: 'linear-gradient(135deg, #c9a84c, #a8722a)',
-                display: 'flex', alignItems: 'center', justifyContent: 'center',
-                boxShadow: '0 0 16px rgba(201,168,76,0.25)',
-              }}>
-                <i className="fas fa-chart-line" style={{ color: '#0a0a0f', fontSize: 14 }}></i>
-              </div>
-              <span style={{
-                fontSize: 20, fontWeight: 900, letterSpacing: '-0.02em',
-                background: 'linear-gradient(135deg, #f0f0fa 0%, #c9a84c 60%)',
-                WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text',
-              }}>
-                VAULTEX
-              </span>
-            </Link>
+             <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none' }}>
+                <Logo />
+              </Link>
 
-            <p style={{ fontSize: 13.5, color: '#5a5a78', lineHeight: 1.75, marginBottom: 22, maxWidth: 300 }}>
+            <p style={{ fontSize: 13.5, color: 'var(--text-muted)', lineHeight: 1.75, marginBottom: 22, maxWidth: 300 }}>
               A trusted crypto investment platform helping thousands grow their wealth through secure, transparent, and rewarding plans.
             </p>
 
@@ -194,8 +176,8 @@ export default function Footer() {
                   style={{
                     width: 30, height: 30,
                     borderRadius: '50%',
-                    background: `${coin.color}18`,
-                    border: `1px solid ${coin.color}35`,
+                    background: `color-mix(in srgb, ${coin.color} 9%, transparent)`,
+                    border: `1px solid color-mix(in srgb, ${coin.color} 21%, transparent)`,
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                   }}
                 >
@@ -214,21 +196,21 @@ export default function Footer() {
                   style={{
                     width: 36, height: 36,
                     borderRadius: 10,
-                    background: 'rgba(255,255,255,0.03)',
-                    border: '1px solid rgba(255,255,255,0.08)',
+                    background: 'var(--fill-1)',
+                    border: '1px solid var(--border-strong)',
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    color: '#9898b8',
+                    color: 'var(--text-secondary)',
                     textDecoration: 'none',
                   }}
                   onMouseEnter={(e) => {
-                    e.currentTarget.style.borderColor = `${social.color}50`;
-                    e.currentTarget.style.background = `${social.color}15`;
+                    e.currentTarget.style.borderColor = `color-mix(in srgb, ${social.color} 31%, transparent)`;
+                    e.currentTarget.style.background = `color-mix(in srgb, ${social.color} 8%, transparent)`;
                     e.currentTarget.style.color = social.color;
                   }}
                   onMouseLeave={(e) => {
-                    e.currentTarget.style.borderColor = 'rgba(255,255,255,0.08)';
-                    e.currentTarget.style.background = 'rgba(255,255,255,0.03)';
-                    e.currentTarget.style.color = '#9898b8';
+                    e.currentTarget.style.borderColor = 'var(--border-strong)';
+                    e.currentTarget.style.background = 'var(--fill-1)';
+                    e.currentTarget.style.color = 'var(--text-secondary)';
                   }}
                 >
                   <i className={social.icon} style={{ fontSize: 14 }}></i>
@@ -240,7 +222,7 @@ export default function Footer() {
           {/* Link columns */}
           {linkColumns.map((col, i) => {
             const headingStyle = {
-              fontSize: 12.5, fontWeight: 700, color: '#f0f0fa',
+              fontSize: 12.5, fontWeight: 700, color: 'var(--text-primary)',
               letterSpacing: '0.06em', textTransform: 'uppercase',
               marginBottom: 20,
             };
@@ -258,7 +240,7 @@ export default function Footer() {
                       display: 'flex', alignItems: 'center', justifyContent: 'space-between',
                       gap: 10, width: '100%', maxWidth: 190,
                       background: 'none', border: 'none', padding: 0, cursor: 'pointer',
-                      color: legalOpen ? '#c9a84c' : '#f0f0fa',
+                      color: legalOpen ? 'var(--accent-primary)' : 'var(--text-primary)',
                       transition: 'color 0.2s ease',
                     }}
                   >
@@ -298,7 +280,7 @@ export default function Footer() {
                             }
                           }}
                           className="footer-link"
-                          style={{ fontSize: 13.5, color: '#8888a8', textDecoration: 'none' }}
+                          style={{ fontSize: 13.5, color: 'var(--text-secondary)', textDecoration: 'none' }}
                         >
                           {link.label}
                         </Link>
@@ -330,10 +312,10 @@ export default function Footer() {
           }}
         >
           <div>
-            <div style={{ fontSize: 15.5, fontWeight: 700, color: '#f0f0fa', marginBottom: 4 }}>
+            <div style={{ fontSize: 15.5, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 4 }}>
               Get market insights in your inbox
             </div>
-            <div style={{ fontSize: 13, color: '#5a5a78' }}>
+            <div style={{ fontSize: 13, color: 'var(--text-muted)' }}>
               Weekly updates on crypto trends and new investment plans. No spam.
             </div>
           </div>
@@ -348,9 +330,9 @@ export default function Footer() {
               style={{
                 padding: '12px 18px',
                 borderRadius: 10,
-                border: '1px solid rgba(255,255,255,0.1)',
-                background: 'rgba(10,10,15,0.6)',
-                color: '#f0f0fa',
+                border: '1px solid var(--border-strong)',
+                background: 'color-mix(in srgb, var(--bg-primary) 60%, transparent)',
+                color: 'var(--text-primary)',
                 fontSize: 13.5,
                 outline: 'none',
                 minWidth: 220,
@@ -367,7 +349,7 @@ export default function Footer() {
                 cursor: 'pointer',
                 background: subscribed
                   ? 'linear-gradient(135deg, #22c55e, #16a34a)'
-                  : 'linear-gradient(135deg, #c9a84c, #a8722a)',
+                  : 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
                 color: '#0a0a0f',
                 border: 'none',
                 whiteSpace: 'nowrap',
@@ -390,7 +372,7 @@ export default function Footer() {
           ref={bottomRef}
           style={{
             opacity: 0,
-            borderTop: '1px solid rgba(255,255,255,0.06)',
+            borderTop: '1px solid var(--border-subtle)',
             padding: '26px 0',
             display: 'flex',
             alignItems: 'center',
@@ -399,16 +381,16 @@ export default function Footer() {
             flexWrap: 'wrap',
           }}
         >
-          <span style={{ fontSize: 12.5, color: '#5a5a78' }}>
+          <span style={{ fontSize: 12.5, color: 'var(--text-muted)' }}>
             © {new Date().getFullYear()} VAULTEX. All rights reserved.
           </span>
 
-          <span style={{ fontSize: 12, color: '#5a5a78', flexBasis: '100%', lineHeight: 1.7 }}>
+          <span style={{ fontSize: 12, color: 'var(--text-muted)', flexBasis: '100%', lineHeight: 1.7 }}>
             Investing in digital assets involves risk, including the loss of your capital. Returns are not guaranteed.{' '}
-            <Link href="/legal/risk-disclosure" style={{ color: '#8888a8' }}>Read the Risk Disclosure</Link>.
+            <Link href="/legal/risk-disclosure" style={{ color: 'var(--text-secondary)' }}>Read the Risk Disclosure</Link>.
           </span>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12.5, color: '#5a5a78' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12.5, color: 'var(--text-muted)' }}>
             <span style={{
               width: 6, height: 6, borderRadius: '50%',
               background: '#22c55e',

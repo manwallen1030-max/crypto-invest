@@ -41,14 +41,14 @@ export default function MarketTicker() {
       aria-label="Live crypto prices"
       style={{
         height: 38, overflow: 'hidden', position: 'relative',
-        background: '#0c0c14', borderBottom: '1px solid rgba(255,255,255,0.05)',
+        background: 'var(--bg-primary)', borderBottom: '1px solid var(--fill-2)',
         display: 'flex', alignItems: 'center',
       }}
     >
       {loading && !coins.length ? (
-        <div style={{ padding: '0 20px', fontSize: 11.5, color: '#6a6a88' }}>Loading live prices…</div>
+        <div style={{ padding: '0 20px', fontSize: 11.5, color: 'var(--text-muted)' }}>Loading live prices…</div>
       ) : !coins.length ? (
-        <div style={{ padding: '0 20px', fontSize: 11.5, color: '#6a6a88' }}>Live prices unavailable right now</div>
+        <div style={{ padding: '0 20px', fontSize: 11.5, color: 'var(--text-muted)' }}>Live prices unavailable right now</div>
       ) : (
         <div ref={trackRef} style={{ display: 'flex', gap: 28, paddingLeft: 20, whiteSpace: 'nowrap', willChange: 'transform' }}>
           {items.map((c, i) => {
@@ -58,8 +58,8 @@ export default function MarketTicker() {
             return (
               <span key={`${c.id}-${i}`} style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: 12 }}>
                 <CoinLogo src={c.image} symbol={c.symbol} size={16} />
-                <b style={{ color: '#f0f0fa', fontWeight: 700 }}>{c.symbol}</b>
-                <span style={{ color: '#9898b8', fontVariantNumeric: 'tabular-nums' }}>{formatUsd(c.price)}</span>
+                <b style={{ color: 'var(--text-primary)', fontWeight: 700 }}>{c.symbol}</b>
+                <span style={{ color: 'var(--text-secondary)', fontVariantNumeric: 'tabular-nums' }}>{formatUsd(c.price)}</span>
                 <span style={{
                   display: 'inline-flex', alignItems: 'center', gap: 3, fontWeight: 600,
                   color: up ? '#16c784' : '#ea3943', fontVariantNumeric: 'tabular-nums',
@@ -72,8 +72,8 @@ export default function MarketTicker() {
         </div>
       )}
       {/* edge fades */}
-      <div aria-hidden style={{ position: 'absolute', inset: '0 auto 0 0', width: 28, background: 'linear-gradient(90deg,#0c0c14,transparent)', pointerEvents: 'none' }} />
-      <div aria-hidden style={{ position: 'absolute', inset: '0 0 0 auto', width: 28, background: 'linear-gradient(270deg,#0c0c14,transparent)', pointerEvents: 'none' }} />
+      <div aria-hidden style={{ position: 'absolute', inset: '0 auto 0 0', width: 28, background: 'linear-gradient(90deg,var(--bg-primary),transparent)', pointerEvents: 'none' }} />
+      <div aria-hidden style={{ position: 'absolute', inset: '0 0 0 auto', width: 28, background: 'linear-gradient(270deg,var(--bg-primary),transparent)', pointerEvents: 'none' }} />
     </div>
   );
 }

@@ -13,17 +13,17 @@ function FormInput({ label, name, type = 'text', value, onChange, placeholder, e
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-      <label style={{ fontSize: 13, fontWeight: 600, color: '#9898b8', display: 'flex', alignItems: 'center', gap: 4 }}>
+      <label style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: 4 }}>
         {label}
-        {required && <span style={{ color: '#c9a84c', fontSize: 12 }}>*</span>}
+        {required && <span style={{ color: 'var(--accent-primary)', fontSize: 12 }}>*</span>}
       </label>
       <div style={{ position: 'relative' }}>
-        {icon && <div style={{ position: 'absolute', left: 14, top: '50%', transform: 'translateY(-50%)', color: error ? '#ef4444' : '#5a5a78', fontSize: 13, zIndex: 1 }}><i className={icon}></i></div>}
+        {icon && <div style={{ position: 'absolute', left: 14, top: '50%', transform: 'translateY(-50%)', color: error ? '#ef4444' : 'var(--text-muted)', fontSize: 13, zIndex: 1 }}><i className={icon}></i></div>}
         <input
           type={inputType} name={name} value={value} onChange={onChange} placeholder={placeholder}
-          style={{ width: '100%', padding: `13px ${isPassword ? '44px' : '14px'} 13px ${icon ? '40px' : '14px'}`, background: 'rgba(255,255,255,0.04)', border: `1px solid ${error ? 'rgba(239,68,68,0.5)' : 'rgba(255,255,255,0.08)'}`, borderRadius: 10, color: '#f0f0fa', fontSize: 14, outline: 'none', transition: 'all 0.2s ease' }}
-          onFocus={(e) => { e.currentTarget.style.borderColor = error ? 'rgba(239,68,68,0.6)' : 'rgba(201,168,76,0.5)'; e.currentTarget.style.background = 'rgba(255,255,255,0.06)'; }}
-          onBlur={(e) => { e.currentTarget.style.borderColor = error ? 'rgba(239,68,68,0.5)' : 'rgba(255,255,255,0.08)'; e.currentTarget.style.background = 'rgba(255,255,255,0.04)'; }}
+          style={{ width: '100%', padding: `13px ${isPassword ? '44px' : '14px'} 13px ${icon ? '40px' : '14px'}`, background: 'var(--fill-2)', border: `1px solid ${error ? 'rgba(239,68,68,0.5)' : 'var(--border-strong)'}`, borderRadius: 10, color: 'var(--text-primary)', fontSize: 14, outline: 'none', transition: 'all 0.2s ease' }}
+          onFocus={(e) => { e.currentTarget.style.borderColor = error ? 'rgba(239,68,68,0.6)' : 'rgba(201,168,76,0.5)'; e.currentTarget.style.background = 'var(--border-subtle)'; }}
+          onBlur={(e) => { e.currentTarget.style.borderColor = error ? 'rgba(239,68,68,0.5)' : 'var(--border-strong)'; e.currentTarget.style.background = 'var(--fill-2)'; }}
         />
       </div>
       {error && <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, color: '#ef4444' }}><i className="fas fa-circle-exclamation" style={{ fontSize: 11 }}></i>{error}</div>}
@@ -65,14 +65,14 @@ export default function ResendVerificationPage() {
 
   if (step === 'sent') {
     return (
-      <div ref={pageRef} style={{ minHeight: '100vh', background: '#0a0a0f', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '40px 24px' }}>
+      <div ref={pageRef} style={{ minHeight: '100vh', background: 'var(--bg-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '40px 24px' }}>
         <div style={{ width: '100%', maxWidth: 440 }}>
-          <div ref={cardRef} style={{ background: 'linear-gradient(145deg, rgba(20,20,36,0.98), rgba(12,12,22,0.99))', border: '1px solid rgba(16,185,129,0.15)', borderRadius: '4px 24px 24px 24px', padding: '40px 36px' }}>
+          <div ref={cardRef} style={{ background: 'linear-gradient(145deg, color-mix(in srgb, var(--bg-card) 98%, transparent), color-mix(in srgb, var(--bg-surface) 99%, transparent))', border: '1px solid rgba(16,185,129,0.15)', borderRadius: '4px 24px 24px 24px', padding: '40px 36px' }}>
             <div style={{ textAlign: 'center' }}>
               <div style={{ margin: '0 auto 20px', width: 56, height: 56, borderRadius: '50%', background: 'rgba(16,185,129,0.1)', border: '1px solid rgba(16,185,129,0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 24, color: '#10b981' }}>✓</div>
-              <h1 style={{ fontSize: 24, fontWeight: 800, color: '#f0f0fa', marginBottom: 12 }}>Check your email</h1>
-              <p style={{ fontSize: 14, color: '#5a5a78' }}>If an account exists for <strong style={{color: '#c9a84c'}}>{form.email}</strong>, we've sent a new verification link (valid 24 hours).</p>
-              <Link href="/login" style={{ display: 'inline-block', marginTop: 24, padding: '15px 32px', borderRadius: 10, fontSize: 15, fontWeight: 700, background: 'linear-gradient(135deg, #c9a84c, #a8722a)', color: '#0a0a0f', textDecoration: 'none' }}>Go to Login</Link>
+              <h1 style={{ fontSize: 24, fontWeight: 800, color: 'var(--text-primary)', marginBottom: 12 }}>Check your email</h1>
+              <p style={{ fontSize: 14, color: 'var(--text-muted)' }}>If an account exists for <strong style={{color: 'var(--accent-primary)'}}>{form.email}</strong>, we've sent a new verification link (valid 24 hours).</p>
+              <Link href="/login" style={{ display: 'inline-block', marginTop: 24, padding: '15px 32px', borderRadius: 10, fontSize: 15, fontWeight: 700, background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))', color: '#0a0a0f', textDecoration: 'none' }}>Go to Login</Link>
             </div>
           </div>
         </div>
@@ -81,20 +81,20 @@ export default function ResendVerificationPage() {
   }
 
   return (
-    <div ref={pageRef} style={{ minHeight: '100vh', background: '#0a0a0f', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '40px 24px' }}>
+    <div ref={pageRef} style={{ minHeight: '100vh', background: 'var(--bg-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '40px 24px' }}>
       <div style={{ width: '100%', maxWidth: 440 }}>
-        <div ref={cardRef} style={{ background: 'linear-gradient(145deg, rgba(20,20,36,0.98), rgba(12,12,22,0.99))', border: '1px solid rgba(201,168,76,0.15)', borderRadius: '4px 24px 24px 24px', padding: '40px 36px' }}>
+        <div ref={cardRef} style={{ background: 'linear-gradient(145deg, color-mix(in srgb, var(--bg-card) 98%, transparent), color-mix(in srgb, var(--bg-surface) 99%, transparent))', border: '1px solid rgba(201,168,76,0.15)', borderRadius: '4px 24px 24px 24px', padding: '40px 36px' }}>
           <div style={{ marginBottom: 32 }}>
-            <h1 style={{ fontSize: 24, fontWeight: 800, color: '#f0f0fa', marginBottom: 6 }}>Resend verification email</h1>
-            <p style={{ fontSize: 14, color: '#5a5a78' }}>Enter your email to receive a new verification link.</p>
+            <h1 style={{ fontSize: 24, fontWeight: 800, color: 'var(--text-primary)', marginBottom: 6 }}>Resend verification email</h1>
+            <p style={{ fontSize: 14, color: 'var(--text-muted)' }}>Enter your email to receive a new verification link.</p>
           </div>
           <form ref={formRef} onSubmit={handleSubmit} noValidate>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
               <div className="form-field"><FormInput label="Email Address" name="email" type="email" required value={form.email} onChange={handleChange} placeholder="you@example.com" icon="fas fa-envelope" error={errors.email} /></div>
-              <div className="form-field"><button type="submit" disabled={loading} style={{ width: '100%', padding: '15px', borderRadius: 10, fontSize: 15, fontWeight: 700, cursor: loading ? 'not-allowed' : 'pointer', background: loading ? 'rgba(201,168,76,0.4)' : 'linear-gradient(135deg, #c9a84c, #a8722a)', color: '#0a0a0f', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10 }}>{loading ? <> <i className="fas fa-spinner fa-spin"></i> Sending... </> : <> Send Verification Email <i className="fas fa-paper-plane" style={{ fontSize: 13 }}></i> </>}</button></div>
+              <div className="form-field"><button type="submit" disabled={loading} style={{ width: '100%', padding: '15px', borderRadius: 10, fontSize: 15, fontWeight: 700, cursor: loading ? 'not-allowed' : 'pointer', background: loading ? 'rgba(201,168,76,0.4)' : 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))', color: '#0a0a0f', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10 }}>{loading ? <> <i className="fas fa-spinner fa-spin"></i> Sending... </> : <> Send Verification Email <i className="fas fa-paper-plane" style={{ fontSize: 13 }}></i> </>}</button></div>
             </div>
           </form>
-          <div style={{ textAlign: 'center', marginTop: 24 }}><Link href="/login" style={{ fontSize: 13, color: '#c9a84c', textDecoration: 'none', fontWeight: 600 }}>← Back to Login</Link></div>
+          <div style={{ textAlign: 'center', marginTop: 24 }}><Link href="/login" style={{ fontSize: 13, color: 'var(--accent-primary)', textDecoration: 'none', fontWeight: 600 }}>← Back to Login</Link></div>
         </div>
       </div>
     </div>

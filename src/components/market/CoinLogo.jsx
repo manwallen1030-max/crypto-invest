@@ -12,9 +12,9 @@ export default function CoinLogo({ src, symbol = '?', size = 32 }) {
       <span style={{
         width: size, height: size, borderRadius: '50%', flexShrink: 0,
         display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-        background: '#1e1e35',
-        border: '1px solid rgba(255,255,255,0.08)',
-        color: '#e8c96a', fontWeight: 800, fontSize: Math.round(size * 0.38),
+        background: 'var(--bg-elevated)',
+        border: '1px solid var(--border-strong)',
+        color: 'var(--accent-light)', fontWeight: 800, fontSize: Math.round(size * 0.38),
       }}>
         {symbol.slice(0, 1)}
       </span>

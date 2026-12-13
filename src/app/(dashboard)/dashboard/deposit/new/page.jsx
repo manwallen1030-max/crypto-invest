@@ -136,17 +136,17 @@ export default function DepositNowPage() {
     <div ref={pageRef} style={{ maxWidth: 640 }}>
 
       <div className="deposit-section" style={{ marginBottom: 24 }}>
-        <h1 style={{ fontSize: 24, fontWeight: 800, color: '#f0f0fa', marginBottom: 4, letterSpacing: '-0.02em' }}>
+        <h1 style={{ fontSize: 24, fontWeight: 800, color: 'var(--text-primary)', marginBottom: 4, letterSpacing: '-0.02em' }}>
           Deposit Funds
         </h1>
-        <p style={{ fontSize: 13.5, color: '#6a6a88' }}>
+        <p style={{ fontSize: 13.5, color: 'var(--text-muted)' }}>
           Send funds to the address below, then submit proof for review.
         </p>
       </div>
 
       <div className="deposit-section" style={{
-        background: '#13131f',
-        border: '1px solid rgba(255,255,255,0.06)',
+        background: 'var(--bg-card)',
+        border: '1px solid var(--border-subtle)',
         borderRadius: 16, padding: '26px', marginBottom: 20,
       }}>
         <form onSubmit={handleSubmit}>
@@ -154,7 +154,7 @@ export default function DepositNowPage() {
 
             {/* Method selector */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-              <label style={{ fontSize: 13, fontWeight: 600, color: '#9898b8' }}>Payment Method</label>
+              <label style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-secondary)' }}>Payment Method</label>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(110px, 1fr))', gap: 8 }}>
                 {Object.entries(PAYMENT_METHODS).map(([key, m]) => (
                   <button
@@ -163,14 +163,14 @@ export default function DepositNowPage() {
                     onClick={() => { setMethod(key); setErrors((p) => ({ ...p, method: '' })); }}
                     style={{
                       padding: '12px 10px', borderRadius: 10, cursor: 'pointer',
-                      background: method === key ? `${m.color}18` : 'rgba(255,255,255,0.03)',
-                      border: `1px solid ${method === key ? `${m.color}60` : 'rgba(255,255,255,0.08)'}`,
+                      background: method === key ? `color-mix(in srgb, ${m.color} 9%, transparent)` : 'var(--fill-1)',
+                      border: `1px solid ${method === key ? `color-mix(in srgb, ${m.color} 38%, transparent)` : 'var(--border-strong)'}`,
                       display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6,
                       transition: 'all 0.2s ease',
                     }}
                   >
-                    <FaIcon className={m.icon} style={{ fontSize: 16, color: method === key ? m.color : '#9898b8' }} />
-                    <span style={{ fontSize: 11, fontWeight: 600, color: method === key ? m.color : '#9898b8' }}>
+                    <FaIcon className={m.icon} style={{ fontSize: 16, color: method === key ? m.color : 'var(--text-secondary)' }} />
+                    <span style={{ fontSize: 11, fontWeight: 600, color: method === key ? m.color : 'var(--text-secondary)' }}>
                       {m.label}
                     </span>
                   </button>
@@ -183,19 +183,19 @@ export default function DepositNowPage() {
             {method && method !== 'PAYSTACK' && (
               loadingAddresses ? (
                 <div style={{ display: 'flex', justifyContent: 'center', padding: '16px 0' }}>
-                  <FaIcon className="fas fa-spinner fa-spin" style={{ color: '#c9a84c' }} />
+                  <FaIcon className="fas fa-spinner fa-spin" style={{ color: 'var(--accent-primary)' }} />
                 </div>
               ) : selectedAddress ? (
                 <div style={{
                   padding: '14px 16px', borderRadius: 12,
                   background: 'rgba(201,168,76,0.05)', border: '1px solid rgba(201,168,76,0.2)',
                 }}>
-                  <div style={{ fontSize: 11.5, color: '#9898b8', marginBottom: 6, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                  <div style={{ fontSize: 11.5, color: 'var(--text-secondary)', marginBottom: 6, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                     Send to this {PAYMENT_METHODS[method].label} address
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                     <code style={{
-                      flex: 1, fontSize: 12.5, color: '#f0f0fa', wordBreak: 'break-all',
+                      flex: 1, fontSize: 12.5, color: 'var(--text-primary)', wordBreak: 'break-all',
                       fontFamily: 'monospace',
                     }}>
                       {selectedAddress.address}
@@ -206,7 +206,7 @@ export default function DepositNowPage() {
                       style={{
                         flexShrink: 0, padding: '7px 12px', borderRadius: 8, fontSize: 11.5, fontWeight: 700,
                         background: copied ? 'rgba(22,199,132,0.15)' : 'rgba(201,168,76,0.15)',
-                        color: copied ? '#16c784' : '#c9a84c',
+                        color: copied ? '#16c784' : 'var(--accent-primary)',
                         border: `1px solid ${copied ? 'rgba(22,199,132,0.3)' : 'rgba(201,168,76,0.3)'}`,
                         cursor: 'pointer', whiteSpace: 'nowrap',
                       }}
@@ -215,16 +215,16 @@ export default function DepositNowPage() {
                     </button>
                   </div>
                   {selectedAddress.network && (
-                    <div style={{ fontSize: 11, color: '#6a6a88', marginTop: 6 }}>Network: {selectedAddress.network}</div>
+                    <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 6 }}>Network: {selectedAddress.network}</div>
                   )}
                   {selectedAddress.instructions && (
-                    <div style={{ fontSize: 11.5, color: '#9898b8', marginTop: 8, lineHeight: 1.6 }}>{selectedAddress.instructions}</div>
+                    <div style={{ fontSize: 11.5, color: 'var(--text-secondary)', marginTop: 8, lineHeight: 1.6 }}>{selectedAddress.instructions}</div>
                   )}
                 </div>
               ) : (
                 <div style={{
-                  padding: '14px 16px', borderRadius: 12, fontSize: 12.5, color: '#9898b8',
-                  background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.06)',
+                  padding: '14px 16px', borderRadius: 12, fontSize: 12.5, color: 'var(--text-secondary)',
+                  background: 'var(--fill-1)', border: '1px solid var(--border-subtle)',
                 }}>
                   No deposit address is configured for {PAYMENT_METHODS[method].label} yet. Please contact support.
                 </div>
@@ -233,9 +233,9 @@ export default function DepositNowPage() {
 
             {/* Amount */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-              <label style={{ fontSize: 13, fontWeight: 600, color: '#9898b8' }}>Amount (USD)</label>
+              <label style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-secondary)' }}>Amount (USD)</label>
               <div style={{ position: 'relative' }}>
-                <span style={{ position: 'absolute', left: 14, top: '50%', transform: 'translateY(-50%)', color: '#6a6a88', fontSize: 14 }}>$</span>
+                <span style={{ position: 'absolute', left: 14, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)', fontSize: 14 }}>$</span>
                 <input
                   type="number" min="1" step="0.01"
                   value={amount}
@@ -243,9 +243,9 @@ export default function DepositNowPage() {
                   placeholder="0.00"
                   style={{
                     width: '100%', padding: '12px 14px 12px 28px', borderRadius: 10,
-                    background: 'rgba(255,255,255,0.04)',
-                    border: `1px solid ${errors.amount ? 'rgba(234,57,67,0.5)' : 'rgba(255,255,255,0.08)'}`,
-                    color: '#f0f0fa', fontSize: 14, outline: 'none',
+                    background: 'var(--fill-2)',
+                    border: `1px solid ${errors.amount ? 'rgba(234,57,67,0.5)' : 'var(--border-strong)'}`,
+                    color: 'var(--text-primary)', fontSize: 14, outline: 'none',
                   }}
                 />
               </div>
@@ -254,8 +254,8 @@ export default function DepositNowPage() {
 
             {/* Tx hash (optional) */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-              <label style={{ fontSize: 13, fontWeight: 600, color: '#9898b8' }}>
-                Transaction Hash <span style={{ color: '#6a6a88', fontWeight: 400 }}>(optional)</span>
+              <label style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-secondary)' }}>
+                Transaction Hash <span style={{ color: 'var(--text-muted)', fontWeight: 400 }}>(optional)</span>
               </label>
               <input
                 value={txHash}
@@ -263,33 +263,33 @@ export default function DepositNowPage() {
                 placeholder="0x..."
                 style={{
                   padding: '12px 14px', borderRadius: 10,
-                  background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)',
-                  color: '#f0f0fa', fontSize: 13.5, outline: 'none', fontFamily: 'monospace',
+                  background: 'var(--fill-2)', border: '1px solid var(--border-strong)',
+                  color: 'var(--text-primary)', fontSize: 13.5, outline: 'none', fontFamily: 'monospace',
                 }}
               />
             </div>
 
             {/* Proof upload */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-              <label style={{ fontSize: 13, fontWeight: 600, color: '#9898b8' }}>Proof of Payment</label>
+              <label style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-secondary)' }}>Proof of Payment</label>
               <div
                 onClick={() => fileRef.current?.click()}
                 style={{
-                  border: `1.5px dashed ${errors.proof ? 'rgba(234,57,67,0.5)' : proof ? 'rgba(201,168,76,0.4)' : 'rgba(255,255,255,0.15)'}`,
+                  border: `1.5px dashed ${errors.proof ? 'rgba(234,57,67,0.5)' : proof ? 'rgba(201,168,76,0.4)' : 'var(--border-strong)'}`,
                   borderRadius: 12, padding: proof ? 12 : '24px 16px', textAlign: 'center', cursor: 'pointer',
-                  background: proof ? 'rgba(201,168,76,0.04)' : 'rgba(255,255,255,0.02)',
+                  background: proof ? 'rgba(201,168,76,0.04)' : 'var(--fill-1)',
                 }}
               >
                 {proof ? (
-                  <div style={{ fontSize: 13, color: '#f0f0fa', fontWeight: 600 }}>
-                    <FaIcon className="fas fa-file-check" style={{ color: '#c9a84c', marginRight: 8 }} />
+                  <div style={{ fontSize: 13, color: 'var(--text-primary)', fontWeight: 600 }}>
+                    <FaIcon className="fas fa-file-check" style={{ color: 'var(--accent-primary)', marginRight: 8 }} />
                     {proof.name}
-                    <div style={{ fontSize: 11, color: '#6a6a88', fontWeight: 400, marginTop: 4 }}>Tap to change</div>
+                    <div style={{ fontSize: 11, color: 'var(--text-muted)', fontWeight: 400, marginTop: 4 }}>Tap to change</div>
                   </div>
                 ) : (
                   <>
-                    <FaIcon className="fas fa-cloud-arrow-up" style={{ fontSize: 20, color: '#6a6a88', marginBottom: 6, display: 'block' }} />
-                    <div style={{ fontSize: 12.5, color: '#9898b8' }}>Screenshot or receipt of your transaction</div>
+                    <FaIcon className="fas fa-cloud-arrow-up" style={{ fontSize: 20, color: 'var(--text-muted)', marginBottom: 6, display: 'block' }} />
+                    <div style={{ fontSize: 12.5, color: 'var(--text-secondary)' }}>Screenshot or receipt of your transaction</div>
                   </>
                 )}
                 <input
@@ -306,7 +306,7 @@ export default function DepositNowPage() {
               disabled={submitting || paystackLoading}
               style={{
                 padding: '13px', borderRadius: 10, fontSize: 14, fontWeight: 700,
-                background: (submitting || paystackLoading) ? 'rgba(201,168,76,0.4)' : 'linear-gradient(135deg, #c9a84c, #a8722a)',
+                background: (submitting || paystackLoading) ? 'rgba(201,168,76,0.4)' : 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
                 color: '#0a0a0f', border: 'none', cursor: (submitting || paystackLoading) ? 'not-allowed' : 'pointer',
                 display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
               }}

@@ -59,8 +59,8 @@ export function CountUp({ cents, hidden, style }) {
 // A leather billfold, drawn the way a real one looks from the front: cash and
 // cards poking out of the pocket, a stitched leather body, a snap tongue, and
 // the balance foil-stamped in gold. Flat colours and plain edges only.
-const GOLD = '#c9a84c';
-const GOLD_LIGHT = '#e8c96a';
+const GOLD = 'var(--accent-primary)';
+const GOLD_LIGHT = 'var(--accent-light)';
 const LEATHER = '#1d1812';
 const LEATHER_BACK = '#14100c';
 
@@ -160,7 +160,7 @@ export default function WalletCard({ user, balance = 0, profit = 0, deposited = 
           </SlotCard>
           <SlotCard x={42} y={54} rot={-1} fill="#34b8a6" />
           <SlotCard x={26} y={66} rot={-5} fill={GOLD}>
-            <rect x={26 + 16} y={66 + 22} width="34" height="26" rx="5" fill="#a8722a" />
+            <rect x={26 + 16} y={66 + 22} width="34" height="26" rx="5" fill="var(--accent-secondary)" />
             <path d={`M${26 + 16} ${66 + 35}h34M${26 + 33} ${66 + 22}v26`} stroke="#7d5518" strokeWidth="1" fill="none" />
           </SlotCard>
 
@@ -168,7 +168,7 @@ export default function WalletCard({ user, balance = 0, profit = 0, deposited = 
           <rect x="0" y="96" width="400" height="186" rx="22" fill={LEATHER} stroke="#3a2f20" strokeWidth="1.5" />
           <rect x="0" y="96" width="400" height="186" fill="#fff" filter={`url(#grain-${uid})`} clipPath={`url(#body-${uid})`} style={{ mixBlendMode: 'soft-light' }} pointerEvents="none" />
           {/* pocket lip */}
-          <path d="M22 97.5H378" stroke="rgba(255,255,255,0.07)" strokeWidth="1.5" />
+          <path d="M22 97.5H378" stroke="var(--border-subtle)" strokeWidth="1.5" />
           {/* gold stitching */}
           <rect x="10" y="108" width="380" height="164" rx="15" fill="none" stroke={GOLD} strokeWidth="1.4" strokeDasharray="5 4" opacity="0.75" />
 
@@ -177,9 +177,9 @@ export default function WalletCard({ user, balance = 0, profit = 0, deposited = 
             <path d="M296 96h50v44a8 8 0 0 1-8 8h-34a8 8 0 0 1-8-8z" fill="#2a2218" stroke="#3a2f20" strokeWidth="1.5" />
             <path d="M302 100v38a3 3 0 0 0 3 3h36a3 3 0 0 0 3-3v-38" fill="none" stroke={GOLD} strokeWidth="1.1" strokeDasharray="4 3" opacity="0.7" />
             <g className="w-snap">
-              <circle cx="321" cy="124" r="11" fill={GOLD} stroke="#a8722a" strokeWidth="1.5" />
-              <circle cx="321" cy="124" r="6" fill="none" stroke="#a8722a" strokeWidth="1.2" />
-              <circle cx="321" cy="124" r="2" fill="#a8722a" />
+              <circle cx="321" cy="124" r="11" fill={GOLD} stroke="var(--accent-secondary)" strokeWidth="1.5" />
+              <circle cx="321" cy="124" r="6" fill="none" stroke="var(--accent-secondary)" strokeWidth="1.2" />
+              <circle cx="321" cy="124" r="2" fill="var(--accent-secondary)" />
             </g>
           </g>
         </svg>
@@ -234,12 +234,12 @@ export default function WalletCard({ user, balance = 0, profit = 0, deposited = 
       {/* quick numbers + actions sit under the wallet */}
       {showStats && (
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginTop: 14 }}>
-          <div style={{ background: '#13131f', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 14, padding: '11px 13px' }}>
-            <div style={{ fontSize: 10.5, color: '#9898b8', display: 'flex', alignItems: 'center', gap: 5 }}><TrendingUp size={12} color="#16c784" /> Total profit</div>
+          <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border-subtle)', borderRadius: 14, padding: '11px 13px' }}>
+            <div style={{ fontSize: 10.5, color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: 5 }}><TrendingUp size={12} color="#16c784" /> Total profit</div>
             <div style={{ fontSize: 14.5, fontWeight: 800, marginTop: 3, color: '#16c784', fontVariantNumeric: 'tabular-nums' }}>{hidden ? '••••' : `$${money(profit)}`}</div>
           </div>
-          <div style={{ background: '#13131f', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 14, padding: '11px 13px' }}>
-            <div style={{ fontSize: 10.5, color: '#9898b8', display: 'flex', alignItems: 'center', gap: 5 }}><ArrowDownToLine size={12} color="#34b8a6" /> Deposited</div>
+          <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border-subtle)', borderRadius: 14, padding: '11px 13px' }}>
+            <div style={{ fontSize: 10.5, color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: 5 }}><ArrowDownToLine size={12} color="#34b8a6" /> Deposited</div>
             <div style={{ fontSize: 14.5, fontWeight: 800, marginTop: 3, fontVariantNumeric: 'tabular-nums' }}>{hidden ? '••••' : `$${money(deposited)}`}</div>
           </div>
         </div>

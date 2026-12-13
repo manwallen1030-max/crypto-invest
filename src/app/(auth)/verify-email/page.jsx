@@ -53,7 +53,7 @@ function ResendVerificationForm({ email }) {
           display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8,
           padding: '12px 24px', borderRadius: 8,
           fontSize: 13, fontWeight: 600,
-          background: loading ? 'rgba(201,168,76,0.4)' : 'linear-gradient(135deg, #c9a84c, #a8722a)',
+          background: loading ? 'rgba(201,168,76,0.4)' : 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
           color: '#0a0a0f', border: 'none',
           cursor: loading ? 'not-allowed' : 'pointer',
         }}

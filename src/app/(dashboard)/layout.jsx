@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
-import { TrendingUp } from 'lucide-react';
+import Logo from '@/components/ui/Logo';
 import DashboardSidebar from '@/components/dashboard/DashboardSidebar';
 import DashboardNavbar from '@/components/dashboard/DashboardNavbar';
 import DashboardFooter from '@/components/dashboard/DashboardFooter';
@@ -45,16 +45,17 @@ export default function DashboardLayout({ children }) {
   if (loading) {
     return (
       <div style={{
-        minHeight: '100vh', background: '#0a0a0f', display: 'flex',
+        minHeight: '100vh', background: 'var(--bg-primary)', display: 'flex',
         alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 16,
       }}>
-        <div style={{
-          width: 52, height: 52, borderRadius: 14, display: 'flex', alignItems: 'center', justifyContent: 'center',
-          background: 'linear-gradient(135deg, #c9a84c, #a8722a)', boxShadow: '0 0 36px rgba(201,168,76,0.35)',
-        }}>
-          <TrendingUp size={24} color="#0a0a0f" strokeWidth={2.6} />
-        </div>
-        <div className="dash-spin" style={{ width: 20, height: 20, borderRadius: '50%', border: '2px solid rgba(201,168,76,0.25)', borderTopColor: '#c9a84c' }} />
+         <div style={{
+      minHeight: '100vh', background: 'var(--bg-primary)', display: 'flex',
+      alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 16,
+    }}>
+      <Logo size={64} />
+      <div className="dash-spin" style={{ width: 20, height: 20, borderRadius: '50%', border: '2px solid rgba(201,168,76,0.25)', borderTopColor: 'var(--accent-primary)' }} />
+    </div>
+        <div className="dash-spin" style={{ width: 20, height: 20, borderRadius: '50%', border: '2px solid rgba(201,168,76,0.25)', borderTopColor: 'var(--accent-primary)' }} />
       </div>
     );
   }

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
+import Logo from '@/components/ui/Logo';
 
 export default function PageLoader({ onComplete }) {
   const loaderRef     = useRef(null);
@@ -118,7 +119,7 @@ export default function PageLoader({ onComplete }) {
         style={{
           position: 'absolute',
           inset: 0,
-          background: '#0a0a0f',
+          background: 'var(--bg-primary)',
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
@@ -170,35 +171,8 @@ export default function PageLoader({ onComplete }) {
           }}
         >
           {/* Icon */}
-          <div style={{
-            width: 80,
-            height: 80,
-            borderRadius: 22,
-            background: 'linear-gradient(135deg, #c9a84c, #a8722a)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            boxShadow: '0 0 60px rgba(201,168,76,0.35), 0 0 120px rgba(201,168,76,0.1)',
-            marginBottom: 20,
-            position: 'relative',
-          }}>
-            {/* Inner ring */}
-            <div style={{
-              position: 'absolute',
-              inset: -3,
-              borderRadius: 25,
-              border: '1px solid rgba(201,168,76,0.3)',
-            }} />
-            <div style={{
-              position: 'absolute',
-              inset: -8,
-              borderRadius: 30,
-              border: '1px solid rgba(201,168,76,0.1)',
-            }} />
-            <i
-              className="fas fa-chart-line"
-              style={{ color: '#0a0a0f', fontSize: 32 }}
-            ></i>
+          <div style={{ marginBottom: 20 }}>
+            <Logo size={96} />
           </div>
         </div>
 
@@ -211,7 +185,7 @@ export default function PageLoader({ onComplete }) {
             fontSize: 42,
             fontWeight: 900,
             letterSpacing: '-0.03em',
-            background: 'linear-gradient(135deg, #f0f0fa 0%, #c9a84c 55%, #a8722a 100%)',
+            background: 'linear-gradient(135deg, var(--text-primary) 0%, var(--accent-primary) 55%, var(--accent-secondary) 100%)',
             WebkitBackgroundClip: 'text',
             WebkitTextFillColor: 'transparent',
             backgroundClip: 'text',
@@ -228,7 +202,7 @@ export default function PageLoader({ onComplete }) {
           style={{
             opacity: 0,
             fontSize: 13,
-            color: '#5a5a78',
+            color: 'var(--text-muted)',
             letterSpacing: '0.2em',
             textTransform: 'uppercase',
             fontWeight: 500,
@@ -246,7 +220,7 @@ export default function PageLoader({ onComplete }) {
             style={{
               width: '100%',
               height: 2,
-              background: 'rgba(255,255,255,0.06)',
+              background: 'var(--border-subtle)',
               borderRadius: 2,
               overflow: 'hidden',
               opacity: 0,
@@ -259,7 +233,7 @@ export default function PageLoader({ onComplete }) {
               style={{
                 height: '100%',
                 width: '0%',
-                background: 'linear-gradient(90deg, #a8722a, #c9a84c, #e8c96a)',
+                background: 'linear-gradient(90deg, var(--accent-secondary), var(--accent-primary), var(--accent-light))',
                 borderRadius: 2,
                 boxShadow: '0 0 8px rgba(201,168,76,0.6)',
                 transition: 'width 0.05s linear',
@@ -282,7 +256,7 @@ export default function PageLoader({ onComplete }) {
                   key={i}
                   style={{
                     fontSize: 11,
-                    color: '#5a5a78',
+                    color: 'var(--text-muted)',
                     letterSpacing: '0.05em',
                     fontWeight: i === 0 ? 500 : 700,
                   }}
@@ -295,7 +269,7 @@ export default function PageLoader({ onComplete }) {
               ref={percentRef}
               style={{
                 fontSize: 11,
-                color: '#c9a84c',
+                color: 'var(--accent-primary)',
                 fontWeight: 700,
                 letterSpacing: '0.05em',
                 fontVariantNumeric: 'tabular-nums',

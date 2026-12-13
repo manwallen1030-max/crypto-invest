@@ -68,7 +68,7 @@ export default function InvestmentsOverviewPage() {
 
       <StatGrid>
         <StatCard
-          label="Total Invested" icon="fas fa-sack-dollar" color="#c9a84c"
+          label="Total Invested" icon="fas fa-sack-dollar" color="var(--accent-primary)"
           value={show(formatCurrency(sum([...active, ...completed], 'amount')))}
           sub={show(`${active.length + completed.length} approved investment${active.length + completed.length === 1 ? '' : 's'}`)}
         />
@@ -103,7 +103,7 @@ export default function InvestmentsOverviewPage() {
       <QuickLinkGrid>
         <QuickLink
           href="/dashboard/investments/invest" label="Invest Now" desc="Choose a plan and start earning"
-          icon="fas fa-circle-plus" color="#c9a84c"
+          icon="fas fa-circle-plus" color="var(--accent-primary)"
         />
         <QuickLink
           href="/dashboard/investments/my" label="My Investments" desc="Your active and pending plans"

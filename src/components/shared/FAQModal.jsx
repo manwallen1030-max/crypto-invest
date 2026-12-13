@@ -13,7 +13,7 @@ export const faqs = [
     q: 'Which cryptocurrencies do you accept?',
     a: 'We currently accept BTC, ETH, USDT, BNB, and SOL for deposits and withdrawals, with more networks being added regularly based on demand.',
     icon: 'fab fa-bitcoin',
-    color: '#c9a84c',
+    color: 'var(--accent-primary)',
   },
   {
     q: 'How are returns calculated and paid out?',
@@ -37,7 +37,7 @@ export const faqs = [
     q: 'What\'s the minimum amount I can invest?',
     a: 'Our Starter plan begins at just $100, making it easy to get started regardless of your budget. Higher-tier plans unlock better rates as your investment grows.',
     icon: 'fas fa-coins',
-    color: '#c9a84c',
+    color: 'var(--accent-primary)',
   },
   {
     q: 'How long does withdrawal processing take?',
@@ -103,24 +103,24 @@ export default function FAQModal({ open, onClose, onMouseEnter, onMouseLeave }) 
       <style>{`
         .faq-scroll {
           scrollbar-width: thin;
-          scrollbar-color: #c9a84c rgba(255,255,255,0.06);
+          scrollbar-color: var(--accent-primary) var(--border-subtle);
           -webkit-overflow-scrolling: touch;
           overscroll-behavior: contain;
           touch-action: pan-y;
         }
         .faq-scroll::-webkit-scrollbar { width: 10px; }
         .faq-scroll::-webkit-scrollbar-track {
-          background: rgba(255,255,255,0.05);
+          background: var(--fill-2);
           border-radius: 10px;
           margin: 4px 0;
         }
         .faq-scroll::-webkit-scrollbar-thumb {
-          background: #c9a84c;
+          background: var(--accent-primary);
           border-radius: 10px;
-          border: 2px solid rgba(12,12,20,0.99);
+          border: 2px solid color-mix(in srgb, var(--bg-primary) 99%, transparent);
         }
-        .faq-scroll::-webkit-scrollbar-thumb:hover { background: #e8c96a; }
-        .faq-item-btn:hover .faq-item-q { color: #f0f0fa; }
+        .faq-scroll::-webkit-scrollbar-thumb:hover { background: var(--accent-light); }
+        .faq-item-btn:hover .faq-item-q { color: var(--text-primary); }
 
         .faq-backdrop { padding: 90px 20px 30px; align-items: center; }
         .faq-card { max-height: calc(100vh - 120px); }
@@ -141,7 +141,7 @@ export default function FAQModal({ open, onClose, onMouseEnter, onMouseLeave }) 
           maxWidth: 680,
           display: 'flex',
           flexDirection: 'column',
-          background: 'linear-gradient(160deg, rgba(22,22,42,0.98) 0%, rgba(12,12,20,0.99) 100%)',
+          background: 'linear-gradient(160deg, color-mix(in srgb, var(--bg-card) 98%, transparent) 0%, color-mix(in srgb, var(--bg-primary) 99%, transparent) 100%)',
           border: '1px solid rgba(201,168,76,0.2)',
           borderRadius: 22,
           boxShadow: '0 40px 100px rgba(0,0,0,0.6)',
@@ -162,9 +162,9 @@ export default function FAQModal({ open, onClose, onMouseEnter, onMouseLeave }) 
             top: 22, right: 22,
             width: 34, height: 34,
             borderRadius: '50%',
-            background: 'rgba(255,255,255,0.05)',
-            border: '1px solid rgba(255,255,255,0.08)',
-            color: '#9898b8',
+            background: 'var(--fill-2)',
+            border: '1px solid var(--border-strong)',
+            color: 'var(--text-secondary)',
             cursor: 'pointer',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             flexShrink: 0,
@@ -180,7 +180,7 @@ export default function FAQModal({ open, onClose, onMouseEnter, onMouseLeave }) 
             display: 'inline-flex', alignItems: 'center', gap: 8,
             padding: '6px 14px', borderRadius: 100,
             background: 'rgba(201,168,76,0.08)', border: '1px solid rgba(201,168,76,0.2)',
-            fontSize: 11, fontWeight: 700, color: '#c9a84c',
+            fontSize: 11, fontWeight: 700, color: 'var(--accent-primary)',
             letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 14,
             lineHeight: 1,
           }}>
@@ -188,12 +188,12 @@ export default function FAQModal({ open, onClose, onMouseEnter, onMouseLeave }) 
             Got Questions
           </div>
           <h3 style={{
-            fontSize: 'clamp(20px, 3vw, 26px)', fontWeight: 900, color: '#f0f0fa',
+            fontSize: 'clamp(20px, 3vw, 26px)', fontWeight: 900, color: 'var(--text-primary)',
             margin: '0 0 8px', lineHeight: 1.2, letterSpacing: '-0.01em',
           }}>
             Frequently Asked Questions
           </h3>
-          <p style={{ fontSize: 13.5, color: '#7a7a98', margin: 0, lineHeight: 1.6 }}>
+          <p style={{ fontSize: 13.5, color: 'var(--text-secondary)', margin: 0, lineHeight: 1.6 }}>
             Everything you need to know before you invest.
           </p>
         </div>
@@ -215,8 +215,8 @@ export default function FAQModal({ open, onClose, onMouseEnter, onMouseLeave }) 
               <div
                 key={i}
                 style={{
-                  background: isOpen ? 'rgba(255,255,255,0.03)' : 'rgba(255,255,255,0.015)',
-                  border: `1px solid ${isOpen ? `${faq.color}40` : 'rgba(255,255,255,0.06)'}`,
+                  background: isOpen ? 'var(--fill-1)' : 'var(--fill-1)',
+                  border: `1px solid ${isOpen ? `color-mix(in srgb, ${faq.color} 25%, transparent)` : 'var(--border-subtle)'}`,
                   borderRadius: 14,
                   overflow: 'hidden',
                   marginBottom: 12,
@@ -238,7 +238,7 @@ export default function FAQModal({ open, onClose, onMouseEnter, onMouseLeave }) 
                   <div style={{
                     width: 34, height: 34, flexShrink: 0,
                     borderRadius: 10,
-                    background: `${faq.color}18`,
+                    background: `color-mix(in srgb, ${faq.color} 9%, transparent)`,
                     border: `1px solid ${faq.color}${isOpen ? '55' : '30'}`,
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                   }}>
@@ -250,7 +250,7 @@ export default function FAQModal({ open, onClose, onMouseEnter, onMouseLeave }) 
                     style={{
                       flex: 1,
                       fontSize: 14.5, fontWeight: 600, lineHeight: 1.4,
-                      color: isOpen ? '#f0f0fa' : '#d8d8ea',
+                      color: isOpen ? 'var(--text-primary)' : 'var(--text-primary)',
                     }}
                   >
                     {faq.q}
@@ -260,12 +260,12 @@ export default function FAQModal({ open, onClose, onMouseEnter, onMouseLeave }) 
                     width: 22, height: 22, flexShrink: 0,
                     borderRadius: '50%',
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    background: isOpen ? `${faq.color}20` : 'transparent',
+                    background: isOpen ? `color-mix(in srgb, ${faq.color} 13%, transparent)` : 'transparent',
                   }}>
                     <i
                       className="fas fa-chevron-down"
                       style={{
-                        fontSize: 10, color: isOpen ? faq.color : '#7a7a98',
+                        fontSize: 10, color: isOpen ? faq.color : 'var(--text-secondary)',
                         transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
                         transition: 'transform 0.25s ease',
                       }}
@@ -275,7 +275,7 @@ export default function FAQModal({ open, onClose, onMouseEnter, onMouseLeave }) 
 
                 {isOpen && (
                   <p style={{
-                    fontSize: 13, color: '#9898b8', lineHeight: 1.75,
+                    fontSize: 13, color: 'var(--text-secondary)', lineHeight: 1.75,
                     margin: 0, padding: '0 18px 18px 66px', boxSizing: 'border-box',
                   }}>
                     {faq.a}
@@ -289,11 +289,11 @@ export default function FAQModal({ open, onClose, onMouseEnter, onMouseLeave }) 
         {/* Footer — fixed, does not scroll */}
         <div className="faq-footer" style={{
           padding: '16px 30px', flexShrink: 0,
-          borderTop: '1px solid rgba(255,255,255,0.06)',
+          borderTop: '1px solid var(--border-subtle)',
           display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12,
           flexWrap: 'wrap',
         }}>
-          <span style={{ fontSize: 12.5, color: '#5a5a78' }}>
+          <span style={{ fontSize: 12.5, color: 'var(--text-muted)' }}>
             Still have questions?
           </span>
           <a
@@ -301,7 +301,7 @@ export default function FAQModal({ open, onClose, onMouseEnter, onMouseLeave }) 
             onClick={onClose}
             style={{
               display: 'inline-flex', alignItems: 'center', gap: 6,
-              fontSize: 12.5, fontWeight: 700, color: '#c9a84c',
+              fontSize: 12.5, fontWeight: 700, color: 'var(--accent-primary)',
               textDecoration: 'none',
             }}
           >

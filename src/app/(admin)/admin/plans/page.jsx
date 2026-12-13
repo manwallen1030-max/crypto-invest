@@ -56,9 +56,9 @@ function PlanModal({ plan, onClose, onSaved }) {
 
   const inputStyle = (hasError) => ({
     width: '100%', padding: '11px 14px', borderRadius: 9,
-    background: 'rgba(255,255,255,0.05)',
-    border: `1px solid ${hasError ? 'rgba(239,68,68,0.5)' : 'rgba(255,255,255,0.1)'}`,
-    color: '#f0f0fa', fontSize: 13.5, outline: 'none',
+    background: 'var(--fill-2)',
+    border: `1px solid ${hasError ? 'rgba(239,68,68,0.5)' : 'var(--border-strong)'}`,
+    color: 'var(--text-primary)', fontSize: 13.5, outline: 'none',
   });
 
   return (
@@ -67,69 +67,69 @@ function PlanModal({ plan, onClose, onSaved }) {
       display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 24,
     }}>
       <div style={{
-        background: '#16162a', border: '1px solid rgba(201,168,76,0.2)', borderRadius: 16,
+        background: 'var(--bg-elevated)', border: '1px solid rgba(201,168,76,0.2)', borderRadius: 16,
         padding: '32px', width: '100%', maxWidth: 480, position: 'relative', maxHeight: '90vh', overflowY: 'auto',
       }}>
-        <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 2, borderRadius: '16px 16px 0 0', background: 'linear-gradient(90deg, transparent, #c9a84c, transparent)' }} />
+        <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 2, borderRadius: '16px 16px 0 0', background: 'linear-gradient(90deg, transparent, var(--accent-primary), transparent)' }} />
 
-        <h3 style={{ fontSize: 18, fontWeight: 800, color: '#f0f0fa', marginBottom: 20 }}>
+        <h3 style={{ fontSize: 18, fontWeight: 800, color: 'var(--text-primary)', marginBottom: 20 }}>
           {isEdit ? 'Edit Plan' : 'New Investment Plan'}
         </h3>
 
         <form onSubmit={handleSubmit}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
             <div>
-              <label style={{ fontSize: 12.5, fontWeight: 600, color: '#9898b8', display: 'block', marginBottom: 5 }}>Name</label>
+              <label style={{ fontSize: 12.5, fontWeight: 600, color: 'var(--text-secondary)', display: 'block', marginBottom: 5 }}>Name</label>
               <input name="name" value={form.name} onChange={handleChange} style={inputStyle(errors.name)} placeholder="e.g. Starter Plan" />
               {errors.name && <span style={{ fontSize: 11.5, color: '#ef4444' }}>{errors.name}</span>}
             </div>
 
             <div>
-              <label style={{ fontSize: 12.5, fontWeight: 600, color: '#9898b8', display: 'block', marginBottom: 5 }}>Description</label>
+              <label style={{ fontSize: 12.5, fontWeight: 600, color: 'var(--text-secondary)', display: 'block', marginBottom: 5 }}>Description</label>
               <input name="description" value={form.description} onChange={handleChange} style={inputStyle()} placeholder="Optional short description" />
             </div>
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
               <div>
-                <label style={{ fontSize: 12.5, fontWeight: 600, color: '#9898b8', display: 'block', marginBottom: 5 }}>Min Amount ($)</label>
+                <label style={{ fontSize: 12.5, fontWeight: 600, color: 'var(--text-secondary)', display: 'block', marginBottom: 5 }}>Min Amount ($)</label>
                 <input name="minAmount" type="number" step="0.01" value={form.minAmount} onChange={handleChange} style={inputStyle(errors.minAmount)} placeholder="100" />
                 {errors.minAmount && <span style={{ fontSize: 11.5, color: '#ef4444' }}>{errors.minAmount}</span>}
               </div>
               <div>
-                <label style={{ fontSize: 12.5, fontWeight: 600, color: '#9898b8', display: 'block', marginBottom: 5 }}>Max Amount ($)</label>
+                <label style={{ fontSize: 12.5, fontWeight: 600, color: 'var(--text-secondary)', display: 'block', marginBottom: 5 }}>Max Amount ($)</label>
                 <input name="maxAmount" type="number" step="0.01" value={form.maxAmount} onChange={handleChange} style={inputStyle()} placeholder="No limit" />
               </div>
             </div>
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
               <div>
-                <label style={{ fontSize: 12.5, fontWeight: 600, color: '#9898b8', display: 'block', marginBottom: 5 }}>Return Rate (%)</label>
+                <label style={{ fontSize: 12.5, fontWeight: 600, color: 'var(--text-secondary)', display: 'block', marginBottom: 5 }}>Return Rate (%)</label>
                 <input name="rate" type="number" step="0.01" value={form.rate} onChange={handleChange} style={inputStyle(errors.rate)} placeholder="15" />
                 {errors.rate && <span style={{ fontSize: 11.5, color: '#ef4444' }}>{errors.rate}</span>}
               </div>
               <div>
-                <label style={{ fontSize: 12.5, fontWeight: 600, color: '#9898b8', display: 'block', marginBottom: 5 }}>Duration (days)</label>
+                <label style={{ fontSize: 12.5, fontWeight: 600, color: 'var(--text-secondary)', display: 'block', marginBottom: 5 }}>Duration (days)</label>
                 <input name="duration" type="number" value={form.duration} onChange={handleChange} style={inputStyle(errors.duration)} placeholder="30" />
                 {errors.duration && <span style={{ fontSize: 11.5, color: '#ef4444' }}>{errors.duration}</span>}
               </div>
             </div>
 
             <div>
-              <label style={{ fontSize: 12.5, fontWeight: 600, color: '#9898b8', display: 'block', marginBottom: 5 }}>Sort Order</label>
+              <label style={{ fontSize: 12.5, fontWeight: 600, color: 'var(--text-secondary)', display: 'block', marginBottom: 5 }}>Sort Order</label>
               <input name="sortOrder" type="number" value={form.sortOrder} onChange={handleChange} style={inputStyle()} placeholder="0" />
             </div>
 
             <div style={{ display: 'flex', gap: 10, marginTop: 8 }}>
               <button type="submit" disabled={submitting} style={{
                 flex: 1, padding: '13px', borderRadius: 10, fontSize: 14, fontWeight: 700,
-                background: submitting ? 'rgba(201,168,76,0.4)' : 'linear-gradient(135deg, #c9a84c, #a8722a)',
+                background: submitting ? 'rgba(201,168,76,0.4)' : 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
                 color: '#0a0a0f', border: 'none', cursor: submitting ? 'not-allowed' : 'pointer',
               }}>
                 {submitting ? 'Saving...' : isEdit ? 'Save Changes' : 'Create Plan'}
               </button>
               <button type="button" onClick={onClose} disabled={submitting} style={{
                 padding: '13px 20px', borderRadius: 10, fontSize: 14, fontWeight: 600,
-                background: 'transparent', color: '#9898b8', border: '1px solid rgba(255,255,255,0.1)', cursor: 'pointer',
+                background: 'transparent', color: 'var(--text-secondary)', border: '1px solid var(--border-strong)', cursor: 'pointer',
               }}>
                 Cancel
               </button>
@@ -213,14 +213,14 @@ export default function AdminPlansPage() {
     <div ref={pageRef}>
       <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', marginBottom: 24 }}>
         <div>
-          <h1 style={{ fontSize: 24, fontWeight: 800, color: '#f0f0fa', marginBottom: 4, letterSpacing: '-0.02em' }}>Investment Plans</h1>
-          <p style={{ fontSize: 13.5, color: '#5a5a78' }}>Create and manage the plans users can invest in.</p>
+          <h1 style={{ fontSize: 24, fontWeight: 800, color: 'var(--text-primary)', marginBottom: 4, letterSpacing: '-0.02em' }}>Investment Plans</h1>
+          <p style={{ fontSize: 13.5, color: 'var(--text-muted)' }}>Create and manage the plans users can invest in.</p>
         </div>
         <button
           onClick={() => setModalPlan(null)}
           style={{
             padding: '11px 20px', borderRadius: 10, fontSize: 13.5, fontWeight: 700,
-            background: 'linear-gradient(135deg, #c9a84c, #a8722a)', color: '#0a0a0f',
+            background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))', color: '#0a0a0f',
             border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 8, whiteSpace: 'nowrap',
           }}
         >
@@ -230,15 +230,15 @@ export default function AdminPlansPage() {
 
       {loading ? (
         <div style={{ display: 'flex', justifyContent: 'center', padding: '60px 0' }}>
-          <i className="fas fa-spinner fa-spin" style={{ color: '#c9a84c', fontSize: 20 }}></i>
+          <i className="fas fa-spinner fa-spin" style={{ color: 'var(--accent-primary)', fontSize: 20 }}></i>
         </div>
       ) : plans.length === 0 ? (
-        <div style={{ textAlign: 'center', padding: '60px 20px', background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.06)', borderRadius: 16 }}>
-          <i className="fas fa-layer-group" style={{ fontSize: 28, color: '#3a3a52', marginBottom: 12, display: 'block' }}></i>
-          <div style={{ fontSize: 14, color: '#5a5a78', marginBottom: 16 }}>No plans yet</div>
+        <div style={{ textAlign: 'center', padding: '60px 20px', background: 'var(--fill-1)', border: '1px solid var(--border-subtle)', borderRadius: 16 }}>
+          <i className="fas fa-layer-group" style={{ fontSize: 28, color: 'var(--text-faint)', marginBottom: 12, display: 'block' }}></i>
+          <div style={{ fontSize: 14, color: 'var(--text-muted)', marginBottom: 16 }}>No plans yet</div>
           <button onClick={() => setModalPlan(null)} style={{
             padding: '10px 20px', borderRadius: 9, fontSize: 13, fontWeight: 700,
-            background: 'linear-gradient(135deg, #c9a84c, #a8722a)', color: '#0a0a0f', border: 'none', cursor: 'pointer',
+            background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))', color: '#0a0a0f', border: 'none', cursor: 'pointer',
           }}>
             Create your first plan
           </button>
@@ -247,41 +247,41 @@ export default function AdminPlansPage() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
           {plans.map((plan) => (
             <div key={plan.id} className="plan-row" style={{
-              background: 'linear-gradient(145deg, rgba(20,20,36,0.95), rgba(12,12,22,0.98))',
-              border: `1px solid ${plan.isActive ? 'rgba(255,255,255,0.06)' : 'rgba(239,68,68,0.15)'}`,
+              background: 'linear-gradient(145deg, color-mix(in srgb, var(--bg-card) 95%, transparent), color-mix(in srgb, var(--bg-surface) 98%, transparent))',
+              border: `1px solid ${plan.isActive ? 'var(--border-subtle)' : 'rgba(239,68,68,0.15)'}`,
               borderRadius: 14, padding: '18px 20px',
               display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap', opacity: 0,
             }}>
               <div style={{ flex: 1, minWidth: 180 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <span style={{ fontSize: 15, fontWeight: 700, color: '#f0f0fa' }}>{plan.name}</span>
+                  <span style={{ fontSize: 15, fontWeight: 700, color: 'var(--text-primary)' }}>{plan.name}</span>
                   {!plan.isActive && (
                     <span style={{ fontSize: 10.5, fontWeight: 700, color: '#ef4444', background: 'rgba(239,68,68,0.12)', padding: '2px 8px', borderRadius: 100 }}>
                       INACTIVE
                     </span>
                   )}
                 </div>
-                {plan.description && <div style={{ fontSize: 12, color: '#5a5a78', marginTop: 3 }}>{plan.description}</div>}
+                {plan.description && <div style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 3 }}>{plan.description}</div>}
               </div>
 
               <div style={{ display: 'flex', gap: 20, flexWrap: 'wrap' }}>
                 <div>
-                  <div style={{ fontSize: 10, color: '#5a5a78', textTransform: 'uppercase' }}>Rate</div>
-                  <div style={{ fontSize: 14, fontWeight: 700, color: '#c9a84c' }}>{plan.rate}%</div>
+                  <div style={{ fontSize: 10, color: 'var(--text-muted)', textTransform: 'uppercase' }}>Rate</div>
+                  <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--accent-primary)' }}>{plan.rate}%</div>
                 </div>
                 <div>
-                  <div style={{ fontSize: 10, color: '#5a5a78', textTransform: 'uppercase' }}>Duration</div>
-                  <div style={{ fontSize: 14, fontWeight: 700, color: '#f0f0fa' }}>{plan.duration}d</div>
+                  <div style={{ fontSize: 10, color: 'var(--text-muted)', textTransform: 'uppercase' }}>Duration</div>
+                  <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-primary)' }}>{plan.duration}d</div>
                 </div>
                 <div>
-                  <div style={{ fontSize: 10, color: '#5a5a78', textTransform: 'uppercase' }}>Range</div>
-                  <div style={{ fontSize: 13, fontWeight: 600, color: '#9898b8' }}>
+                  <div style={{ fontSize: 10, color: 'var(--text-muted)', textTransform: 'uppercase' }}>Range</div>
+                  <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-secondary)' }}>
                     {formatCurrency(plan.minAmount)} – {plan.maxAmount ? formatCurrency(plan.maxAmount) : '∞'}
                   </div>
                 </div>
                 <div>
-                  <div style={{ fontSize: 10, color: '#5a5a78', textTransform: 'uppercase' }}>Investors</div>
-                  <div style={{ fontSize: 14, fontWeight: 700, color: '#f0f0fa' }}>{plan._count.investments}</div>
+                  <div style={{ fontSize: 10, color: 'var(--text-muted)', textTransform: 'uppercase' }}>Investors</div>
+                  <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-primary)' }}>{plan._count.investments}</div>
                 </div>
               </div>
 
@@ -289,7 +289,7 @@ export default function AdminPlansPage() {
                 <button
                   onClick={() => setModalPlan(plan)}
                   disabled={busyId === plan.id}
-                  style={{ padding: '8px 14px', borderRadius: 8, fontSize: 12.5, fontWeight: 600, background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', color: '#9898b8', cursor: 'pointer' }}
+                  style={{ padding: '8px 14px', borderRadius: 8, fontSize: 12.5, fontWeight: 600, background: 'var(--fill-2)', border: '1px solid var(--border-strong)', color: 'var(--text-secondary)', cursor: 'pointer' }}
                 >
                   <i className="fas fa-pen" style={{ marginRight: 6 }}></i>Edit
                 </button>

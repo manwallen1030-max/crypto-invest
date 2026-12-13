@@ -8,6 +8,8 @@ import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import FAQModal from '../shared/FAQModal';
 import { platformLinks, companyLinks, legalLinks } from '@/lib/siteConfig';
+import ThemeToggle from '@/components/ui/ThemeToggle';
+import Logo from '@/components/ui/Logo';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -205,7 +207,7 @@ export default function Navbar() {
           fontSize: 15,
           fontWeight: 500,
           textDecoration: 'none',
-          color: active ? '#c9a84c' : '#e4e4f0',
+          color: active ? 'var(--accent-primary)' : 'var(--text-primary)',
           background: active ? 'rgba(201,168,76,0.08)' : 'transparent',
           transition: 'all 0.2s ease',
         }}
@@ -214,10 +216,10 @@ export default function Navbar() {
           <span style={{
             width: 32, height: 32, borderRadius: 8, flexShrink: 0,
             display: 'flex', alignItems: 'center', justifyContent: 'center',
-            background: active ? 'rgba(201,168,76,0.15)' : 'rgba(255,255,255,0.05)',
-            border: `1px solid ${active ? 'rgba(201,168,76,0.3)' : 'rgba(255,255,255,0.08)'}`,
+            background: active ? 'rgba(201,168,76,0.15)' : 'var(--fill-2)',
+            border: `1px solid ${active ? 'rgba(201,168,76,0.3)' : 'var(--border-strong)'}`,
           }}>
-            <i className={link.icon} style={{ fontSize: 12, color: active ? '#c9a84c' : '#9898b8' }}></i>
+            <i className={link.icon} style={{ fontSize: 12, color: active ? 'var(--accent-primary)' : 'var(--text-secondary)' }}></i>
           </span>
         )}
         {link.label}
@@ -229,12 +231,14 @@ export default function Navbar() {
     <>
       <nav
         ref={navRef}
+        className="site-navbar"
+        data-top={!scrolled}
         style={{
           position: 'fixed',
           top: 0, left: 0, right: 0,
           zIndex: 50,
           transition: 'all 0.5s ease',
-          background: scrolled ? 'rgba(16,16,26,0.92)' : 'transparent',
+          background: scrolled ? 'color-mix(in srgb, var(--bg-surface) 92%, transparent)' : 'transparent',
           backdropFilter: scrolled ? 'blur(20px)' : 'none',
           borderBottom: scrolled ? '1px solid rgba(201,168,76,0.12)' : 'none',
           boxShadow: scrolled ? '0 4px 30px rgba(0,0,0,0.4)' : 'none',
@@ -249,21 +253,7 @@ export default function Navbar() {
             {/* Logo */}
             <div ref={logoRef} style={{ opacity: 0 }}>
               <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none' }}>
-                <div style={{
-                  width: 36, height: 36, borderRadius: 10,
-                  background: 'linear-gradient(135deg, #c9a84c, #a8722a)',
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  boxShadow: '0 0 16px rgba(201,168,76,0.25)',
-                }}>
-                  <i className="fas fa-chart-line" style={{ color: '#0a0a0f', fontSize: 14 }}></i>
-                </div>
-                <span style={{
-                  fontSize: 20, fontWeight: 900, letterSpacing: '-0.02em',
-                  background: 'linear-gradient(135deg, #f0f0fa 0%, #c9a84c 60%)',
-                  WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text',
-                }}>
-                  VAULTEX
-                </span>
+                <Logo />
               </Link>
             </div>
 
@@ -290,9 +280,9 @@ export default function Navbar() {
                     display: 'flex', alignItems: 'center', gap: 8,
                     padding: '10px 18px', borderRadius: 8, fontSize: 14,
                     fontWeight: 500, cursor: 'pointer', whiteSpace: 'nowrap',
-                    color: menuOpen ? '#c9a84c' : '#e4e4f0',
-                    background: menuOpen ? 'rgba(201,168,76,0.08)' : 'rgba(255,255,255,0.04)',
-                    border: `1px solid ${menuOpen ? 'rgba(201,168,76,0.3)' : 'rgba(255,255,255,0.08)'}`,
+                    color: menuOpen ? 'var(--accent-primary)' : 'var(--text-primary)',
+                    background: menuOpen ? 'rgba(201,168,76,0.08)' : 'var(--fill-2)',
+                    border: `1px solid ${menuOpen ? 'rgba(201,168,76,0.3)' : 'var(--border-strong)'}`,
                     transition: 'all 0.2s ease',
                   }}
                 >
@@ -310,7 +300,7 @@ export default function Navbar() {
                   position: 'absolute', top: '100%', left: '50%', marginTop: 12,
                   width: 700, maxWidth: 'calc(100vw - 32px)', padding: 14,
                   borderRadius: 18,
-                  background: 'rgba(16,16,26,0.98)', backdropFilter: 'blur(24px)',
+                  background: 'color-mix(in srgb, var(--bg-surface) 98%, transparent)', backdropFilter: 'blur(24px)',
                   border: '1px solid rgba(201,168,76,0.18)',
                   boxShadow: '0 30px 80px rgba(0,0,0,0.6)',
                   display: 'grid', gridTemplateColumns: '1.1fr 0.9fr 1.2fr', gap: 6,
@@ -325,7 +315,7 @@ export default function Navbar() {
                     <div key={group.heading} style={{ padding: '6px 4px' }}>
                       <div style={{
                         fontSize: 10.5, fontWeight: 700, letterSpacing: '0.12em',
-                        textTransform: 'uppercase', color: '#5a5a78', padding: '4px 10px 8px',
+                        textTransform: 'uppercase', color: 'var(--text-muted)', padding: '4px 10px 8px',
                       }}>
                         {group.heading}
                       </div>
@@ -346,16 +336,16 @@ export default function Navbar() {
                             <span style={{
                               width: 30, height: 30, borderRadius: 8, flexShrink: 0,
                               display: 'flex', alignItems: 'center', justifyContent: 'center',
-                              background: active ? 'rgba(201,168,76,0.15)' : 'rgba(255,255,255,0.04)',
-                              border: `1px solid ${active ? 'rgba(201,168,76,0.3)' : 'rgba(255,255,255,0.06)'}`,
+                              background: active ? 'rgba(201,168,76,0.15)' : 'var(--fill-2)',
+                              border: `1px solid ${active ? 'rgba(201,168,76,0.3)' : 'var(--border-subtle)'}`,
                             }}>
-                              <i className={link.icon} style={{ fontSize: 12, color: active ? '#c9a84c' : '#9898b8' }}></i>
+                              <i className={link.icon} style={{ fontSize: 12, color: active ? 'var(--accent-primary)' : 'var(--text-secondary)' }}></i>
                             </span>
                             <span style={{ minWidth: 0 }}>
-                              <span style={{ display: 'block', fontSize: 13.5, fontWeight: 600, color: active ? '#c9a84c' : '#e4e4f0' }}>
+                              <span style={{ display: 'block', fontSize: 13.5, fontWeight: 600, color: active ? 'var(--accent-primary)' : 'var(--text-primary)' }}>
                                 {link.label}
                               </span>
-                              <span style={{ display: 'block', fontSize: 11.5, color: '#5a5a78', marginTop: 1 }}>
+                              <span style={{ display: 'block', fontSize: 11.5, color: 'var(--text-muted)', marginTop: 1 }}>
                                 {link.desc}
                               </span>
                             </span>
@@ -374,11 +364,12 @@ export default function Navbar() {
               className="nav-desktop-actions"
               style={{ display: 'flex', alignItems: 'center', gap: 12, opacity: 0 }}
             >
+              <ThemeToggle />
               {loggedIn ? (
                 <Link href="/dashboard" style={{ textDecoration: 'none' }}>
                   <button className="btn-bounce" style={{
                     padding: '10px 24px', borderRadius: 8, fontSize: 14, fontWeight: 700,
-                    cursor: 'pointer', background: 'linear-gradient(135deg, #c9a84c, #a8722a)',
+                    cursor: 'pointer', background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
                     color: '#0a0a0f', border: 'none',
                     display: 'flex', alignItems: 'center', gap: 8, whiteSpace: 'nowrap',
                   }}>
@@ -391,17 +382,17 @@ export default function Navbar() {
                   <Link href="/login" style={{ textDecoration: 'none' }}>
                     <button className="btn-bounce" style={{
                       padding: '10px 24px', borderRadius: 8, fontSize: 14, fontWeight: 600,
-                      cursor: 'pointer', background: 'transparent', color: '#9898b8',
-                      border: '1px solid rgba(255,255,255,0.1)', whiteSpace: 'nowrap',
+                      cursor: 'pointer', background: 'transparent', color: 'var(--text-secondary)',
+                      border: '1px solid var(--border-strong)', whiteSpace: 'nowrap',
                     }}
                     onMouseEnter={(e) => {
                       e.currentTarget.style.borderColor = 'rgba(201,168,76,0.5)';
-                      e.currentTarget.style.color = '#c9a84c';
+                      e.currentTarget.style.color = 'var(--accent-primary)';
                       e.currentTarget.style.background = 'rgba(201,168,76,0.06)';
                     }}
                     onMouseLeave={(e) => {
-                      e.currentTarget.style.borderColor = 'rgba(255,255,255,0.1)';
-                      e.currentTarget.style.color = '#9898b8';
+                      e.currentTarget.style.borderColor = 'var(--border-strong)';
+                      e.currentTarget.style.color = 'var(--text-secondary)';
                       e.currentTarget.style.background = 'transparent';
                     }}
                     >
@@ -412,7 +403,7 @@ export default function Navbar() {
                   <Link href="/register" style={{ textDecoration: 'none' }}>
                     <button className="btn-bounce" style={{
                       padding: '10px 24px', borderRadius: 8, fontSize: 14, fontWeight: 700,
-                      cursor: 'pointer', background: 'linear-gradient(135deg, #c9a84c, #a8722a)',
+                      cursor: 'pointer', background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
                       color: '#0a0a0f', border: 'none',
                       display: 'flex', alignItems: 'center', gap: 8, whiteSpace: 'nowrap',
                     }}
@@ -445,20 +436,20 @@ export default function Navbar() {
             >
               <span style={{
                 display: 'block', width: 24, height: 2,
-                background: 'white', borderRadius: 2,
+                background: 'var(--text-primary)', borderRadius: 2,
                 transition: 'all 0.3s ease',
                 transform: mobileOpen ? 'rotate(45deg) translateY(7px)' : 'none',
               }} />
               <span style={{
                 display: 'block', height: 2,
-                background: 'white', borderRadius: 2,
+                background: 'var(--text-primary)', borderRadius: 2,
                 transition: 'all 0.3s ease',
                 width: mobileOpen ? 0 : 16,
                 opacity: mobileOpen ? 0 : 1,
               }} />
               <span style={{
                 display: 'block', width: 24, height: 2,
-                background: 'white', borderRadius: 2,
+                background: 'var(--text-primary)', borderRadius: 2,
                 transition: 'all 0.3s ease',
                 transform: mobileOpen ? 'rotate(-45deg) translateY(-7px)' : 'none',
               }} />
@@ -496,7 +487,7 @@ export default function Navbar() {
           maxWidth: 340,
           height: '100dvh',        // dvh = dynamic viewport height — fixes iOS address bar
           transform: 'translateX(100%)',
-          background: 'rgba(10,10,15,0.99)',
+          background: 'color-mix(in srgb, var(--bg-primary) 99%, transparent)',
           backdropFilter: 'blur(24px)',
           borderLeft: '1px solid rgba(201,168,76,0.12)',
           zIndex: 49,
@@ -512,23 +503,17 @@ export default function Navbar() {
         <div style={{
           display: 'flex', alignItems: 'center', justifyContent: 'space-between',
           padding: '20px 20px 8px',
-          borderBottom: '1px solid rgba(255,255,255,0.05)',
+          borderBottom: '1px solid var(--fill-2)',
           flexShrink: 0,
         }}>
-          <span style={{
-            fontSize: 16, fontWeight: 900, letterSpacing: '-0.02em',
-            background: 'linear-gradient(135deg, #f0f0fa 0%, #c9a84c 60%)',
-            WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text',
-          }}>
-            VAULTEX
-          </span>
+          <Logo size={36} />
           <button
             onClick={closeMobile}
             style={{
               width: 36, height: 36, borderRadius: 8,
-              background: 'rgba(255,255,255,0.05)',
-              border: '1px solid rgba(255,255,255,0.08)',
-              color: '#9898b8', cursor: 'pointer', fontSize: 16,
+              background: 'var(--fill-2)',
+              border: '1px solid var(--border-strong)',
+              color: 'var(--text-secondary)', cursor: 'pointer', fontSize: 16,
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               transition: 'all 0.2s ease',
             }}
@@ -537,8 +522,8 @@ export default function Navbar() {
               e.currentTarget.style.color = '#ef4444';
             }}
             onMouseLeave={(e) => {
-              e.currentTarget.style.background = 'rgba(255,255,255,0.05)';
-              e.currentTarget.style.color = '#9898b8';
+              e.currentTarget.style.background = 'var(--fill-2)';
+              e.currentTarget.style.color = 'var(--text-secondary)';
             }}
           >
             <i className="fas fa-xmark"></i>
@@ -562,7 +547,7 @@ export default function Navbar() {
                 <div key={group.heading} style={{ marginBottom: 12 }}>
                   <div style={{
                     fontSize: 10.5, fontWeight: 700, letterSpacing: '0.12em',
-                    textTransform: 'uppercase', color: '#5a5a78',
+                    textTransform: 'uppercase', color: 'var(--text-muted)',
                     padding: '0 16px 6px',
                   }}>
                     {group.heading}
@@ -583,7 +568,7 @@ export default function Navbar() {
                     display: 'flex', alignItems: 'center', justifyContent: 'space-between',
                     gap: 8, padding: '13px 16px', borderRadius: 10,
                     fontSize: 15, fontWeight: 500, cursor: 'pointer',
-                    color: legalOpen ? '#c9a84c' : '#e4e4f0',
+                    color: legalOpen ? 'var(--accent-primary)' : 'var(--text-primary)',
                     background: legalOpen ? 'rgba(201,168,76,0.08)' : 'transparent',
                     border: 'none', transition: 'all 0.2s ease',
                   }}
@@ -592,10 +577,10 @@ export default function Navbar() {
                     <span style={{
                       width: 32, height: 32, borderRadius: 8, flexShrink: 0,
                       display: 'flex', alignItems: 'center', justifyContent: 'center',
-                      background: 'rgba(255,255,255,0.05)',
-                      border: '1px solid rgba(255,255,255,0.08)',
+                      background: 'var(--fill-2)',
+                      border: '1px solid var(--border-strong)',
                     }}>
-                      <i className="fas fa-scale-balanced" style={{ fontSize: 12, color: '#9898b8' }}></i>
+                      <i className="fas fa-scale-balanced" style={{ fontSize: 12, color: 'var(--text-secondary)' }}></i>
                     </span>
                     {group.heading}
                   </div>
@@ -624,18 +609,21 @@ export default function Navbar() {
         <div style={{
           flexShrink: 0,           // never shrinks — always visible
           padding: '16px',
-          borderTop: '1px solid rgba(255,255,255,0.06)',
-          background: 'rgba(10,10,15,0.99)',
+          borderTop: '1px solid var(--border-subtle)',
+          background: 'color-mix(in srgb, var(--bg-primary) 99%, transparent)',
           display: 'flex',
           flexDirection: 'column',
           gap: 10,
         }}>
+          <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 4 }}>
+            <ThemeToggle />
+          </div>
           {loggedIn ? (
             <Link href="/dashboard" onClick={closeMobile} style={{ textDecoration: 'none' }}>
               <button style={{
                 width: '100%', padding: '14px', borderRadius: 10,
                 fontSize: 14, fontWeight: 700, cursor: 'pointer',
-                background: 'linear-gradient(135deg, #c9a84c, #a8722a)',
+                background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
                 color: '#0a0a0f', border: 'none',
                 display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
               }}>
@@ -649,8 +637,8 @@ export default function Navbar() {
                 <button style={{
                   width: '100%', padding: '14px', borderRadius: 10,
                   fontSize: 14, fontWeight: 600, cursor: 'pointer',
-                  background: 'transparent', color: '#9898b8',
-                  border: '1px solid rgba(255,255,255,0.12)',
+                  background: 'transparent', color: 'var(--text-secondary)',
+                  border: '1px solid var(--border-strong)',
                   transition: 'all 0.2s ease',
                 }}>
                   Login
@@ -660,7 +648,7 @@ export default function Navbar() {
                 <button style={{
                   width: '100%', padding: '14px', borderRadius: 10,
                   fontSize: 14, fontWeight: 700, cursor: 'pointer',
-                  background: 'linear-gradient(135deg, #c9a84c, #a8722a)',
+                  background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
                   color: '#0a0a0f', border: 'none',
                   display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
                   boxShadow: '0 4px 20px rgba(201,168,76,0.3)',
@@ -692,7 +680,7 @@ export default function Navbar() {
           transition: background 0.2s ease;
         }
         .nav-dd-item:hover {
-          background: rgba(255,255,255,0.05) !important;
+          background: var(--fill-2) !important;
         }
         @keyframes navBtnBounce {
           0%   { transform: translateY(0) scale(1); }

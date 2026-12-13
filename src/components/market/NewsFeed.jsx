@@ -13,8 +13,8 @@ function Thumb({ src, source }) {
       <div style={{
         width: 72, height: 72, borderRadius: 12, flexShrink: 0, display: 'flex',
         alignItems: 'center', justifyContent: 'center',
-        background: '#1e1e35', border: '1px solid rgba(255,255,255,0.06)',
-        color: '#e8c96a', fontWeight: 800, fontSize: 20,
+        background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)',
+        color: 'var(--accent-light)', fontWeight: 800, fontSize: 20,
       }}>
         {(source || 'N').slice(0, 1)}
       </div>
@@ -23,7 +23,7 @@ function Thumb({ src, source }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img src={src} alt="" loading="lazy" onError={() => setFailed(true)}
-      style={{ width: 72, height: 72, borderRadius: 12, objectFit: 'cover', flexShrink: 0, background: '#16162a' }} />
+      style={{ width: 72, height: 72, borderRadius: 12, objectFit: 'cover', flexShrink: 0, background: 'var(--bg-elevated)' }} />
   );
 }
 
@@ -61,17 +61,17 @@ export default function NewsFeed({ limit = 6 }) {
 
   return (
     <section data-reveal style={{
-      background: '#13131f',
-      border: '1px solid rgba(255,255,255,0.06)', borderRadius: 18, overflow: 'hidden',
+      background: 'var(--bg-card)',
+      border: '1px solid var(--border-subtle)', borderRadius: 18, overflow: 'hidden',
     }}>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '16px 18px', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 15, fontWeight: 700, color: '#f0f0fa' }}>
-          <Newspaper size={17} color="#c9a84c" /> Market News
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '16px 18px', borderBottom: '1px solid var(--fill-2)' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 15, fontWeight: 700, color: 'var(--text-primary)' }}>
+          <Newspaper size={17} color="var(--accent-primary)" /> Market News
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 10.5, fontWeight: 700, color: '#16c784' }}>
             <span className="live-dot" /> LIVE
           </span>
         </div>
-        <button type="button" onClick={refresh} aria-label="Refresh news" style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#6a6a88', display: 'flex' }}>
+        <button type="button" onClick={refresh} aria-label="Refresh news" style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-muted)', display: 'flex' }}>
           <RefreshCw size={15} className={status === 'loading' ? 'dash-spin' : undefined} />
         </button>
       </div>
@@ -89,7 +89,7 @@ export default function NewsFeed({ limit = 6 }) {
         ))}
 
         {status === 'error' && !items.length && (
-          <div style={{ padding: '36px 20px', textAlign: 'center', fontSize: 13, color: '#9898b8' }}>
+          <div style={{ padding: '36px 20px', textAlign: 'center', fontSize: 13, color: 'var(--text-secondary)' }}>
             Headlines are temporarily unavailable.
           </div>
         )}
@@ -98,21 +98,21 @@ export default function NewsFeed({ limit = 6 }) {
           <a key={n.id} href={n.url} target="_blank" rel="noopener noreferrer" className="news-item news-link"
             style={{
               display: 'flex', gap: 14, padding: '14px 18px', textDecoration: 'none',
-              borderBottom: i < arr.length - 1 ? '1px solid rgba(255,255,255,0.04)' : 'none',
+              borderBottom: i < arr.length - 1 ? '1px solid var(--fill-2)' : 'none',
             }}>
             <Thumb src={n.image} source={n.source} />
             <div style={{ minWidth: 0, flex: 1 }}>
               <div style={{
-                fontSize: 13.5, fontWeight: 600, color: '#f0f0fa', lineHeight: 1.4,
+                fontSize: 13.5, fontWeight: 600, color: 'var(--text-primary)', lineHeight: 1.4,
                 display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden',
               }}>
                 {n.title}
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 7, fontSize: 11.5, color: '#6a6a88', flexWrap: 'wrap' }}>
-                <b style={{ color: '#e8c96a', fontWeight: 600 }}>{n.source}</b>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 7, fontSize: 11.5, color: 'var(--text-muted)', flexWrap: 'wrap' }}>
+                <b style={{ color: 'var(--accent-light)', fontWeight: 600 }}>{n.source}</b>
                 {n.publishedAt && <span>· {timeAgo(n.publishedAt)}</span>}
                 {n.tags?.[0] && (
-                  <span style={{ padding: '1px 7px', borderRadius: 100, background: 'rgba(255,255,255,0.05)', fontSize: 10.5 }}>{n.tags[0]}</span>
+                  <span style={{ padding: '1px 7px', borderRadius: 100, background: 'var(--fill-2)', fontSize: 10.5 }}>{n.tags[0]}</span>
                 )}
                 <ExternalLink size={11} style={{ marginLeft: 'auto' }} />
               </div>

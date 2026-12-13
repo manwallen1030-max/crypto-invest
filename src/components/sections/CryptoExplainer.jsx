@@ -19,7 +19,7 @@ const explainerPoints = [
     icon: 'fas fa-shield-halved',
     title: "Why It's Secure",
     description: 'Cryptographic verification makes transactions nearly impossible to alter or fake once confirmed on-chain.',
-    color: '#c9a84c',
+    color: 'var(--accent-primary)',
   },
   {
     icon: 'fas fa-arrow-trend-up',
@@ -31,7 +31,7 @@ const explainerPoints = [
 
 const flowSteps = [
   { icon: 'fas fa-wallet',      label: 'You Deposit',        desc: 'Send crypto to your unique VAULTEX wallet address.', color: '#818cf8', coin: 'fab fa-bitcoin' },
-  { icon: 'fas fa-link',        label: 'Blockchain Confirms', desc: 'Your transaction is verified and secured on-chain.',  color: '#c9a84c', coin: 'fab fa-ethereum' },
+  { icon: 'fas fa-link',        label: 'Blockchain Confirms', desc: 'Your transaction is verified and secured on-chain.',  color: 'var(--accent-primary)', coin: 'fab fa-ethereum' },
   { icon: 'fas fa-chart-line',  label: 'Funds Deployed',     desc: 'Capital is put to work across your chosen plan.',     color: '#22c55e', coin: 'fas fa-coins' },
   { icon: 'fas fa-sack-dollar', label: 'You Earn Daily',     desc: 'Returns accrue automatically to your dashboard.',     color: '#ef4444', coin: 'fas fa-sun' },
 ];
@@ -48,7 +48,7 @@ const trendPath = `M${trendPoints}`;
 const risingCoins = [
   { icon: 'fab fa-bitcoin',  color: '#f7931a', left: '12%', delay: 0 },
   { icon: 'fab fa-ethereum', color: '#627eea', left: '32%', delay: 1.4 },
-  { icon: 'fas fa-coins',    color: '#c9a84c', left: '55%', delay: 2.6 },
+  { icon: 'fas fa-coins',    color: 'var(--accent-primary)', left: '55%', delay: 2.6 },
   { icon: 'fas fa-sun',      color: '#9945ff', left: '74%', delay: 0.7 },
   { icon: 'fas fa-dollar-sign', color: '#26a17b', left: '90%', delay: 2 },
 ];
@@ -269,7 +269,7 @@ export default function CryptoExplainer() {
       ref={sectionRef}
       id="learn"
       style={{
-        background: '#0a0a0f',
+        background: 'var(--bg-primary)',
         padding: '110px 0 120px',
         position: 'relative',
         overflow: 'hidden',
@@ -288,7 +288,7 @@ export default function CryptoExplainer() {
           border-radius: 20px;
           overflow: hidden;
           aspect-ratio: 16 / 10;
-          background: linear-gradient(160deg, rgba(30,30,52,0.97), rgba(10,10,15,0.99));
+          background: linear-gradient(160deg, color-mix(in srgb, var(--bg-card) 97%, transparent), color-mix(in srgb, var(--bg-primary) 99%, transparent));
           border: 1px solid rgba(201,168,76,0.18);
           box-shadow: 0 32px 70px rgba(0,0,0,0.5);
           cursor: pointer;
@@ -305,7 +305,7 @@ export default function CryptoExplainer() {
           display: flex;
           gap: 16px;
           padding: 18px 0;
-          border-bottom: 1px solid rgba(255,255,255,0.05);
+          border-bottom: 1px solid var(--fill-2);
         }
         .explainer-point:last-child { border-bottom: none; }
 
@@ -321,7 +321,7 @@ export default function CryptoExplainer() {
           width: 8%;
           height: 0%;
           border-radius: 4px 4px 0 0;
-          background: linear-gradient(180deg, #e8c96a, #a8722a);
+          background: linear-gradient(180deg, var(--accent-light), var(--accent-secondary));
           box-shadow: 0 0 14px rgba(201,168,76,0.35);
         }
         .explainer-coins-layer {
@@ -335,7 +335,7 @@ export default function CryptoExplainer() {
           width: 26px; height: 26px;
           border-radius: 50%;
           display: flex; align-items: center; justify-content: center;
-          background: rgba(10,10,15,0.7);
+          background: color-mix(in srgb, var(--bg-primary) 70%, transparent);
           backdrop-filter: blur(2px);
           opacity: 0;
         }
@@ -376,7 +376,7 @@ export default function CryptoExplainer() {
             display: 'inline-flex', alignItems: 'center', gap: 8,
             padding: '6px 18px', borderRadius: 100,
             background: 'rgba(201,168,76,0.08)', border: '1px solid rgba(201,168,76,0.2)',
-            fontSize: 11, fontWeight: 700, color: '#c9a84c',
+            fontSize: 11, fontWeight: 700, color: 'var(--accent-primary)',
             letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 20,
           }}>
             <i className="fas fa-graduation-cap" style={{ fontSize: 10 }}></i>
@@ -385,18 +385,18 @@ export default function CryptoExplainer() {
 
           <h2 style={{
             fontSize: 'clamp(28px, 4vw, 46px)', fontWeight: 900, letterSpacing: '-0.02em',
-            color: '#f0f0fa', marginBottom: 14, lineHeight: 1.1,
+            color: 'var(--text-primary)', marginBottom: 14, lineHeight: 1.1,
           }}>
             Understand{' '}
             <span style={{
-              background: 'linear-gradient(135deg, #c9a84c, #e8c96a)',
+              background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-light))',
               WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text',
             }}>
               Crypto Investing
             </span>
           </h2>
 
-          <p style={{ fontSize: 16, color: '#5a5a78', maxWidth: 480, margin: '0 auto', lineHeight: 1.7 }}>
+          <p style={{ fontSize: 16, color: 'var(--text-muted)', maxWidth: 480, margin: '0 auto', lineHeight: 1.7 }}>
             A live look at how your capital moves, grows, and gets tracked — every step of the way.
           </p>
         </div>
@@ -433,7 +433,7 @@ export default function CryptoExplainer() {
                 <defs>
                   <linearGradient id="trendGradient" x1="0" y1="0" x2="1" y2="0">
                     <stop offset="0%" stopColor="#818cf8" />
-                    <stop offset="50%" stopColor="#c9a84c" />
+                    <stop offset="50%" stopColor="var(--accent-primary)" />
                     <stop offset="100%" stopColor="#22c55e" />
                   </linearGradient>
                 </defs>
@@ -443,7 +443,7 @@ export default function CryptoExplainer() {
                 style={{
                   position: 'absolute', top: 0, left: 0,
                   width: 10, height: 10, borderRadius: '50%',
-                  background: '#e8c96a',
+                  background: 'var(--accent-light)',
                   boxShadow: '0 0 14px 4px rgba(232,201,106,0.7)',
                   opacity: 0,
                 }}
@@ -456,7 +456,7 @@ export default function CryptoExplainer() {
                     key={i}
                     className="explainer-rising-coin"
                     ref={(el) => (coinsSceneRef.current[i] = el)}
-                    style={{ left: coin.left, border: `1px solid ${coin.color}50` }}
+                    style={{ left: coin.left, border: `1px solid color-mix(in srgb, ${coin.color} 31%, transparent)` }}
                   >
                     <i className={coin.icon} style={{ fontSize: 11, color: coin.color }}></i>
                   </div>
@@ -470,12 +470,12 @@ export default function CryptoExplainer() {
               }}>
                 <div style={{
                   width: 30, height: 30, borderRadius: 8,
-                  background: 'linear-gradient(135deg, #c9a84c, #a8722a)',
+                  background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                 }}>
                   <i className="fas fa-chart-line" style={{ color: '#0a0a0f', fontSize: 12 }}></i>
                 </div>
-                <span style={{ fontSize: 12.5, fontWeight: 800, color: '#f0f0fa', letterSpacing: '-0.01em' }}>
+                <span style={{ fontSize: 12.5, fontWeight: 800, color: 'var(--text-primary)', letterSpacing: '-0.01em' }}>
                   VAULTEX
                 </span>
               </div>
@@ -484,14 +484,14 @@ export default function CryptoExplainer() {
               <div style={{
                 position: 'absolute', top: 18, right: 20, zIndex: 2,
                 textAlign: 'right',
-                background: 'rgba(10,10,15,0.5)',
+                background: 'color-mix(in srgb, var(--bg-primary) 50%, transparent)',
                 borderRadius: 10, padding: '8px 12px',
                 border: '1px solid rgba(201,168,76,0.15)',
               }}>
-                <div style={{ fontSize: 9.5, color: '#5a5a78', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: 3 }}>
+                <div style={{ fontSize: 9.5, color: 'var(--text-muted)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: 3 }}>
                   Live Portfolio
                 </div>
-                <div ref={counterRef} data-value="24850" style={{ fontSize: 15, fontWeight: 800, color: '#c9a84c' }}>
+                <div ref={counterRef} data-value="24850" style={{ fontSize: 15, fontWeight: 800, color: 'var(--accent-primary)' }}>
                   $24,850.00
                 </div>
               </div>
@@ -508,13 +508,13 @@ export default function CryptoExplainer() {
                   opacity: 0,
                 }}
               >
-                <i className="fas fa-vault" style={{ color: '#c9a84c', fontSize: 15 }}></i>
+                <i className="fas fa-vault" style={{ color: 'var(--accent-primary)', fontSize: 15 }}></i>
               </div>
 
               {/* Caption + live badge */}
               <div style={{
                 position: 'absolute', bottom: 18, left: 22, zIndex: 2,
-                fontSize: 12, color: '#9898b8', fontWeight: 500, maxWidth: '55%',
+                fontSize: 12, color: 'var(--text-secondary)', fontWeight: 500, maxWidth: '55%',
               }}>
                 Your capital, growing in real time on-chain
               </div>
@@ -540,7 +540,7 @@ export default function CryptoExplainer() {
                     position: 'absolute', top: '50%', left: '50%',
                     transform: 'translate(-50%, -50%)',
                     width: 60, height: 60, borderRadius: '50%',
-                    background: 'linear-gradient(135deg, #c9a84c, #a8722a)',
+                    background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                     boxShadow: '0 8px 32px rgba(201,168,76,0.4)',
                     zIndex: 3,
@@ -563,18 +563,18 @@ export default function CryptoExplainer() {
               >
                 <div style={{
                   width: 44, height: 44, flexShrink: 0,
-                  background: `${point.color}18`,
-                  border: `1px solid ${point.color}40`,
+                  background: `color-mix(in srgb, ${point.color} 9%, transparent)`,
+                  border: `1px solid color-mix(in srgb, ${point.color} 25%, transparent)`,
                   clipPath: iconClip,
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                 }}>
                   <i className={point.icon} style={{ fontSize: 16, color: point.color }}></i>
                 </div>
                 <div>
-                  <h3 style={{ fontSize: 15.5, fontWeight: 700, color: '#f0f0fa', marginBottom: 6 }}>
+                  <h3 style={{ fontSize: 15.5, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 6 }}>
                     {point.title}
                   </h3>
-                  <p style={{ fontSize: 13.5, color: '#9898b8', lineHeight: 1.7 }}>
+                  <p style={{ fontSize: 13.5, color: 'var(--text-secondary)', lineHeight: 1.7 }}>
                     {point.description}
                   </p>
                 </div>
@@ -588,11 +588,11 @@ export default function CryptoExplainer() {
         <div ref={flowRef}>
           <h3 style={{
             textAlign: 'center', fontSize: 'clamp(20px, 2.6vw, 26px)', fontWeight: 800,
-            color: '#f0f0fa', marginBottom: 48, letterSpacing: '-0.01em',
+            color: 'var(--text-primary)', marginBottom: 48, letterSpacing: '-0.01em',
           }}>
             How Your Money{' '}
             <span style={{
-              background: 'linear-gradient(135deg, #c9a84c, #e8c96a)',
+              background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-light))',
               WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text',
             }}>
               Moves
@@ -602,14 +602,14 @@ export default function CryptoExplainer() {
           <div className="explainer-track">
             {/* Connecting line + traveling coin */}
             <div style={{
-              height: 1, background: 'rgba(255,255,255,0.05)',
+              height: 1, background: 'var(--fill-2)',
               position: 'relative', overflow: 'hidden', marginBottom: 40,
             }}>
               <div
                 ref={lineRef}
                 style={{
                   position: 'absolute', inset: 0,
-                  background: 'linear-gradient(90deg, #818cf8, #c9a84c, #22c55e, #ef4444)',
+                  background: 'linear-gradient(90deg, #818cf8, var(--accent-primary), #22c55e, #ef4444)',
                   transformOrigin: 'left', transform: 'scaleX(0)',
                   boxShadow: '0 0 10px rgba(201,168,76,0.3)',
                 }}
@@ -619,7 +619,7 @@ export default function CryptoExplainer() {
                 style={{
                   position: 'absolute', top: '50%', left: 0,
                   width: 22, height: 22, borderRadius: '50%',
-                  background: 'linear-gradient(135deg, #c9a84c, #e8c96a)',
+                  background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-light))',
                   transform: 'translateY(-50%)',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   boxShadow: '0 0 14px rgba(201,168,76,0.6)',
@@ -640,17 +640,17 @@ export default function CryptoExplainer() {
                 >
                   <div style={{
                     width: 56, height: 56, margin: '0 auto 18px',
-                    background: `linear-gradient(135deg, ${step.color}cc, ${step.color}44)`,
+                    background: `linear-gradient(135deg, color-mix(in srgb, ${step.color} 80%, transparent), color-mix(in srgb, ${step.color} 27%, transparent))`,
                     clipPath: iconClip,
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    boxShadow: `0 0 24px ${step.color}45`,
+                    boxShadow: `0 0 24px color-mix(in srgb, ${step.color} 27%, transparent)`,
                   }}>
                     <i className={step.icon} style={{ color: '#0a0a0f', fontSize: 19 }}></i>
                   </div>
-                  <div style={{ fontSize: 14.5, fontWeight: 700, color: '#f0f0fa', marginBottom: 6 }}>
+                  <div style={{ fontSize: 14.5, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 6 }}>
                     {step.label}
                   </div>
-                  <p style={{ fontSize: 12.5, color: '#5a5a78', lineHeight: 1.6, maxWidth: 200, margin: '0 auto' }}>
+                  <p style={{ fontSize: 12.5, color: 'var(--text-muted)', lineHeight: 1.6, maxWidth: 200, margin: '0 auto' }}>
                     {step.desc}
                   </p>
                 </div>

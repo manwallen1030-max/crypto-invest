@@ -173,15 +173,15 @@ export default function MarketChart() {
 
   return (
     <section data-reveal style={{
-      background: '#13131f',
-      border: '1px solid rgba(255,255,255,0.06)', borderRadius: 18, overflow: 'hidden',
+      background: 'var(--bg-card)',
+      border: '1px solid var(--border-subtle)', borderRadius: 18, overflow: 'hidden',
     }}>
       {/* coin picker */}
       <div style={{
         display: 'flex', gap: 8, padding: '14px 14px 0', overflowX: 'auto',
         scrollbarWidth: 'none', WebkitOverflowScrolling: 'touch',
       }} className="no-scrollbar">
-        {coins.length === 0 && <span style={{ fontSize: 12, color: '#6a6a88', padding: '6px 4px' }}>Loading markets…</span>}
+        {coins.length === 0 && <span style={{ fontSize: 12, color: 'var(--text-muted)', padding: '6px 4px' }}>Loading markets…</span>}
         {coins.map((c) => {
           const active = c.id === coinId;
           return (
@@ -194,9 +194,9 @@ export default function MarketChart() {
                 display: 'inline-flex', alignItems: 'center', gap: 7, flexShrink: 0,
                 padding: '6px 12px 6px 7px', borderRadius: 100, cursor: 'pointer',
                 fontSize: 12.5, fontWeight: 700,
-                color: active ? '#fff' : '#9898b8',
-                background: active ? 'rgba(201,168,76,0.16)' : 'rgba(255,255,255,0.03)',
-                border: `1px solid ${active ? 'rgba(201,168,76,0.5)' : 'rgba(255,255,255,0.06)'}`,
+                color: active ? 'var(--text-primary)' : 'var(--text-secondary)',
+                background: active ? 'rgba(201,168,76,0.16)' : 'var(--fill-1)',
+                border: `1px solid ${active ? 'rgba(201,168,76,0.5)' : 'var(--border-subtle)'}`,
                 transition: 'all .2s ease',
               }}
             >
@@ -212,13 +212,13 @@ export default function MarketChart() {
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 6 }}>
           <CoinLogo src={coin?.image} symbol={coin?.symbol || 'B'} size={30} />
           <div>
-            <div style={{ fontSize: 15, fontWeight: 800, color: '#f0f0fa', lineHeight: 1.1 }}>{coin?.symbol || '—'}</div>
-            <div style={{ fontSize: 12, color: '#6a6a88' }}>{coin?.name || 'Loading'}</div>
+            <div style={{ fontSize: 15, fontWeight: 800, color: 'var(--text-primary)', lineHeight: 1.1 }}>{coin?.symbol || '—'}</div>
+            <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>{coin?.name || 'Loading'}</div>
           </div>
         </div>
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, flexWrap: 'wrap' }}>
           <span ref={priceRef} style={{
-            fontSize: 'clamp(30px, 8vw, 40px)', fontWeight: 800, color: '#fff',
+            fontSize: 'clamp(30px, 8vw, 40px)', fontWeight: 800, color: 'var(--text-primary)',
             letterSpacing: '-0.03em', fontVariantNumeric: 'tabular-nums',
           }}>
             {coin ? formatUsd(coin.price) : '—'}
@@ -228,14 +228,14 @@ export default function MarketChart() {
             color: dayUp ? UP : DOWN,
           }}>
             <DayIcon size={15} strokeWidth={2.6} /> {formatPct(dayChange)}
-            <span style={{ color: '#6a6a88', fontWeight: 500, fontSize: 12 }}>24h</span>
+            <span style={{ color: 'var(--text-muted)', fontWeight: 500, fontSize: 12 }}>24h</span>
           </span>
         </div>
       </div>
 
       {/* range tabs */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '10px 14px 0', gap: 10 }}>
-        <div role="tablist" aria-label="Chart range" style={{ display: 'flex', gap: 4, background: 'rgba(255,255,255,0.03)', borderRadius: 10, padding: 3 }}>
+        <div role="tablist" aria-label="Chart range" style={{ display: 'flex', gap: 4, background: 'var(--fill-1)', borderRadius: 10, padding: 3 }}>
           {RANGES.map((r) => {
             const active = r.key === range;
             return (
@@ -248,7 +248,7 @@ export default function MarketChart() {
                 style={{
                   padding: '6px 12px', borderRadius: 8, border: 'none', cursor: 'pointer',
                   fontSize: 12.5, fontWeight: 700,
-                  color: active ? '#fff' : '#9898b8',
+                  color: active ? 'var(--text-primary)' : 'var(--text-secondary)',
                   background: active ? 'rgba(201,168,76,0.22)' : 'transparent',
                   transition: 'all .2s ease',
                 }}
@@ -282,12 +282,12 @@ export default function MarketChart() {
 
             {geo.grid.map((g, i) => (
               <g key={i}>
-                <line x1={PAD.left} x2={width - PAD.right + 6} y1={g.y} y2={g.y} stroke="rgba(255,255,255,0.05)" strokeDasharray="2 4" />
-                <text x={width - PAD.right + 10} y={g.y + 3.5} fontSize="10" fill="#6a6a88" style={{ fontVariantNumeric: 'tabular-nums' }}>{g.label}</text>
+                <line x1={PAD.left} x2={width - PAD.right + 6} y1={g.y} y2={g.y} stroke="var(--fill-2)" strokeDasharray="2 4" />
+                <text x={width - PAD.right + 10} y={g.y + 3.5} fontSize="10" fill="var(--text-muted)" style={{ fontVariantNumeric: 'tabular-nums' }}>{g.label}</text>
               </g>
             ))}
             {geo.ticks.map((t, i) => (
-              <text key={i} x={t.x} y={height - 8} fontSize="10" fill="#6a6a88" textAnchor={t.anchor}>{t.label}</text>
+              <text key={i} x={t.x} y={height - 8} fontSize="10" fill="var(--text-muted)" textAnchor={t.anchor}>{t.label}</text>
             ))}
 
             <path ref={areaRef} d={geo.area} fill={`url(#fill-${uid})`} />
@@ -304,7 +304,7 @@ export default function MarketChart() {
               <g pointerEvents="none">
                 <line x1={hx} x2={hx} y1={PAD.top} y2={height - PAD.bottom} stroke="rgba(255,255,255,0.25)" />
                 <circle cx={hx} cy={hy} r="9" fill={color} opacity="0.18" />
-                <circle cx={hx} cy={hy} r="4" fill={color} stroke="#13131f" strokeWidth="2" />
+                <circle cx={hx} cy={hy} r="4" fill={color} stroke="var(--bg-card)" strokeWidth="2" />
               </g>
             )}
 
@@ -320,17 +320,17 @@ export default function MarketChart() {
         {hp && (
           <div style={{
             position: 'absolute', top: 6, left: tipLeft, width: 140, pointerEvents: 'none',
-            background: 'rgba(10,10,15,0.94)', border: '1px solid rgba(255,255,255,0.1)',
+            background: 'color-mix(in srgb, var(--bg-primary) 94%, transparent)', border: '1px solid var(--border-strong)',
             borderRadius: 10, padding: '7px 10px', backdropFilter: 'blur(8px)',
           }}>
-            <div style={{ fontSize: 13, fontWeight: 800, color: '#fff', fontVariantNumeric: 'tabular-nums' }}>{formatUsd(hp[1])}</div>
-            <div style={{ fontSize: 10.5, color: '#9898b8', marginTop: 1 }}>{fmtTooltipTime(hp[0], range)}</div>
+            <div style={{ fontSize: 13, fontWeight: 800, color: 'var(--text-primary)', fontVariantNumeric: 'tabular-nums' }}>{formatUsd(hp[1])}</div>
+            <div style={{ fontSize: 10.5, color: 'var(--text-secondary)', marginTop: 1 }}>{fmtTooltipTime(hp[0], range)}</div>
           </div>
         )}
 
         {status === 'loading' && !geo && (
           <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <RefreshCw size={18} color="#6a6a88" className="dash-spin" />
+            <RefreshCw size={18} color="var(--text-muted)" className="dash-spin" />
           </div>
         )}
 
@@ -339,11 +339,11 @@ export default function MarketChart() {
             position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column',
             alignItems: 'center', justifyContent: 'center', gap: 10, background: 'rgba(11,17,27,0.7)',
           }}>
-            <span style={{ fontSize: 13, color: '#9898b8' }}>Chart data is temporarily unavailable.</span>
+            <span style={{ fontSize: 13, color: 'var(--text-secondary)' }}>Chart data is temporarily unavailable.</span>
             <button type="button" onClick={retry} style={{
               display: 'inline-flex', alignItems: 'center', gap: 6, padding: '8px 14px', borderRadius: 10,
               background: 'rgba(201,168,76,0.16)', border: '1px solid rgba(201,168,76,0.4)',
-              color: '#e8c96a', fontSize: 12.5, fontWeight: 700, cursor: 'pointer',
+              color: 'var(--accent-light)', fontSize: 12.5, fontWeight: 700, cursor: 'pointer',
             }}>
               <RefreshCw size={13} /> Retry
             </button>
@@ -353,8 +353,8 @@ export default function MarketChart() {
 
       {/* % change strip — same layout as the reference screenshot */}
       <div style={{
-        margin: '4px 14px 14px', borderRadius: 14, background: 'rgba(255,255,255,0.03)',
-        border: '1px solid rgba(255,255,255,0.05)',
+        margin: '4px 14px 14px', borderRadius: 14, background: 'var(--fill-1)',
+        border: '1px solid var(--fill-2)',
       }}>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, minmax(0, 1fr))' }}>
           {STRIP.map((s) => {
@@ -362,10 +362,10 @@ export default function MarketChart() {
             const up = (v ?? 0) >= 0;
             return (
               <div key={s.key} className="strip-cell" style={{ padding: '12px 2px', textAlign: 'center' }}>
-                <div style={{ fontSize: 11.5, fontWeight: 600, color: '#9898b8', marginBottom: 6 }}>{s.label}</div>
+                <div style={{ fontSize: 11.5, fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 6 }}>{s.label}</div>
                 <div style={{
                   display: 'inline-flex', alignItems: 'center', gap: 2, fontSize: 12.5, fontWeight: 700,
-                  color: v === null || v === undefined ? '#6a6a88' : up ? UP : DOWN, fontVariantNumeric: 'tabular-nums',
+                  color: v === null || v === undefined ? 'var(--text-muted)' : up ? UP : DOWN, fontVariantNumeric: 'tabular-nums',
                 }}>
                   {v !== null && v !== undefined && (up ? <TrendingUp size={12} strokeWidth={2.6} /> : <TrendingDown size={12} strokeWidth={2.6} />)}
                   {formatPct(v)}

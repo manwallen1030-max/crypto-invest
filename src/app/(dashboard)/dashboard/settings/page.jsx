@@ -11,8 +11,8 @@ import toast from 'react-hot-toast';
 function SectionCard({ children }) {
   return (
     <div style={{
-      background: '#13131f',
-      border: '1px solid rgba(255,255,255,0.06)',
+      background: 'var(--bg-card)',
+      border: '1px solid var(--border-subtle)',
       borderRadius: 16,
       padding: '28px 26px',
       marginBottom: 20,
@@ -31,11 +31,11 @@ function SectionHeading({ icon, title, subtitle }) {
         border: '1px solid rgba(201,168,76,0.2)',
         display: 'flex', alignItems: 'center', justifyContent: 'center',
       }}>
-        <FaIcon className={icon} style={{ fontSize: 14, color: '#c9a84c' }} />
+        <FaIcon className={icon} style={{ fontSize: 14, color: 'var(--accent-primary)' }} />
       </div>
       <div>
-        <div style={{ fontSize: 16, fontWeight: 700, color: '#f0f0fa' }}>{title}</div>
-        {subtitle && <div style={{ fontSize: 12.5, color: '#6a6a88', marginTop: 2 }}>{subtitle}</div>}
+        <div style={{ fontSize: 16, fontWeight: 700, color: 'var(--text-primary)' }}>{title}</div>
+        {subtitle && <div style={{ fontSize: 12.5, color: 'var(--text-muted)', marginTop: 2 }}>{subtitle}</div>}
       </div>
     </div>
   );
@@ -44,7 +44,7 @@ function SectionHeading({ icon, title, subtitle }) {
 function FormInput({ label, name, type = 'text', value, onChange, placeholder, error, disabled, hint }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-      <label style={{ fontSize: 13, fontWeight: 600, color: '#9898b8' }}>{label}</label>
+      <label style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-secondary)' }}>{label}</label>
       <input
         type={type}
         name={name}
@@ -55,24 +55,24 @@ function FormInput({ label, name, type = 'text', value, onChange, placeholder, e
         style={{
           width: '100%',
           padding: '12px 14px',
-          background: disabled ? 'rgba(255,255,255,0.02)' : 'rgba(255,255,255,0.04)',
-          border: `1px solid ${error ? 'rgba(234,57,67,0.5)' : 'rgba(255,255,255,0.08)'}`,
+          background: disabled ? 'var(--fill-1)' : 'var(--fill-2)',
+          border: `1px solid ${error ? 'rgba(234,57,67,0.5)' : 'var(--border-strong)'}`,
           borderRadius: 10,
-          color: disabled ? '#6a6a88' : '#f0f0fa',
+          color: disabled ? 'var(--text-muted)' : 'var(--text-primary)',
           fontSize: 14,
           outline: 'none',
           cursor: disabled ? 'not-allowed' : 'text',
           transition: 'all 0.2s ease',
         }}
         onFocus={(e) => { if (!disabled) e.currentTarget.style.borderColor = 'rgba(201,168,76,0.5)'; }}
-        onBlur={(e) => { e.currentTarget.style.borderColor = error ? 'rgba(234,57,67,0.5)' : 'rgba(255,255,255,0.08)'; }}
+        onBlur={(e) => { e.currentTarget.style.borderColor = error ? 'rgba(234,57,67,0.5)' : 'var(--border-strong)'; }}
       />
       {error && (
         <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, color: '#ea3943' }}>
           <FaIcon className="fas fa-circle-exclamation" style={{ fontSize: 11 }} />{error}
         </div>
       )}
-      {hint && !error && <div style={{ fontSize: 12, color: '#6a6a88' }}>{hint}</div>}
+      {hint && !error && <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>{hint}</div>}
     </div>
   );
 }
@@ -258,7 +258,7 @@ export default function SettingsPage() {
   if (loadingUser) {
     return (
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '60vh' }}>
-        <FaIcon className="fas fa-spinner fa-spin" style={{ color: '#c9a84c', fontSize: 20 }} />
+        <FaIcon className="fas fa-spinner fa-spin" style={{ color: 'var(--accent-primary)', fontSize: 20 }} />
       </div>
     );
   }
@@ -268,10 +268,10 @@ export default function SettingsPage() {
 
       {/* Page header */}
       <div style={{ marginBottom: 28 }}>
-        <h1 style={{ fontSize: 24, fontWeight: 800, color: '#f0f0fa', marginBottom: 4, letterSpacing: '-0.02em' }}>
+        <h1 style={{ fontSize: 24, fontWeight: 800, color: 'var(--text-primary)', marginBottom: 4, letterSpacing: '-0.02em' }}>
           Settings
         </h1>
-        <p style={{ fontSize: 13.5, color: '#6a6a88' }}>
+        <p style={{ fontSize: 13.5, color: 'var(--text-muted)' }}>
           Manage your profile, photo, and account.
         </p>
       </div>
@@ -301,7 +301,7 @@ export default function SettingsPage() {
               ) : (
                 <div style={{
                   width: 84, height: 84, borderRadius: '50%',
-                  background: 'linear-gradient(135deg, #c9a84c, #a8722a)',
+                  background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   fontSize: 26, fontWeight: 700, color: '#0a0a0f',
                 }}>
@@ -312,10 +312,10 @@ export default function SettingsPage() {
               {uploadingAvatar && (
                 <div style={{
                   position: 'absolute', inset: 0, borderRadius: '50%',
-                  background: 'rgba(10,10,15,0.65)',
+                  background: 'color-mix(in srgb, var(--bg-primary) 65%, transparent)',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                 }}>
-                  <FaIcon className="fas fa-spinner fa-spin" style={{ color: '#c9a84c', fontSize: 18 }} />
+                  <FaIcon className="fas fa-spinner fa-spin" style={{ color: 'var(--accent-primary)', fontSize: 18 }} />
                 </div>
               )}
             </div>
@@ -327,7 +327,7 @@ export default function SettingsPage() {
                   disabled={uploadingAvatar}
                   style={{
                     padding: '9px 16px', borderRadius: 9, fontSize: 13, fontWeight: 700,
-                    background: 'linear-gradient(135deg, #c9a84c, #a8722a)',
+                    background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
                     color: '#0a0a0f', border: 'none',
                     cursor: uploadingAvatar ? 'not-allowed' : 'pointer',
                     opacity: uploadingAvatar ? 0.6 : 1,
@@ -415,7 +415,7 @@ export default function SettingsPage() {
                   disabled={savingProfile}
                   style={{
                     padding: '11px 22px', borderRadius: 9, fontSize: 13.5, fontWeight: 700,
-                    background: savingProfile ? 'rgba(201,168,76,0.4)' : 'linear-gradient(135deg, #c9a84c, #a8722a)',
+                    background: savingProfile ? 'rgba(201,168,76,0.4)' : 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
                     color: '#0a0a0f', border: 'none',
                     cursor: savingProfile ? 'not-allowed' : 'pointer',
                     display: 'flex', alignItems: 'center', gap: 8,

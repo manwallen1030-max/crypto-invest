@@ -50,7 +50,7 @@ export default function AdminSidebar({ user, isOpen, onClose }) {
           top: 0, left: 0,
           width: 260,
           height: '100vh',
-          background: '#10101a',
+          background: 'var(--bg-surface)',
           borderRight: '1px solid rgba(201,168,76,0.1)',
           display: 'flex',
           flexDirection: 'column',
@@ -63,7 +63,7 @@ export default function AdminSidebar({ user, isOpen, onClose }) {
         {/* Logo + Admin badge */}
         <div style={{
           padding: '24px 20px',
-          borderBottom: '1px solid rgba(255,255,255,0.04)',
+          borderBottom: '1px solid var(--fill-2)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
@@ -71,7 +71,7 @@ export default function AdminSidebar({ user, isOpen, onClose }) {
           <div>
             <div style={{
               fontSize: 18, fontWeight: 900,
-              background: 'linear-gradient(135deg, #f0f0fa, #c9a84c)',
+              background: 'linear-gradient(135deg, var(--text-primary), var(--accent-primary))',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
               backgroundClip: 'text',
@@ -89,7 +89,7 @@ export default function AdminSidebar({ user, isOpen, onClose }) {
               border: '1px solid rgba(201,168,76,0.25)',
               fontSize: 10,
               fontWeight: 700,
-              color: '#c9a84c',
+              color: 'var(--accent-primary)',
               letterSpacing: '0.08em',
             }}>
               <i className="fas fa-shield-halved" style={{ fontSize: 9 }}></i>
@@ -102,7 +102,7 @@ export default function AdminSidebar({ user, isOpen, onClose }) {
             className="admin-sidebar-close"
             style={{
               background: 'none', border: 'none',
-              color: '#5a5a78', cursor: 'pointer', fontSize: 16,
+              color: 'var(--text-muted)', cursor: 'pointer', fontSize: 16,
             }}
           >
             <i className="fas fa-xmark"></i>
@@ -110,7 +110,7 @@ export default function AdminSidebar({ user, isOpen, onClose }) {
         </div>
 
         {/* Admin info */}
-        <div style={{ padding: '14px 16px', borderBottom: '1px solid rgba(255,255,255,0.04)' }}>
+        <div style={{ padding: '14px 16px', borderBottom: '1px solid var(--fill-2)' }}>
           <div style={{
             display: 'flex', alignItems: 'center', gap: 10,
             padding: '10px 12px',
@@ -120,7 +120,7 @@ export default function AdminSidebar({ user, isOpen, onClose }) {
           }}>
             <div style={{
               width: 34, height: 34, borderRadius: '50%',
-              background: 'linear-gradient(135deg, #c9a84c, #a8722a)',
+              background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               fontSize: 13, fontWeight: 700, color: '#0a0a0f',
               flexShrink: 0,
@@ -129,12 +129,12 @@ export default function AdminSidebar({ user, isOpen, onClose }) {
             </div>
             <div style={{ overflow: 'hidden' }}>
               <div style={{
-                fontSize: 13, fontWeight: 600, color: '#f0f0fa',
+                fontSize: 13, fontWeight: 600, color: 'var(--text-primary)',
                 whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
               }}>
                 {user?.firstName} {user?.lastName}
               </div>
-              <div style={{ fontSize: 11, color: '#c9a84c', fontWeight: 600 }}>
+              <div style={{ fontSize: 11, color: 'var(--accent-primary)', fontWeight: 600 }}>
                 Administrator
               </div>
             </div>
@@ -147,7 +147,7 @@ export default function AdminSidebar({ user, isOpen, onClose }) {
             <div key={gi} style={{ marginBottom: 24 }}>
               <div style={{
                 fontSize: 10, fontWeight: 700,
-                color: '#5a5a78', letterSpacing: '0.1em',
+                color: 'var(--text-muted)', letterSpacing: '0.1em',
                 textTransform: 'uppercase',
                 padding: '0 8px', marginBottom: 6,
               }}>
@@ -173,7 +173,7 @@ export default function AdminSidebar({ user, isOpen, onClose }) {
                         cursor: 'pointer',
                       }}
                       onMouseEnter={(e) => {
-                        if (!isActive) e.currentTarget.style.background = 'rgba(255,255,255,0.04)';
+                        if (!isActive) e.currentTarget.style.background = 'var(--fill-2)';
                       }}
                       onMouseLeave={(e) => {
                         if (!isActive) e.currentTarget.style.background = 'transparent';
@@ -181,13 +181,13 @@ export default function AdminSidebar({ user, isOpen, onClose }) {
                     >
                       <i className={link.icon} style={{
                         fontSize: 14,
-                        color: isActive ? '#c9a84c' : '#5a5a78',
+                        color: isActive ? 'var(--accent-primary)' : 'var(--text-muted)',
                         width: 16, textAlign: 'center',
                       }}></i>
                       <span style={{
                         fontSize: 13,
                         fontWeight: isActive ? 600 : 500,
-                        color: isActive ? '#c9a84c' : '#9898b8',
+                        color: isActive ? 'var(--accent-primary)' : 'var(--text-secondary)',
                       }}>
                         {link.label}
                       </span>
@@ -195,8 +195,8 @@ export default function AdminSidebar({ user, isOpen, onClose }) {
                         <div style={{
                           marginLeft: 'auto',
                           width: 4, height: 4, borderRadius: '50%',
-                          background: '#c9a84c',
-                          boxShadow: '0 0 8px #c9a84c',
+                          background: 'var(--accent-primary)',
+                          boxShadow: '0 0 8px var(--accent-primary)',
                         }} />
                       )}
                     </div>
@@ -210,15 +210,15 @@ export default function AdminSidebar({ user, isOpen, onClose }) {
         {/* Back to site + logout */}
         <div style={{
           padding: '12px',
-          borderTop: '1px solid rgba(255,255,255,0.04)',
+          borderTop: '1px solid var(--fill-2)',
           display: 'flex', flexDirection: 'column', gap: 8,
         }}>
           <Link href="/dashboard" style={{ textDecoration: 'none' }}>
             <button style={{
               width: '100%', padding: '10px 12px', borderRadius: 8,
-              background: 'rgba(255,255,255,0.03)',
-              border: '1px solid rgba(255,255,255,0.08)',
-              color: '#9898b8', fontSize: 12, fontWeight: 600,
+              background: 'var(--fill-1)',
+              border: '1px solid var(--border-strong)',
+              color: 'var(--text-secondary)', fontSize: 12, fontWeight: 600,
               cursor: 'pointer',
               display: 'flex', alignItems: 'center', gap: 8,
             }}>

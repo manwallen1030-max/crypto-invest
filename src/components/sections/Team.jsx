@@ -18,7 +18,7 @@ const team = [
   {
     name: 'Elena Voss', role: 'Head of Operations',
     photo: '/team/elena.jpg', // <-- INSERT IMAGE HERE (e.g. '/team/elena.jpg')
-    initials: 'EV', color: '#c9a84c', tag: null,
+    initials: 'EV', color: 'var(--accent-primary)', tag: null,
   },
   {
     name: 'Daniel Osei', role: 'Lead Security Engineer',
@@ -50,7 +50,7 @@ export default function Team() {
     <section
       ref={sectionRef}
       id="team"
-      style={{ background: '#0a0a0f', padding: '110px 0 130px', position: 'relative', overflow: 'hidden' }}
+      style={{ background: 'var(--bg-primary)', padding: '110px 0 130px', position: 'relative', overflow: 'hidden' }}
     >
       <div style={{
         position: 'absolute', top: '30%', left: '50%', transform: 'translate(-50%, -50%)',
@@ -96,7 +96,7 @@ export default function Team() {
             display: 'inline-flex', alignItems: 'center', gap: 8,
             padding: '6px 18px', borderRadius: 100,
             background: 'rgba(201,168,76,0.08)', border: '1px solid rgba(201,168,76,0.2)',
-            fontSize: 11, fontWeight: 700, color: '#c9a84c',
+            fontSize: 11, fontWeight: 700, color: 'var(--accent-primary)',
             letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 20,
           }}>
             <i className="fas fa-people-group" style={{ fontSize: 10 }}></i>
@@ -104,17 +104,17 @@ export default function Team() {
           </div>
           <h2 style={{
             fontSize: 'clamp(28px, 4vw, 46px)', fontWeight: 900, letterSpacing: '-0.02em',
-            color: '#f0f0fa', marginBottom: 14, lineHeight: 1.1,
+            color: 'var(--text-primary)', marginBottom: 14, lineHeight: 1.1,
           }}>
             The People{' '}
             <span style={{
-              background: 'linear-gradient(135deg, #c9a84c, #e8c96a)',
+              background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-light))',
               WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text',
             }}>
               Behind VAULTEX
             </span>
           </h2>
-          <p style={{ fontSize: 16, color: '#5a5a78', maxWidth: 480, margin: '0 auto', lineHeight: 1.7 }}>
+          <p style={{ fontSize: 16, color: 'var(--text-muted)', maxWidth: 480, margin: '0 auto', lineHeight: 1.7 }}>
             Real photos coming soon — initials shown for now until headshots are added.
           </p>
         </div>
@@ -125,12 +125,12 @@ export default function Team() {
               key={i}
               ref={(el) => (cardsRef.current[i] = el)}
               className="team-card"
-              onMouseEnter={(e) => { e.currentTarget.style.borderColor = `${member.color}45`; }}
-              onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'rgba(255,255,255,0.06)'; }}
+              onMouseEnter={(e) => { e.currentTarget.style.borderColor = `color-mix(in srgb, ${member.color} 27%, transparent)`; }}
+              onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'var(--border-subtle)'; }}
               style={{
                 opacity: 0,
-                background: 'linear-gradient(145deg, rgba(22,22,42,0.9) 0%, rgba(14,14,24,0.95) 100%)',
-                border: '1px solid rgba(255,255,255,0.06)',
+                background: 'linear-gradient(145deg, color-mix(in srgb, var(--bg-card) 90%, transparent) 0%, color-mix(in srgb, var(--bg-surface) 95%, transparent) 100%)',
+                border: '1px solid var(--border-subtle)',
                 borderRadius: 18,
                 overflow: 'hidden',
               }}
@@ -141,8 +141,8 @@ export default function Team() {
                 margin: 14,
                 borderRadius: 12,
                 overflow: 'hidden',
-                background: `linear-gradient(150deg, ${member.color}33, rgba(10,10,15,0.9))`,
-                border: `1px solid ${member.color}30`,
+                background: `linear-gradient(150deg, color-mix(in srgb, ${member.color} 20%, transparent), color-mix(in srgb, var(--bg-primary) 90%, transparent))`,
+                border: `1px solid color-mix(in srgb, ${member.color} 19%, transparent)`,
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -153,8 +153,8 @@ export default function Team() {
                 ) : (
                   <div style={{
                     width: 84, height: 84, borderRadius: '50%',
-                    background: `${member.color}22`,
-                    border: `1.5px solid ${member.color}66`,
+                    background: `color-mix(in srgb, ${member.color} 13%, transparent)`,
+                    border: `1.5px solid color-mix(in srgb, ${member.color} 40%, transparent)`,
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                     fontSize: 26, fontWeight: 800, color: member.color,
                     letterSpacing: '0.02em',
@@ -167,17 +167,17 @@ export default function Team() {
                     position: 'absolute', top: 12, left: 12,
                     fontSize: 10, fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase',
                     padding: '5px 10px', borderRadius: 100,
-                    background: 'rgba(201,168,76,0.14)', border: '1px solid rgba(201,168,76,0.35)', color: '#c9a84c',
+                    background: 'rgba(201,168,76,0.14)', border: '1px solid rgba(201,168,76,0.35)', color: 'var(--accent-primary)',
                   }}>
                     {member.tag}
                   </span>
                 )}
               </div>
               <div style={{ padding: '4px 20px 22px', textAlign: 'center' }}>
-                <div className="team-card-name" style={{ fontSize: 15.5, fontWeight: 700, color: '#f0f0fa', marginBottom: 3 }}>
+                <div className="team-card-name" style={{ fontSize: 15.5, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 3 }}>
                   {member.name}
                 </div>
-                <div style={{ fontSize: 13, color: '#9898b8' }}>
+                <div style={{ fontSize: 13, color: 'var(--text-secondary)' }}>
                   {member.role}
                 </div>
               </div>

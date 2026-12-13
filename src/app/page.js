@@ -18,7 +18,7 @@ export default function Home() {
   return (
     <>
       {!loaded && <PageLoader onComplete={() => setLoaded(true)} />}
-      <main style={{ background: '#0a0a0f' }}>
+      <main style={{ background: 'var(--bg-primary)' }}>
         <Navbar />
         <HeroSection />
         <LiveMarketSection />

@@ -9,14 +9,14 @@ export default function DashboardFooter() {
   return (
     <footer style={{
       padding: '18px 24px',
-      borderTop: '1px solid rgba(255,255,255,0.05)',
+      borderTop: '1px solid var(--fill-2)',
       display: 'flex',
       flexWrap: 'wrap',
       alignItems: 'center',
       justifyContent: 'space-between',
       gap: '10px 24px',
     }}>
-      <span style={{ fontSize: 12, color: '#6a6a88', lineHeight: 1.6 }}>
+      <span style={{ fontSize: 12, color: 'var(--text-muted)', lineHeight: 1.6 }}>
         © {new Date().getFullYear()} {siteConfig.name}. Investing involves risk — returns are not guaranteed.
       </span>
 
@@ -26,7 +26,7 @@ export default function DashboardFooter() {
             key={l.href}
             href={l.href}
             className="dash-footer-link"
-            style={{ fontSize: 12, color: '#8888a8', textDecoration: 'none' }}
+            style={{ fontSize: 12, color: 'var(--text-secondary)', textDecoration: 'none' }}
           >
             {l.label}
           </Link>
@@ -35,7 +35,7 @@ export default function DashboardFooter() {
 
       <style>{`
         .dash-footer-link { transition: color 0.2s ease; }
-        .dash-footer-link:hover { color: #c9a84c !important; }
+        .dash-footer-link:hover { color: var(--accent-primary) !important; }
       `}</style>
     </footer>
   );

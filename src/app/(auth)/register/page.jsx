@@ -31,8 +31,8 @@ const countryOptions = countries
 const selectStyles = {
   control: (base, state) => ({
     ...base,
-    background: 'rgba(255,255,255,0.04)',
-    border: `1px solid ${state.isFocused ? 'rgba(201,168,76,0.5)' : 'rgba(255,255,255,0.08)'}`,
+    background: 'var(--fill-2)',
+    border: `1px solid ${state.isFocused ? 'rgba(201,168,76,0.5)' : 'var(--border-strong)'}`,
     borderRadius: 10,
     padding: '4px 4px',
     boxShadow: 'none',
@@ -48,7 +48,7 @@ const selectStyles = {
   }),
   menu: (base) => ({
     ...base,
-    background: '#16162a',
+    background: 'var(--bg-elevated)',
     border: '1px solid rgba(201,168,76,0.15)',
     borderRadius: 10,
     overflow: 'hidden',
@@ -61,16 +61,16 @@ const selectStyles = {
     // Themed scrollbar so the (now fully reachable) full country list
     // doesn't look like a bare unstyled browser scrollbar.
     scrollbarWidth: 'thin',
-    scrollbarColor: '#c9a84c rgba(255,255,255,0.06)',
+    scrollbarColor: 'var(--accent-primary) var(--border-subtle)',
   }),
   option: (base, state) => ({
     ...base,
     background: state.isSelected
       ? 'rgba(201,168,76,0.15)'
       : state.isFocused
-      ? 'rgba(255,255,255,0.05)'
+      ? 'var(--fill-2)'
       : 'transparent',
-    color: state.isSelected ? '#c9a84c' : '#f0f0fa',
+    color: state.isSelected ? 'var(--accent-primary)' : 'var(--text-primary)',
     borderRadius: 8,
     fontSize: 14,
     cursor: 'pointer',
@@ -81,28 +81,28 @@ const selectStyles = {
   }),
   singleValue: (base) => ({
     ...base,
-    color: '#f0f0fa',
+    color: 'var(--text-primary)',
     fontSize: 14,
   }),
   placeholder: (base) => ({
     ...base,
-    color: '#5a5a78',
+    color: 'var(--text-muted)',
     fontSize: 14,
   }),
   input: (base) => ({
     ...base,
-    color: '#f0f0fa',
+    color: 'var(--text-primary)',
     fontSize: 14,
   }),
   indicatorSeparator: () => ({ display: 'none' }),
   dropdownIndicator: (base) => ({
     ...base,
-    color: '#5a5a78',
-    '&:hover': { color: '#c9a84c' },
+    color: 'var(--text-muted)',
+    '&:hover': { color: 'var(--accent-primary)' },
   }),
   clearIndicator: (base) => ({
     ...base,
-    color: '#5a5a78',
+    color: 'var(--text-muted)',
     '&:hover': { color: '#ef4444' },
   }),
 };
@@ -120,7 +120,7 @@ function getPasswordStrength(password) {
   if (score <= 2) return { label: 'Fair',   color: '#f97316', width: '40%' };
   if (score <= 3) return { label: 'Good',   color: '#eab308', width: '60%' };
   if (score <= 4) return { label: 'Strong', color: '#22c55e', width: '80%' };
-  return             { label: 'Very Strong', color: '#c9a84c', width: '100%' };
+  return             { label: 'Very Strong', color: 'var(--accent-primary)', width: '100%' };
 }
 
 // Reusable input component
@@ -137,14 +137,14 @@ function FormInput({
       <label style={{
         fontSize: 13,
         fontWeight: 600,
-        color: '#9898b8',
+        color: 'var(--text-secondary)',
         display: 'flex',
         alignItems: 'center',
         gap: 4,
       }}>
         {label}
         {required && (
-          <span style={{ color: '#c9a84c', fontSize: 12 }}>*</span>
+          <span style={{ color: 'var(--accent-primary)', fontSize: 12 }}>*</span>
         )}
       </label>
 
@@ -156,7 +156,7 @@ function FormInput({
             left: 14,
             top: '50%',
             transform: 'translateY(-50%)',
-            color: error ? '#ef4444' : '#5a5a78',
+            color: error ? '#ef4444' : 'var(--text-muted)',
             fontSize: 13,
             zIndex: 1,
             transition: 'color 0.2s',
@@ -174,10 +174,10 @@ function FormInput({
           style={{
             width: '100%',
             padding: `13px ${isPassword ? '44px' : '14px'} 13px ${icon ? '40px' : '14px'}`,
-            background: 'rgba(255,255,255,0.04)',
-            border: `1px solid ${error ? 'rgba(239,68,68,0.5)' : 'rgba(255,255,255,0.08)'}`,
+            background: 'var(--fill-2)',
+            border: `1px solid ${error ? 'rgba(239,68,68,0.5)' : 'var(--border-strong)'}`,
             borderRadius: 10,
-            color: '#f0f0fa',
+            color: 'var(--text-primary)',
             fontSize: 14,
             outline: 'none',
             transition: 'all 0.2s ease',
@@ -186,13 +186,13 @@ function FormInput({
             e.currentTarget.style.borderColor = error
               ? 'rgba(239,68,68,0.6)'
               : 'rgba(201,168,76,0.5)';
-            e.currentTarget.style.background = 'rgba(255,255,255,0.06)';
+            e.currentTarget.style.background = 'var(--border-subtle)';
           }}
           onBlur={(e) => {
             e.currentTarget.style.borderColor = error
               ? 'rgba(239,68,68,0.5)'
-              : 'rgba(255,255,255,0.08)';
-            e.currentTarget.style.background = 'rgba(255,255,255,0.04)';
+              : 'var(--border-strong)';
+            e.currentTarget.style.background = 'var(--fill-2)';
           }}
         />
 
@@ -208,14 +208,14 @@ function FormInput({
               transform: 'translateY(-50%)',
               background: 'none',
               border: 'none',
-              color: '#5a5a78',
+              color: 'var(--text-muted)',
               cursor: 'pointer',
               fontSize: 13,
               padding: 0,
               transition: 'color 0.2s',
             }}
-            onMouseEnter={(e) => { e.currentTarget.style.color = '#c9a84c'; }}
-            onMouseLeave={(e) => { e.currentTarget.style.color = '#5a5a78'; }}
+            onMouseEnter={(e) => { e.currentTarget.style.color = 'var(--accent-primary)'; }}
+            onMouseLeave={(e) => { e.currentTarget.style.color = 'var(--text-muted)'; }}
           >
             <i className={showPassword ? 'fas fa-eye-slash' : 'fas fa-eye'}></i>
           </button>
@@ -238,7 +238,7 @@ function FormInput({
 
       {/* Hint */}
       {hint && !error && (
-        <div style={{ fontSize: 12, color: '#5a5a78' }}>{hint}</div>
+        <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>{hint}</div>
       )}
     </div>
   );
@@ -369,14 +369,14 @@ export default function RegisterPage() {
     return (
       <div style={{
         minHeight: '100vh',
-        background: '#0a0a0f',
+        background: 'var(--bg-primary)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
         padding: '24px',
       }}>
         <div style={{
-          background: 'linear-gradient(145deg, rgba(20,20,36,0.98), rgba(12,12,22,0.99))',
+          background: 'linear-gradient(145deg, color-mix(in srgb, var(--bg-card) 98%, transparent), color-mix(in srgb, var(--bg-surface) 99%, transparent))',
           border: '1px solid rgba(201,168,76,0.2)',
           borderRadius: '16px 16px 16px 4px',
           padding: '52px 40px',
@@ -390,7 +390,7 @@ export default function RegisterPage() {
           <div style={{
             position: 'absolute',
             top: 0, left: 0, right: 0, height: 2,
-            background: 'linear-gradient(90deg, transparent, #c9a84c, transparent)',
+            background: 'linear-gradient(90deg, transparent, var(--accent-primary), transparent)',
           }} />
 
           {/* Icon */}
@@ -407,14 +407,14 @@ export default function RegisterPage() {
             boxShadow: '0 0 40px rgba(201,168,76,0.2)',
           }}>
             <i className="fas fa-envelope-circle-check"
-              style={{ fontSize: 32, color: '#c9a84c' }}
+              style={{ fontSize: 32, color: 'var(--accent-primary)' }}
             ></i>
           </div>
 
           <h2 style={{
             fontSize: 24,
             fontWeight: 800,
-            color: '#f0f0fa',
+            color: 'var(--text-primary)',
             marginBottom: 12,
             letterSpacing: '-0.02em',
           }}>
@@ -423,7 +423,7 @@ export default function RegisterPage() {
 
           <p style={{
             fontSize: 15,
-            color: '#5a5a78',
+            color: 'var(--text-muted)',
             lineHeight: 1.7,
             marginBottom: 8,
           }}>
@@ -433,7 +433,7 @@ export default function RegisterPage() {
           <div style={{
             fontSize: 15,
             fontWeight: 700,
-            color: '#c9a84c',
+            color: 'var(--accent-primary)',
             marginBottom: 24,
             padding: '10px 20px',
             background: 'rgba(201,168,76,0.08)',
@@ -446,12 +446,12 @@ export default function RegisterPage() {
 
           <p style={{
             fontSize: 13,
-            color: '#5a5a78',
+            color: 'var(--text-muted)',
             lineHeight: 1.7,
             marginBottom: 32,
           }}>
             Click the link in the email to activate your account.
-            The link expires in <strong style={{ color: '#9898b8' }}>24 hours</strong>.
+            The link expires in <strong style={{ color: 'var(--text-secondary)' }}>24 hours</strong>.
           </p>
 
           {/* Steps */}
@@ -466,8 +466,8 @@ export default function RegisterPage() {
               gap: 12,
               padding: '12px 16px',
               borderRadius: 10,
-              background: 'rgba(255,255,255,0.02)',
-              border: '1px solid rgba(255,255,255,0.04)',
+              background: 'var(--fill-1)',
+              border: '1px solid var(--fill-2)',
               marginBottom: 8,
               textAlign: 'left',
             }}>
@@ -482,13 +482,13 @@ export default function RegisterPage() {
                 justifyContent: 'center',
                 flexShrink: 0,
               }}>
-                <i className={step.icon} style={{ fontSize: 12, color: '#c9a84c' }}></i>
+                <i className={step.icon} style={{ fontSize: 12, color: 'var(--accent-primary)' }}></i>
               </div>
-              <span style={{ fontSize: 13, color: '#9898b8' }}>{step.text}</span>
+              <span style={{ fontSize: 13, color: 'var(--text-secondary)' }}>{step.text}</span>
             </div>
           ))}
 
-          <p style={{ fontSize: 12, color: '#5a5a78', marginTop: 24 }}>
+          <p style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 24 }}>
             Didn&apos;t receive it? Check your spam folder.
           </p>
 
@@ -501,17 +501,17 @@ export default function RegisterPage() {
               fontWeight: 700,
               cursor: 'pointer',
               background: 'transparent',
-              color: '#9898b8',
-              border: '1px solid rgba(255,255,255,0.08)',
+              color: 'var(--text-secondary)',
+              border: '1px solid var(--border-strong)',
               transition: 'all 0.2s ease',
             }}
             onMouseEnter={(e) => {
               e.currentTarget.style.borderColor = 'rgba(201,168,76,0.3)';
-              e.currentTarget.style.color = '#c9a84c';
+              e.currentTarget.style.color = 'var(--accent-primary)';
             }}
             onMouseLeave={(e) => {
-              e.currentTarget.style.borderColor = 'rgba(255,255,255,0.08)';
-              e.currentTarget.style.color = '#9898b8';
+              e.currentTarget.style.borderColor = 'var(--border-strong)';
+              e.currentTarget.style.color = 'var(--text-secondary)';
             }}
             >
               ← Back to Login
@@ -528,7 +528,7 @@ export default function RegisterPage() {
       ref={pageRef}
       style={{
         minHeight: '100vh',
-        background: '#0a0a0f',
+        background: 'var(--bg-primary)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -555,7 +555,7 @@ export default function RegisterPage() {
           <Link href="/" style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 10 }}>
             <div style={{
               width: 36, height: 36, borderRadius: 10,
-              background: 'linear-gradient(135deg, #c9a84c, #a8722a)',
+              background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               boxShadow: '0 0 20px rgba(201,168,76,0.3)',
             }}>
@@ -563,7 +563,7 @@ export default function RegisterPage() {
             </div>
             <span style={{
               fontSize: 20, fontWeight: 900, letterSpacing: '-0.02em',
-              background: 'linear-gradient(135deg, #f0f0fa 0%, #c9a84c 60%)',
+              background: 'linear-gradient(135deg, var(--text-primary) 0%, var(--accent-primary) 60%)',
               WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text',
             }}>
               VAULTEX
@@ -575,7 +575,7 @@ export default function RegisterPage() {
         <div
           ref={cardRef}
           style={{
-            background: 'linear-gradient(145deg, rgba(20,20,36,0.98), rgba(12,12,22,0.99))',
+            background: 'linear-gradient(145deg, color-mix(in srgb, var(--bg-card) 98%, transparent), color-mix(in srgb, var(--bg-surface) 99%, transparent))',
             border: '1px solid rgba(201,168,76,0.15)',
             borderRadius: '4px 24px 24px 24px',
             padding: '40px 36px',
@@ -591,22 +591,22 @@ export default function RegisterPage() {
             top: 0, left: 0, right: 0, height: 2,
             borderRadius: '4px 24px 0 0',
             overflow: 'hidden',
-            background: 'linear-gradient(90deg, transparent, #c9a84c, transparent)',
+            background: 'linear-gradient(90deg, transparent, var(--accent-primary), transparent)',
           }} />
 
           {/* Header */}
           <div style={{ marginBottom: 32 }}>
             <h1 style={{
               fontSize: 24, fontWeight: 800,
-              color: '#f0f0fa', marginBottom: 6,
+              color: 'var(--text-primary)', marginBottom: 6,
               letterSpacing: '-0.02em',
             }}>
               Create your account
             </h1>
-            <p style={{ fontSize: 14, color: '#5a5a78' }}>
+            <p style={{ fontSize: 14, color: 'var(--text-muted)' }}>
               Already have an account?{' '}
               <Link href="/login" style={{
-                color: '#c9a84c', textDecoration: 'none', fontWeight: 600,
+                color: 'var(--accent-primary)', textDecoration: 'none', fontWeight: 600,
               }}>
                 Sign in
               </Link>
@@ -639,8 +639,8 @@ export default function RegisterPage() {
 
               {/* Country */}
               <div className="form-field" style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-                <label style={{ fontSize: 13, fontWeight: 600, color: '#9898b8', display: 'flex', alignItems: 'center', gap: 4 }}>
-                  Country <span style={{ color: '#c9a84c', fontSize: 12 }}>*</span>
+                <label style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: 4 }}>
+                  Country <span style={{ color: 'var(--accent-primary)', fontSize: 12 }}>*</span>
                 </label>
                 <Select
                   options={countryOptions}
@@ -685,7 +685,7 @@ export default function RegisterPage() {
                 {form.password && strength && (
                   <div style={{ marginTop: 4 }}>
                     <div style={{
-                      height: 3, background: 'rgba(255,255,255,0.06)',
+                      height: 3, background: 'var(--border-subtle)',
                       borderRadius: 2, overflow: 'hidden', marginBottom: 4,
                     }}>
                       <div style={{
@@ -694,7 +694,7 @@ export default function RegisterPage() {
                         background: strength.color,
                         borderRadius: 2,
                         transition: 'all 0.4s ease',
-                        boxShadow: `0 0 8px ${strength.color}60`,
+                        boxShadow: `0 0 8px color-mix(in srgb, ${strength.color} 38%, transparent)`,
                       }} />
                     </div>
                     <div style={{ fontSize: 11, color: strength.color, fontWeight: 600 }}>
@@ -721,7 +721,7 @@ export default function RegisterPage() {
                   onClick={() => setShowRef(!showRef)}
                   style={{
                     background: 'none', border: 'none',
-                    color: '#c9a84c', fontSize: 13, fontWeight: 600,
+                    color: 'var(--accent-primary)', fontSize: 13, fontWeight: 600,
                     cursor: 'pointer', padding: 0, display: 'flex',
                     alignItems: 'center', gap: 6,
                   }}
@@ -755,8 +755,8 @@ export default function RegisterPage() {
                     }}
                     style={{
                       width: 18, height: 18, borderRadius: 4, flexShrink: 0,
-                      background: agreed ? 'linear-gradient(135deg, #c9a84c, #a8722a)' : 'transparent',
-                      border: `1px solid ${agreed ? '#c9a84c' : errors.agreed ? 'rgba(239,68,68,0.5)' : 'rgba(255,255,255,0.15)'}`,
+                      background: agreed ? 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))' : 'transparent',
+                      border: `1px solid ${agreed ? 'var(--accent-primary)' : errors.agreed ? 'rgba(239,68,68,0.5)' : 'var(--border-strong)'}`,
                       display: 'flex', alignItems: 'center', justifyContent: 'center',
                       transition: 'all 0.2s ease', marginTop: 2,
                     }}
@@ -765,13 +765,13 @@ export default function RegisterPage() {
                       <i className="fas fa-check" style={{ fontSize: 9, color: '#0a0a0f' }}></i>
                     )}
                   </div>
-                  <span style={{ fontSize: 13, color: '#5a5a78', lineHeight: 1.6 }}>
+                  <span style={{ fontSize: 13, color: 'var(--text-muted)', lineHeight: 1.6 }}>
                     I agree to the{' '}
-                    <Link href="/terms" style={{ color: '#c9a84c', textDecoration: 'none', fontWeight: 600 }}>
+                    <Link href="/terms" style={{ color: 'var(--accent-primary)', textDecoration: 'none', fontWeight: 600 }}>
                       Terms of Service
                     </Link>{' '}
                     and{' '}
-                    <Link href="/privacy" style={{ color: '#c9a84c', textDecoration: 'none', fontWeight: 600 }}>
+                    <Link href="/privacy" style={{ color: 'var(--accent-primary)', textDecoration: 'none', fontWeight: 600 }}>
                       Privacy Policy
                     </Link>
                   </span>
@@ -798,7 +798,7 @@ export default function RegisterPage() {
                     cursor: loading ? 'not-allowed' : 'pointer',
                     background: loading
                       ? 'rgba(201,168,76,0.4)'
-                      : 'linear-gradient(135deg, #c9a84c, #a8722a)',
+                      : 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
                     color: '#0a0a0f',
                     border: 'none',
                     display: 'flex',
@@ -841,11 +841,11 @@ export default function RegisterPage() {
         {/* Footer note */}
         <p style={{
           textAlign: 'center', fontSize: 12,
-          color: '#5a5a78', marginTop: 20,
+          color: 'var(--text-muted)', marginTop: 20,
           display: 'flex', alignItems: 'center',
           justifyContent: 'center', gap: 6,
         }}>
-          <i className="fas fa-shield-alt" style={{ color: '#c9a84c' }}></i>
+          <i className="fas fa-shield-alt" style={{ color: 'var(--accent-primary)' }}></i>
           Your data is encrypted and secure
         </p>
 

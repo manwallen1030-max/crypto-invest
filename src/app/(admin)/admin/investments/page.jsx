@@ -11,7 +11,7 @@ const STATUS_META = {
   ACTIVE:    { label: 'Active',    color: '#22c55e' },
   COMPLETED: { label: 'Completed', color: '#818cf8' },
   REJECTED:  { label: 'Rejected',  color: '#ef4444' },
-  CANCELLED: { label: 'Cancelled', color: '#5a5a78' },
+  CANCELLED: { label: 'Cancelled', color: 'var(--text-muted)' },
 };
 
 function StatusPill({ status }) {
@@ -20,8 +20,8 @@ function StatusPill({ status }) {
     <span style={{
       fontSize: 11, fontWeight: 700,
       color: meta.color,
-      background: `${meta.color}18`,
-      border: `1px solid ${meta.color}35`,
+      background: `color-mix(in srgb, ${meta.color} 9%, transparent)`,
+      border: `1px solid color-mix(in srgb, ${meta.color} 21%, transparent)`,
       padding: '3px 10px', borderRadius: 100,
       whiteSpace: 'nowrap',
     }}>
@@ -143,12 +143,12 @@ export default function AdminInvestmentsPage() {
       {/* Header */}
       <div style={{ marginBottom: 24 }}>
         <h1 style={{
-          fontSize: 24, fontWeight: 800, color: '#f0f0fa',
+          fontSize: 24, fontWeight: 800, color: 'var(--text-primary)',
           marginBottom: 4, letterSpacing: '-0.02em',
         }}>
           Investment Requests
         </h1>
-        <p style={{ fontSize: 13.5, color: '#5a5a78' }}>
+        <p style={{ fontSize: 13.5, color: 'var(--text-muted)' }}>
           Review proof of payment, approve investments, seed balances, release profits.
         </p>
       </div>
@@ -165,9 +165,9 @@ export default function AdminInvestmentsPage() {
             style={{
               flexShrink: 0, padding: '8px 16px',
               borderRadius: 100, fontSize: 12.5, fontWeight: 600,
-              background: filter === key ? `${meta.color}18` : 'rgba(255,255,255,0.03)',
-              border: `1px solid ${filter === key ? `${meta.color}50` : 'rgba(255,255,255,0.08)'}`,
-              color: filter === key ? meta.color : '#9898b8',
+              background: filter === key ? `color-mix(in srgb, ${meta.color} 9%, transparent)` : 'var(--fill-1)',
+              border: `1px solid ${filter === key ? `color-mix(in srgb, ${meta.color} 31%, transparent)` : 'var(--border-strong)'}`,
+              color: filter === key ? meta.color : 'var(--text-secondary)',
               cursor: 'pointer', whiteSpace: 'nowrap',
               transition: 'all 0.2s ease',
             }}
@@ -180,20 +180,20 @@ export default function AdminInvestmentsPage() {
       {/* List */}
       {loading ? (
         <div style={{ display: 'flex', justifyContent: 'center', padding: '60px 0' }}>
-          <i className="fas fa-spinner fa-spin" style={{ color: '#c9a84c', fontSize: 20 }}></i>
+          <i className="fas fa-spinner fa-spin" style={{ color: 'var(--accent-primary)', fontSize: 20 }}></i>
         </div>
       ) : investments.length === 0 ? (
         <div style={{
           textAlign: 'center', padding: '60px 20px',
-          background: 'rgba(255,255,255,0.02)',
-          border: '1px solid rgba(255,255,255,0.06)',
+          background: 'var(--fill-1)',
+          border: '1px solid var(--border-subtle)',
           borderRadius: 16,
         }}>
           <i className="fas fa-chart-line" style={{
-            fontSize: 28, color: '#3a3a52',
+            fontSize: 28, color: 'var(--text-faint)',
             marginBottom: 12, display: 'block',
           }}></i>
-          <div style={{ fontSize: 14, color: '#5a5a78' }}>
+          <div style={{ fontSize: 14, color: 'var(--text-muted)' }}>
             No {filter.toLowerCase()} investments
           </div>
         </div>
@@ -204,8 +204,8 @@ export default function AdminInvestmentsPage() {
               key={inv.id}
               className="inv-row"
               style={{
-                background: 'linear-gradient(145deg, rgba(20,20,36,0.95), rgba(12,12,22,0.98))',
-                border: '1px solid rgba(255,255,255,0.06)',
+                background: 'linear-gradient(145deg, color-mix(in srgb, var(--bg-card) 95%, transparent), color-mix(in srgb, var(--bg-surface) 98%, transparent))',
+                border: '1px solid var(--border-subtle)',
                 borderRadius: 14, padding: '20px',
                 opacity: 0,
               }}
@@ -219,15 +219,15 @@ export default function AdminInvestmentsPage() {
                 <div>
                   <div style={{
                     fontSize: 15, fontWeight: 700,
-                    color: '#f0f0fa', marginBottom: 4,
+                    color: 'var(--text-primary)', marginBottom: 4,
                   }}>
                     {inv.user?.firstName} {inv.user?.lastName}
                   </div>
-                  <div style={{ fontSize: 12, color: '#5a5a78', marginBottom: 2 }}>
+                  <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 2 }}>
                     {inv.user?.email}
                   </div>
-                  <div style={{ fontSize: 12, color: '#5a5a78' }}>
-                    Plan: <span style={{ color: '#c9a84c', fontWeight: 600 }}>{inv.planName}</span>
+                  <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>
+                    Plan: <span style={{ color: 'var(--accent-primary)', fontWeight: 600 }}>{inv.planName}</span>
                     {' · '}
                     {new Date(inv.createdAt).toLocaleString()}
                   </div>
@@ -241,20 +241,20 @@ export default function AdminInvestmentsPage() {
                 gridTemplateColumns: 'repeat(auto-fill, minmax(120px, 1fr))',
                 gap: 12, marginBottom: 16,
                 padding: '14px 16px',
-                background: 'rgba(255,255,255,0.02)',
-                border: '1px solid rgba(255,255,255,0.05)',
+                background: 'var(--fill-1)',
+                border: '1px solid var(--fill-2)',
                 borderRadius: 10,
               }}>
                 {[
-                  { label: 'Amount Sent',  value: formatCurrency(inv.amount),        color: '#f0f0fa' },
-                  { label: 'Rate',         value: `${inv.rate}%`,                     color: '#c9a84c' },
+                  { label: 'Amount Sent',  value: formatCurrency(inv.amount),        color: 'var(--text-primary)' },
+                  { label: 'Rate',         value: `${inv.rate}%`,                     color: 'var(--accent-primary)' },
                   { label: 'Exp. Profit',  value: formatCurrency(inv.expectedProfit), color: '#22c55e' },
                   { label: 'Total Return', value: formatCurrency(inv.expectedReturn), color: '#818cf8' },
                   { label: 'Seeded',       value: formatCurrency(inv.seededAmount),   color: '#f97316' },
-                  { label: 'Released',     value: formatCurrency(inv.releasedAmount), color: '#c9a84c' },
+                  { label: 'Released',     value: formatCurrency(inv.releasedAmount), color: 'var(--accent-primary)' },
                 ].map((item, i) => (
                   <div key={i}>
-                    <div style={{ fontSize: 10, color: '#5a5a78', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: 3 }}>
+                    <div style={{ fontSize: 10, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: 3 }}>
                       {item.label}
                     </div>
                     <div style={{ fontSize: 14, fontWeight: 700, color: item.color }}>
@@ -279,7 +279,7 @@ export default function AdminInvestmentsPage() {
                       padding: '7px 14px', borderRadius: 8,
                       background: 'rgba(201,168,76,0.08)',
                       border: '1px solid rgba(201,168,76,0.2)',
-                      color: '#c9a84c', fontSize: 12, fontWeight: 600,
+                      color: 'var(--accent-primary)', fontSize: 12, fontWeight: 600,
                       textDecoration: 'none',
                     }}
                   >
@@ -291,9 +291,9 @@ export default function AdminInvestmentsPage() {
                   <div style={{
                     display: 'inline-flex', alignItems: 'center', gap: 6,
                     padding: '7px 14px', borderRadius: 8,
-                    background: 'rgba(255,255,255,0.03)',
-                    border: '1px solid rgba(255,255,255,0.08)',
-                    color: '#9898b8', fontSize: 12,
+                    background: 'var(--fill-1)',
+                    border: '1px solid var(--border-strong)',
+                    color: 'var(--text-secondary)', fontSize: 12,
                     fontFamily: 'monospace',
                   }}>
                     TX: {inv.txHash.slice(0, 20)}...
@@ -307,7 +307,7 @@ export default function AdminInvestmentsPage() {
                   padding: '10px 14px', borderRadius: 8, marginBottom: 14,
                   background: 'rgba(239,68,68,0.06)',
                   border: '1px solid rgba(239,68,68,0.15)',
-                  fontSize: 12, color: '#9898b8',
+                  fontSize: 12, color: 'var(--text-secondary)',
                 }}>
                   <i className="fas fa-note-sticky" style={{ color: '#ef4444', marginRight: 6 }}></i>
                   {inv.adminNote}
@@ -380,7 +380,7 @@ export default function AdminInvestmentsPage() {
                         fontSize: 13, fontWeight: 700, cursor: 'pointer',
                         background: 'rgba(201,168,76,0.12)',
                         border: '1px solid rgba(201,168,76,0.3)',
-                        color: '#c9a84c',
+                        color: 'var(--accent-primary)',
                         display: 'flex', alignItems: 'center', gap: 6,
                       }}
                     >
@@ -406,7 +406,7 @@ export default function AdminInvestmentsPage() {
           padding: 24,
         }}>
           <div style={{
-            background: '#16162a',
+            background: 'var(--bg-elevated)',
             border: '1px solid rgba(201,168,76,0.2)',
             borderRadius: 16, padding: '32px',
             width: '100%', maxWidth: 440,
@@ -416,17 +416,17 @@ export default function AdminInvestmentsPage() {
             <div style={{
               position: 'absolute', top: 0, left: 0, right: 0, height: 2,
               borderRadius: '16px 16px 0 0',
-              background: 'linear-gradient(90deg, transparent, #c9a84c, transparent)',
+              background: 'linear-gradient(90deg, transparent, var(--accent-primary), transparent)',
             }} />
 
             <h3 style={{
-              fontSize: 18, fontWeight: 800, color: '#f0f0fa',
+              fontSize: 18, fontWeight: 800, color: 'var(--text-primary)',
               marginBottom: 6, letterSpacing: '-0.01em',
             }}>
               {modal.type === 'seed' ? '💉 Seed Amount to User' : '🔓 Release & Complete Investment'}
             </h3>
 
-            <p style={{ fontSize: 13, color: '#5a5a78', marginBottom: 24, lineHeight: 1.6 }}>
+            <p style={{ fontSize: 13, color: 'var(--text-muted)', marginBottom: 24, lineHeight: 1.6 }}>
               {modal.type === 'seed'
                 ? `Credit a dummy amount to ${modal.inv.user?.firstName}'s dashboard balance. This shows in their account immediately.`
                 : `Release final payout to ${modal.inv.user?.firstName}. This credits their balance and marks the investment as completed.`}
@@ -435,21 +435,21 @@ export default function AdminInvestmentsPage() {
             {/* User + investment info */}
             <div style={{
               padding: '12px 14px', borderRadius: 10, marginBottom: 20,
-              background: 'rgba(255,255,255,0.03)',
-              border: '1px solid rgba(255,255,255,0.06)',
-              fontSize: 13, color: '#9898b8',
+              background: 'var(--fill-1)',
+              border: '1px solid var(--border-subtle)',
+              fontSize: 13, color: 'var(--text-secondary)',
               display: 'flex', flexDirection: 'column', gap: 4,
             }}>
-              <div>User: <strong style={{ color: '#f0f0fa' }}>{modal.inv.user?.firstName} {modal.inv.user?.lastName}</strong></div>
-              <div>Plan: <strong style={{ color: '#c9a84c' }}>{modal.inv.planName}</strong></div>
-              <div>Invested: <strong style={{ color: '#f0f0fa' }}>{formatCurrency(modal.inv.amount)}</strong></div>
+              <div>User: <strong style={{ color: 'var(--text-primary)' }}>{modal.inv.user?.firstName} {modal.inv.user?.lastName}</strong></div>
+              <div>Plan: <strong style={{ color: 'var(--accent-primary)' }}>{modal.inv.planName}</strong></div>
+              <div>Invested: <strong style={{ color: 'var(--text-primary)' }}>{formatCurrency(modal.inv.amount)}</strong></div>
               <div>Expected return: <strong style={{ color: '#22c55e' }}>{formatCurrency(modal.inv.expectedReturn)}</strong></div>
             </div>
 
             {/* Amount input */}
             <div style={{ marginBottom: 14 }}>
               <label style={{
-                fontSize: 13, fontWeight: 600, color: '#9898b8',
+                fontSize: 13, fontWeight: 600, color: 'var(--text-secondary)',
                 display: 'block', marginBottom: 6,
               }}>
                 Amount to {modal.type === 'seed' ? 'credit' : 'release'} ($)
@@ -458,7 +458,7 @@ export default function AdminInvestmentsPage() {
                 <span style={{
                   position: 'absolute', left: 14, top: '50%',
                   transform: 'translateY(-50%)',
-                  color: '#5a5a78', fontSize: 14,
+                  color: 'var(--text-muted)', fontSize: 14,
                 }}>$</span>
                 <input
                   type="number"
@@ -473,9 +473,9 @@ export default function AdminInvestmentsPage() {
                   style={{
                     width: '100%', padding: '12px 14px 12px 28px',
                     borderRadius: 10, fontSize: 15, fontWeight: 600,
-                    background: 'rgba(255,255,255,0.05)',
-                    border: '1px solid rgba(255,255,255,0.1)',
-                    color: '#f0f0fa', outline: 'none',
+                    background: 'var(--fill-2)',
+                    border: '1px solid var(--border-strong)',
+                    color: 'var(--text-primary)', outline: 'none',
                   }}
                 />
               </div>
@@ -484,7 +484,7 @@ export default function AdminInvestmentsPage() {
             {/* Note input */}
             <div style={{ marginBottom: 24 }}>
               <label style={{
-                fontSize: 13, fontWeight: 600, color: '#9898b8',
+                fontSize: 13, fontWeight: 600, color: 'var(--text-secondary)',
                 display: 'block', marginBottom: 6,
               }}>
                 Note to user (optional)
@@ -499,9 +499,9 @@ export default function AdminInvestmentsPage() {
                 style={{
                   width: '100%', padding: '12px 14px',
                   borderRadius: 10, fontSize: 13,
-                  background: 'rgba(255,255,255,0.04)',
-                  border: '1px solid rgba(255,255,255,0.08)',
-                  color: '#f0f0fa', outline: 'none',
+                  background: 'var(--fill-2)',
+                  border: '1px solid var(--border-strong)',
+                  color: 'var(--text-primary)', outline: 'none',
                 }}
               />
             </div>
@@ -516,7 +516,7 @@ export default function AdminInvestmentsPage() {
                   fontSize: 14, fontWeight: 700, cursor: 'pointer',
                   background: submitting
                     ? 'rgba(201,168,76,0.4)'
-                    : 'linear-gradient(135deg, #c9a84c, #a8722a)',
+                    : 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
                   color: '#0a0a0f', border: 'none',
                   display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
                 }}
@@ -531,8 +531,8 @@ export default function AdminInvestmentsPage() {
                 style={{
                   padding: '13px 20px', borderRadius: 10,
                   fontSize: 14, fontWeight: 600, cursor: 'pointer',
-                  background: 'transparent', color: '#9898b8',
-                  border: '1px solid rgba(255,255,255,0.1)',
+                  background: 'transparent', color: 'var(--text-secondary)',
+                  border: '1px solid var(--border-strong)',
                 }}
               >
                 Cancel

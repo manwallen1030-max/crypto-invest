@@ -14,7 +14,7 @@ const STATUS_META = {
 };
 
 const KYC_META = {
-  NOT_SUBMITTED:       { label: 'No KYC',  color: '#5a5a78' },
+  NOT_SUBMITTED:       { label: 'No KYC',  color: 'var(--text-muted)' },
   PENDING:              { label: 'Pending', color: '#eab308' },
   APPROVED:              { label: 'Verified', color: '#22c55e' },
   REJECTED:               { label: 'Rejected', color: '#ef4444' },
@@ -25,7 +25,7 @@ function Pill({ meta }) {
   return (
     <span style={{
       fontSize: 10.5, fontWeight: 700, color: meta.color,
-      background: `${meta.color}18`, border: `1px solid ${meta.color}35`,
+      background: `color-mix(in srgb, ${meta.color} 9%, transparent)`, border: `1px solid color-mix(in srgb, ${meta.color} 21%, transparent)`,
       padding: '3px 9px', borderRadius: 100, whiteSpace: 'nowrap',
     }}>
       {meta.label}
@@ -82,30 +82,30 @@ export default function AdminUsersPage() {
   return (
     <div ref={pageRef}>
       <div style={{ marginBottom: 24 }}>
-        <h1 style={{ fontSize: 24, fontWeight: 800, color: '#f0f0fa', marginBottom: 4, letterSpacing: '-0.02em' }}>
+        <h1 style={{ fontSize: 24, fontWeight: 800, color: 'var(--text-primary)', marginBottom: 4, letterSpacing: '-0.02em' }}>
           Users
         </h1>
-        <p style={{ fontSize: 13.5, color: '#5a5a78' }}>{total} registered user{total === 1 ? '' : 's'}</p>
+        <p style={{ fontSize: 13.5, color: 'var(--text-muted)' }}>{total} registered user{total === 1 ? '' : 's'}</p>
       </div>
 
       {/* Search + filters */}
       <div style={{ display: 'flex', gap: 10, marginBottom: 18, flexWrap: 'wrap' }}>
         <div style={{ position: 'relative', flex: 1, minWidth: 220 }}>
-          <i className="fas fa-search" style={{ position: 'absolute', left: 14, top: '50%', transform: 'translateY(-50%)', color: '#5a5a78', fontSize: 12 }}></i>
+          <i className="fas fa-search" style={{ position: 'absolute', left: 14, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)', fontSize: 12 }}></i>
           <input
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
             placeholder="Search by name, email, or referral code..."
             style={{
               width: '100%', padding: '10px 14px 10px 36px', borderRadius: 10,
-              background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)',
-              color: '#f0f0fa', fontSize: 13, outline: 'none',
+              background: 'var(--fill-2)', border: '1px solid var(--border-strong)',
+              color: 'var(--text-primary)', fontSize: 13, outline: 'none',
             }}
           />
         </div>
         <div style={{ display: 'flex', gap: 6 }}>
           {['ALL', ...Object.keys(STATUS_META)].map((s) => {
-            const meta = s === 'ALL' ? { label: 'All', color: '#c9a84c' } : STATUS_META[s];
+            const meta = s === 'ALL' ? { label: 'All', color: 'var(--accent-primary)' } : STATUS_META[s];
             const active = status === s;
             return (
               <button
@@ -113,9 +113,9 @@ export default function AdminUsersPage() {
                 onClick={() => { setStatus(s); setPage(1); }}
                 style={{
                   padding: '9px 14px', borderRadius: 9, fontSize: 12, fontWeight: 600,
-                  background: active ? `${meta.color}18` : 'rgba(255,255,255,0.03)',
-                  border: `1px solid ${active ? `${meta.color}50` : 'rgba(255,255,255,0.08)'}`,
-                  color: active ? meta.color : '#9898b8', cursor: 'pointer', whiteSpace: 'nowrap',
+                  background: active ? `color-mix(in srgb, ${meta.color} 9%, transparent)` : 'var(--fill-1)',
+                  border: `1px solid ${active ? `color-mix(in srgb, ${meta.color} 31%, transparent)` : 'var(--border-strong)'}`,
+                  color: active ? meta.color : 'var(--text-secondary)', cursor: 'pointer', whiteSpace: 'nowrap',
                 }}
               >
                 {meta.label}
@@ -127,32 +127,32 @@ export default function AdminUsersPage() {
 
       {loading ? (
         <div style={{ display: 'flex', justifyContent: 'center', padding: '60px 0' }}>
-          <i className="fas fa-spinner fa-spin" style={{ color: '#c9a84c', fontSize: 20 }}></i>
+          <i className="fas fa-spinner fa-spin" style={{ color: 'var(--accent-primary)', fontSize: 20 }}></i>
         </div>
       ) : users.length === 0 ? (
-        <div style={{ textAlign: 'center', padding: '60px 20px', background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.06)', borderRadius: 16 }}>
-          <i className="fas fa-users" style={{ fontSize: 28, color: '#3a3a52', marginBottom: 12, display: 'block' }}></i>
-          <div style={{ fontSize: 14, color: '#5a5a78' }}>No users match your search</div>
+        <div style={{ textAlign: 'center', padding: '60px 20px', background: 'var(--fill-1)', border: '1px solid var(--border-subtle)', borderRadius: 16 }}>
+          <i className="fas fa-users" style={{ fontSize: 28, color: 'var(--text-faint)', marginBottom: 12, display: 'block' }}></i>
+          <div style={{ fontSize: 14, color: 'var(--text-muted)' }}>No users match your search</div>
         </div>
       ) : (
         <>
           <div style={{
-            background: 'linear-gradient(145deg, rgba(20,20,36,0.85), rgba(12,12,22,0.9))',
-            border: '1px solid rgba(255,255,255,0.06)', borderRadius: 16, overflow: 'hidden',
+            background: 'linear-gradient(145deg, color-mix(in srgb, var(--bg-card) 85%, transparent), color-mix(in srgb, var(--bg-surface) 90%, transparent))',
+            border: '1px solid var(--border-subtle)', borderRadius: 16, overflow: 'hidden',
           }}>
             {users.map((u, i) => (
               <Link key={u.id} href={`/admin/users/${u.id}`} style={{ textDecoration: 'none' }}>
                 <div className="user-row" style={{
                   display: 'flex', alignItems: 'center', gap: 14, padding: '14px 20px', cursor: 'pointer',
-                  borderBottom: i < users.length - 1 ? '1px solid rgba(255,255,255,0.05)' : 'none',
+                  borderBottom: i < users.length - 1 ? '1px solid var(--fill-2)' : 'none',
                   transition: 'background 0.15s ease',
                 }}
-                onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(255,255,255,0.02)'; }}
+                onMouseEnter={(e) => { e.currentTarget.style.background = 'var(--fill-1)'; }}
                 onMouseLeave={(e) => { e.currentTarget.style.background = 'transparent'; }}
                 >
                   <div style={{
                     width: 36, height: 36, borderRadius: '50%', flexShrink: 0, overflow: 'hidden',
-                    background: u.avatarUrl ? 'transparent' : 'linear-gradient(135deg, #c9a84c, #a8722a)',
+                    background: u.avatarUrl ? 'transparent' : 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                     fontSize: 12, fontWeight: 700, color: '#0a0a0f',
                   }}>
@@ -165,11 +165,11 @@ export default function AdminUsersPage() {
                   </div>
 
                   <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{ fontSize: 13.5, fontWeight: 600, color: '#f0f0fa' }}>{u.firstName} {u.lastName}</div>
-                    <div style={{ fontSize: 11.5, color: '#5a5a78' }}>{u.email}</div>
+                    <div style={{ fontSize: 13.5, fontWeight: 600, color: 'var(--text-primary)' }}>{u.firstName} {u.lastName}</div>
+                    <div style={{ fontSize: 11.5, color: 'var(--text-muted)' }}>{u.email}</div>
                   </div>
 
-                  <div style={{ fontSize: 13, fontWeight: 700, color: '#c9a84c', minWidth: 90, textAlign: 'right' }}>
+                  <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--accent-primary)', minWidth: 90, textAlign: 'right' }}>
                     {formatCurrency(u.balance)}
                   </div>
 
@@ -178,7 +178,7 @@ export default function AdminUsersPage() {
                     <Pill meta={KYC_META[u.kycStatus]} />
                   </div>
 
-                  <i className="fas fa-chevron-right" style={{ fontSize: 11, color: '#5a5a78', flexShrink: 0 }}></i>
+                  <i className="fas fa-chevron-right" style={{ fontSize: 11, color: 'var(--text-muted)', flexShrink: 0 }}></i>
                 </div>
               </Link>
             ))}
@@ -188,14 +188,14 @@ export default function AdminUsersPage() {
             <div style={{ display: 'flex', justifyContent: 'center', gap: 8, marginTop: 20 }}>
               <button onClick={() => setPage((p) => Math.max(1, p - 1))} disabled={page === 1} style={{
                 padding: '8px 16px', borderRadius: 8, fontSize: 12.5, fontWeight: 600,
-                background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)',
-                color: page === 1 ? '#3a3a52' : '#9898b8', cursor: page === 1 ? 'not-allowed' : 'pointer',
+                background: 'var(--fill-2)', border: '1px solid var(--border-strong)',
+                color: page === 1 ? 'var(--text-faint)' : 'var(--text-secondary)', cursor: page === 1 ? 'not-allowed' : 'pointer',
               }}>Previous</button>
-              <span style={{ padding: '8px 14px', fontSize: 12.5, color: '#5a5a78' }}>Page {page} of {totalPages}</span>
+              <span style={{ padding: '8px 14px', fontSize: 12.5, color: 'var(--text-muted)' }}>Page {page} of {totalPages}</span>
               <button onClick={() => setPage((p) => Math.min(totalPages, p + 1))} disabled={page === totalPages} style={{
                 padding: '8px 16px', borderRadius: 8, fontSize: 12.5, fontWeight: 600,
-                background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)',
-                color: page === totalPages ? '#3a3a52' : '#9898b8', cursor: page === totalPages ? 'not-allowed' : 'pointer',
+                background: 'var(--fill-2)', border: '1px solid var(--border-strong)',
+                color: page === totalPages ? 'var(--text-faint)' : 'var(--text-secondary)', cursor: page === totalPages ? 'not-allowed' : 'pointer',
               }}>Next</button>
             </div>
           )}

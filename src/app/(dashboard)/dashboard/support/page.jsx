@@ -13,7 +13,7 @@ const STATUS_META = {
   OPEN:        { label: 'Open',        color: '#34b8a6' },
   IN_PROGRESS: { label: 'In Progress', color: '#eab308' },
   RESOLVED:    { label: 'Resolved',    color: '#16c784' },
-  CLOSED:      { label: 'Closed',      color: '#6a6a88' },
+  CLOSED:      { label: 'Closed',      color: 'var(--text-muted)' },
 };
 
 function StatusPill({ status }) {
@@ -21,7 +21,7 @@ function StatusPill({ status }) {
   return (
     <span style={{
       fontSize: 11, fontWeight: 700, color: meta.color,
-      background: `${meta.color}18`, border: `1px solid ${meta.color}35`,
+      background: `color-mix(in srgb, ${meta.color} 9%, transparent)`, border: `1px solid color-mix(in srgb, ${meta.color} 21%, transparent)`,
       padding: '3px 10px', borderRadius: 100, whiteSpace: 'nowrap',
     }}>
       {meta.label}
@@ -84,41 +84,41 @@ function NewTicketForm({ onCreated, onCancel }) {
 
   return (
     <div style={{
-      background: '#13131f',
-      border: '1px solid rgba(255,255,255,0.06)',
+      background: 'var(--bg-card)',
+      border: '1px solid var(--border-subtle)',
       borderRadius: 16, padding: '26px', marginBottom: 20,
     }}>
-      <div style={{ fontSize: 16, fontWeight: 700, color: '#f0f0fa', marginBottom: 18 }}>
+      <div style={{ fontSize: 16, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 18 }}>
         New Support Ticket
       </div>
       <form onSubmit={handleSubmit}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: 14 }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-              <label style={{ fontSize: 13, fontWeight: 600, color: '#9898b8' }}>Subject</label>
+              <label style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-secondary)' }}>Subject</label>
               <input
                 value={subject}
                 onChange={(e) => { setSubject(e.target.value); setErrors((p) => ({ ...p, subject: '' })); }}
                 placeholder="Brief summary of your issue"
                 style={{
                   padding: '12px 14px', borderRadius: 10,
-                  background: 'rgba(255,255,255,0.04)',
-                  border: `1px solid ${errors.subject ? 'rgba(234,57,67,0.5)' : 'rgba(255,255,255,0.08)'}`,
-                  color: '#f0f0fa', fontSize: 14, outline: 'none',
+                  background: 'var(--fill-2)',
+                  border: `1px solid ${errors.subject ? 'rgba(234,57,67,0.5)' : 'var(--border-strong)'}`,
+                  color: 'var(--text-primary)', fontSize: 14, outline: 'none',
                 }}
               />
               {errors.subject && <span style={{ fontSize: 12, color: '#ea3943' }}>{errors.subject}</span>}
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-              <label style={{ fontSize: 13, fontWeight: 600, color: '#9898b8' }}>Category</label>
+              <label style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-secondary)' }}>Category</label>
               <select
                 value={category}
                 onChange={(e) => { setCategory(e.target.value); setErrors((p) => ({ ...p, category: '' })); }}
                 style={{
                   padding: '12px 14px', borderRadius: 10,
-                  background: 'rgba(255,255,255,0.04)',
-                  border: `1px solid ${errors.category ? 'rgba(234,57,67,0.5)' : 'rgba(255,255,255,0.08)'}`,
-                  color: category ? '#f0f0fa' : '#6a6a88', fontSize: 14, outline: 'none',
+                  background: 'var(--fill-2)',
+                  border: `1px solid ${errors.category ? 'rgba(234,57,67,0.5)' : 'var(--border-strong)'}`,
+                  color: category ? 'var(--text-primary)' : 'var(--text-muted)', fontSize: 14, outline: 'none',
                 }}
               >
                 <option value="">Select...</option>
@@ -129,7 +129,7 @@ function NewTicketForm({ onCreated, onCancel }) {
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-            <label style={{ fontSize: 13, fontWeight: 600, color: '#9898b8' }}>Message</label>
+            <label style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-secondary)' }}>Message</label>
             <textarea
               value={message}
               onChange={(e) => { setMessage(e.target.value); setErrors((p) => ({ ...p, message: '' })); }}
@@ -137,9 +137,9 @@ function NewTicketForm({ onCreated, onCancel }) {
               rows={5}
               style={{
                 padding: '12px 14px', borderRadius: 10, resize: 'vertical',
-                background: 'rgba(255,255,255,0.04)',
-                border: `1px solid ${errors.message ? 'rgba(234,57,67,0.5)' : 'rgba(255,255,255,0.08)'}`,
-                color: '#f0f0fa', fontSize: 14, outline: 'none', fontFamily: 'inherit',
+                background: 'var(--fill-2)',
+                border: `1px solid ${errors.message ? 'rgba(234,57,67,0.5)' : 'var(--border-strong)'}`,
+                color: 'var(--text-primary)', fontSize: 14, outline: 'none', fontFamily: 'inherit',
               }}
             />
             {errors.message && <span style={{ fontSize: 12, color: '#ea3943' }}>{errors.message}</span>}
@@ -151,7 +151,7 @@ function NewTicketForm({ onCreated, onCancel }) {
               disabled={submitting}
               style={{
                 flex: 1, padding: '12px', borderRadius: 10, fontSize: 13.5, fontWeight: 700,
-                background: submitting ? 'rgba(201,168,76,0.4)' : 'linear-gradient(135deg, #c9a84c, #a8722a)',
+                background: submitting ? 'rgba(201,168,76,0.4)' : 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
                 color: '#0a0a0f', border: 'none',
                 cursor: submitting ? 'not-allowed' : 'pointer',
                 display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
@@ -167,8 +167,8 @@ function NewTicketForm({ onCreated, onCancel }) {
               disabled={submitting}
               style={{
                 padding: '12px 20px', borderRadius: 10, fontSize: 13.5, fontWeight: 700,
-                background: 'transparent', color: '#9898b8',
-                border: '1px solid rgba(255,255,255,0.08)', cursor: 'pointer',
+                background: 'transparent', color: 'var(--text-secondary)',
+                border: '1px solid var(--border-strong)', cursor: 'pointer',
               }}
             >
               Cancel
@@ -238,7 +238,7 @@ function TicketDetail({ ticketId, onBack }) {
   if (loading) {
     return (
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '40vh' }}>
-        <FaIcon className="fas fa-spinner fa-spin" style={{ color: '#c9a84c', fontSize: 20 }} />
+        <FaIcon className="fas fa-spinner fa-spin" style={{ color: 'var(--accent-primary)', fontSize: 20 }} />
       </div>
     );
   }
@@ -251,7 +251,7 @@ function TicketDetail({ ticketId, onBack }) {
         onClick={onBack}
         style={{
           display: 'flex', alignItems: 'center', gap: 8,
-          background: 'none', border: 'none', color: '#9898b8',
+          background: 'none', border: 'none', color: 'var(--text-secondary)',
           fontSize: 13, cursor: 'pointer', marginBottom: 16, padding: 0,
         }}
       >
@@ -259,20 +259,20 @@ function TicketDetail({ ticketId, onBack }) {
       </button>
 
       <div style={{
-        background: '#13131f',
-        border: '1px solid rgba(255,255,255,0.06)',
+        background: 'var(--bg-card)',
+        border: '1px solid var(--border-subtle)',
         borderRadius: 16, overflow: 'hidden',
       }}>
         {/* Header */}
         <div style={{
-          padding: '20px 22px', borderBottom: '1px solid rgba(255,255,255,0.06)',
+          padding: '20px 22px', borderBottom: '1px solid var(--border-subtle)',
           display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap',
         }}>
           <div>
-            <div style={{ fontSize: 16, fontWeight: 700, color: '#f0f0fa', marginBottom: 4 }}>
+            <div style={{ fontSize: 16, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 4 }}>
               {ticket.subject}
             </div>
-            <div style={{ fontSize: 12, color: '#6a6a88' }}>
+            <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>
               {ticket.category} · Opened {timeAgo(ticket.createdAt)}
             </div>
           </div>
@@ -288,10 +288,10 @@ function TicketDetail({ ticketId, onBack }) {
             }}>
               <div style={{
                 width: 30, height: 30, borderRadius: '50%', flexShrink: 0, overflow: 'hidden',
-                background: r.isAdminReply ? 'rgba(52,184,166,0.15)' : 'linear-gradient(135deg, #c9a84c, #a8722a)',
+                background: r.isAdminReply ? 'rgba(52,184,166,0.15)' : 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
                 border: r.isAdminReply ? '1px solid rgba(52,184,166,0.3)' : 'none',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
-                fontSize: 11, fontWeight: 700, color: r.isAdminReply ? '#34b8a6' : '#0a0a0f',
+                fontSize: 11, fontWeight: 700, color: r.isAdminReply ? '#34b8a6' : 'var(--bg-primary)',
               }}>
                 {r.author.avatarUrl ? (
                   // eslint-disable-next-line @next/next/no-img-element
@@ -307,11 +307,11 @@ function TicketDetail({ ticketId, onBack }) {
                   padding: '10px 14px', borderRadius: 12,
                   background: r.isAdminReply ? 'rgba(52,184,166,0.08)' : 'rgba(201,168,76,0.1)',
                   border: `1px solid ${r.isAdminReply ? 'rgba(52,184,166,0.2)' : 'rgba(201,168,76,0.2)'}`,
-                  fontSize: 13.5, color: '#e8e8f0', lineHeight: 1.6,
+                  fontSize: 13.5, color: 'var(--text-primary)', lineHeight: 1.6,
                 }}>
                   {r.message}
                 </div>
-                <span style={{ fontSize: 10.5, color: '#6a6a88' }}>
+                <span style={{ fontSize: 10.5, color: 'var(--text-muted)' }}>
                   {r.isAdminReply ? 'Support Team' : 'You'} · {timeAgo(r.createdAt)}
                 </span>
               </div>
@@ -324,7 +324,7 @@ function TicketDetail({ ticketId, onBack }) {
         {ticket.status !== 'CLOSED' ? (
           <form onSubmit={handleReply} style={{
             display: 'flex', gap: 10, padding: '16px 22px',
-            borderTop: '1px solid rgba(255,255,255,0.06)',
+            borderTop: '1px solid var(--border-subtle)',
           }}>
             <input
               value={reply}
@@ -332,9 +332,9 @@ function TicketDetail({ ticketId, onBack }) {
               placeholder="Type a reply..."
               style={{
                 flex: 1, padding: '11px 14px', borderRadius: 10,
-                background: 'rgba(255,255,255,0.04)',
-                border: '1px solid rgba(255,255,255,0.08)',
-                color: '#f0f0fa', fontSize: 13.5, outline: 'none',
+                background: 'var(--fill-2)',
+                border: '1px solid var(--border-strong)',
+                color: 'var(--text-primary)', fontSize: 13.5, outline: 'none',
               }}
             />
             <button
@@ -342,7 +342,7 @@ function TicketDetail({ ticketId, onBack }) {
               disabled={sending || !reply.trim()}
               style={{
                 padding: '11px 18px', borderRadius: 10, fontSize: 13, fontWeight: 700,
-                background: (sending || !reply.trim()) ? 'rgba(201,168,76,0.3)' : 'linear-gradient(135deg, #c9a84c, #a8722a)',
+                background: (sending || !reply.trim()) ? 'rgba(201,168,76,0.3)' : 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
                 color: '#0a0a0f', border: 'none',
                 cursor: (sending || !reply.trim()) ? 'not-allowed' : 'pointer',
               }}
@@ -351,7 +351,7 @@ function TicketDetail({ ticketId, onBack }) {
             </button>
           </form>
         ) : (
-          <div style={{ padding: '14px 22px', borderTop: '1px solid rgba(255,255,255,0.06)', fontSize: 12.5, color: '#6a6a88', textAlign: 'center' }}>
+          <div style={{ padding: '14px 22px', borderTop: '1px solid var(--border-subtle)', fontSize: 12.5, color: 'var(--text-muted)', textAlign: 'center' }}>
             This ticket is closed. Open a new ticket if you need further help.
           </div>
         )}
@@ -415,10 +415,10 @@ export default function SupportPage() {
         gap: 12, flexWrap: 'wrap', marginBottom: 24,
       }}>
         <div>
-          <h1 style={{ fontSize: 24, fontWeight: 800, color: '#f0f0fa', marginBottom: 4, letterSpacing: '-0.02em' }}>
+          <h1 style={{ fontSize: 24, fontWeight: 800, color: 'var(--text-primary)', marginBottom: 4, letterSpacing: '-0.02em' }}>
             Support
           </h1>
-          <p style={{ fontSize: 13.5, color: '#6a6a88' }}>
+          <p style={{ fontSize: 13.5, color: 'var(--text-muted)' }}>
             Get help with your account, deposits, withdrawals, or anything else.
           </p>
         </div>
@@ -427,7 +427,7 @@ export default function SupportPage() {
             onClick={() => setShowForm(true)}
             style={{
               padding: '10px 18px', borderRadius: 9, fontSize: 13, fontWeight: 700,
-              background: 'linear-gradient(135deg, #c9a84c, #a8722a)',
+              background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
               color: '#0a0a0f', border: 'none', cursor: 'pointer',
               display: 'flex', alignItems: 'center', gap: 8, whiteSpace: 'nowrap',
             }}
@@ -453,17 +453,17 @@ export default function SupportPage() {
       <div className="support-section">
         {loading ? (
           <div style={{ display: 'flex', justifyContent: 'center', padding: '40px 0' }}>
-            <FaIcon className="fas fa-spinner fa-spin" style={{ color: '#c9a84c', fontSize: 18 }} />
+            <FaIcon className="fas fa-spinner fa-spin" style={{ color: 'var(--accent-primary)', fontSize: 18 }} />
           </div>
         ) : tickets.length === 0 ? (
           <div style={{
             textAlign: 'center', padding: '48px 20px',
-            background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.06)',
+            background: 'var(--fill-1)', border: '1px solid var(--border-subtle)',
             borderRadius: 16,
           }}>
-            <FaIcon className="fas fa-headset" style={{ fontSize: 26, color: '#3a3a52', marginBottom: 12, display: 'block' }} />
-            <div style={{ fontSize: 14, color: '#9898b8', marginBottom: 4 }}>No support tickets yet</div>
-            <div style={{ fontSize: 12.5, color: '#6a6a88' }}>Open a ticket if you run into any issues.</div>
+            <FaIcon className="fas fa-headset" style={{ fontSize: 26, color: 'var(--text-faint)', marginBottom: 12, display: 'block' }} />
+            <div style={{ fontSize: 14, color: 'var(--text-secondary)', marginBottom: 4 }}>No support tickets yet</div>
+            <div style={{ fontSize: 12.5, color: 'var(--text-muted)' }}>Open a ticket if you run into any issues.</div>
           </div>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
@@ -472,32 +472,32 @@ export default function SupportPage() {
                 key={t.id}
                 onClick={() => setActiveTicketId(t.id)}
                 style={{
-                  background: '#13131f',
-                  border: '1px solid rgba(255,255,255,0.06)',
+                  background: 'var(--bg-card)',
+                  border: '1px solid var(--border-subtle)',
                   borderRadius: 14, padding: '16px 18px',
                   display: 'flex', alignItems: 'center', gap: 14,
                   cursor: 'pointer', transition: 'border-color 0.2s ease',
                 }}
                 onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'rgba(201,168,76,0.3)'; }}
-                onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'rgba(255,255,255,0.06)'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'var(--border-subtle)'; }}
               >
                 <div style={{
                   width: 38, height: 38, borderRadius: 10, flexShrink: 0,
                   background: 'rgba(201,168,76,0.08)', border: '1px solid rgba(201,168,76,0.15)',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                 }}>
-                  <FaIcon className="fas fa-headset" style={{ fontSize: 13, color: '#c9a84c' }} />
+                  <FaIcon className="fas fa-headset" style={{ fontSize: 13, color: 'var(--accent-primary)' }} />
                 </div>
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ fontSize: 14, fontWeight: 600, color: '#f0f0fa', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                  <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--text-primary)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                     {t.subject}
                   </div>
-                  <div style={{ fontSize: 12, color: '#6a6a88', marginTop: 2 }}>
+                  <div style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 2 }}>
                     {t.category} · {t._count.replies} {t._count.replies === 1 ? 'message' : 'messages'} · {timeAgo(t.updatedAt)}
                   </div>
                 </div>
                 <StatusPill status={t.status} />
-                <FaIcon className="fas fa-chevron-right" style={{ fontSize: 11, color: '#6a6a88' }} />
+                <FaIcon className="fas fa-chevron-right" style={{ fontSize: 11, color: 'var(--text-muted)' }} />
               </div>
             ))}
           </div>

@@ -137,18 +137,18 @@ export default function InvestNowPage() {
       {/* Header */}
       <div className="inv-section" style={{ marginBottom: 24 }}>
         <h1 style={{
-          fontSize: 24, fontWeight: 800, color: '#f0f0fa',
+          fontSize: 24, fontWeight: 800, color: 'var(--text-primary)',
           marginBottom: 4, letterSpacing: '-0.02em',
         }}>
           Invest Now
         </h1>
-        <p style={{ fontSize: 13.5, color: '#6a6a88' }}>
+        <p style={{ fontSize: 13.5, color: 'var(--text-muted)' }}>
           Available balance:{' '}
-          <span style={{ color: '#c9a84c', fontWeight: 700 }}>{formatCurrency(balance)}</span>
+          <span style={{ color: 'var(--accent-primary)', fontWeight: 700 }}>{formatCurrency(balance)}</span>
           {balance <= 0 && (
             <>
               {' '}·{' '}
-              <Link href="/dashboard/deposit/new" style={{ color: '#c9a84c', textDecoration: 'none', fontWeight: 600 }}>
+              <Link href="/dashboard/deposit/new" style={{ color: 'var(--accent-primary)', textDecoration: 'none', fontWeight: 600 }}>
                 Make a deposit first
               </Link>
             </>
@@ -158,13 +158,13 @@ export default function InvestNowPage() {
 
       {/* Investment Form */}
       <div className="inv-section" style={{
-        background: '#13131f',
+        background: 'var(--bg-card)',
         border: '1px solid rgba(201,168,76,0.2)',
         borderRadius: 16, padding: '28px',
         marginBottom: 24, position: 'relative', overflow: 'hidden',
       }}>
         {/* Top accent */}
-        <div style={{ fontSize: 15, fontWeight: 700, color: '#f0f0fa', marginBottom: 20 }}>
+        <div style={{ fontSize: 15, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 20 }}>
           Submit Investment Request
         </div>
 
@@ -173,15 +173,15 @@ export default function InvestNowPage() {
 
             {/* Step 1 — Pick plan */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-              <label style={{ fontSize: 13, fontWeight: 600, color: '#9898b8' }}>
+              <label style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-secondary)' }}>
                 Step 1 — Choose a Plan
               </label>
               {loadingPlans ? (
                 <div style={{ display: 'flex', justifyContent: 'center', padding: 16 }}>
-                  <FaIcon className="fas fa-spinner fa-spin" style={{ color: '#c9a84c' }} />
+                  <FaIcon className="fas fa-spinner fa-spin" style={{ color: 'var(--accent-primary)' }} />
                 </div>
               ) : plans.length === 0 ? (
-                <div style={{ fontSize: 13, color: '#9898b8', padding: '8px 0' }}>
+                <div style={{ fontSize: 13, color: 'var(--text-secondary)', padding: '8px 0' }}>
                   No investment plans are available right now.
                 </div>
               ) : (
@@ -203,24 +203,24 @@ export default function InvestNowPage() {
                         textAlign: 'left', cursor: 'pointer',
                         background: selectedPlan === p.id
                           ? 'rgba(201,168,76,0.12)'
-                          : 'rgba(255,255,255,0.03)',
+                          : 'var(--fill-1)',
                         border: `1px solid ${selectedPlan === p.id
                           ? 'rgba(201,168,76,0.4)'
-                          : 'rgba(255,255,255,0.08)'}`,
+                          : 'var(--border-strong)'}`,
                         transition: 'all 0.2s ease',
                       }}
                     >
                       <div style={{
                         fontSize: 13, fontWeight: 700,
-                        color: selectedPlan === p.id ? '#c9a84c' : '#f0f0fa',
+                        color: selectedPlan === p.id ? 'var(--accent-primary)' : 'var(--text-primary)',
                         marginBottom: 4,
                       }}>
                         {p.name}
                       </div>
-                      <div style={{ fontSize: 20, fontWeight: 800, color: '#c9a84c', marginBottom: 2 }}>
+                      <div style={{ fontSize: 20, fontWeight: 800, color: 'var(--accent-primary)', marginBottom: 2 }}>
                         {p.rate}%
                       </div>
-                      <div style={{ fontSize: 11, color: '#6a6a88' }}>
+                      <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>
                         {p.duration} days · Min {formatCurrency(p.minAmount)}
                       </div>
                     </button>
@@ -234,14 +234,14 @@ export default function InvestNowPage() {
 
             {/* Step 2 — Amount */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-              <label style={{ fontSize: 13, fontWeight: 600, color: '#9898b8' }}>
+              <label style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-secondary)' }}>
                 Step 2 — Amount to Invest (USD)
               </label>
               <div style={{ position: 'relative' }}>
                 <span style={{
                   position: 'absolute', left: 14, top: '50%',
                   transform: 'translateY(-50%)',
-                  color: '#6a6a88', fontSize: 14,
+                  color: 'var(--text-muted)', fontSize: 14,
                 }}>$</span>
                 <input
                   type="number" min="1" step="0.01"
@@ -254,11 +254,11 @@ export default function InvestNowPage() {
                   style={{
                     width: '100%', padding: '12px 14px 12px 28px',
                     borderRadius: 10,
-                    background: 'rgba(255,255,255,0.04)',
+                    background: 'var(--fill-2)',
                     border: `1px solid ${errors.amount
                       ? 'rgba(234,57,67,0.5)'
-                      : 'rgba(255,255,255,0.08)'}`,
-                    color: '#f0f0fa', fontSize: 14, outline: 'none',
+                      : 'var(--border-strong)'}`,
+                    color: 'var(--text-primary)', fontSize: 14, outline: 'none',
                   }}
                 />
               </div>
@@ -266,7 +266,7 @@ export default function InvestNowPage() {
                 <span style={{ fontSize: 12, color: '#ea3943' }}>{errors.amount}</span>
               )}
               {plan && (
-                <span style={{ fontSize: 11.5, color: '#6a6a88' }}>
+                <span style={{ fontSize: 11.5, color: 'var(--text-muted)' }}>
                   This plan accepts {formatCurrency(plan.minAmount)}
                   {plan.maxAmount ? ` to ${formatCurrency(plan.maxAmount)}` : ' and above'}.
                 </span>
@@ -276,16 +276,16 @@ export default function InvestNowPage() {
               {plan && amountCents > 0 && (
                 <div style={{
                   padding: '12px 14px', borderRadius: 10,
-                  background: 'rgba(255,255,255,0.02)',
-                  border: '1px solid rgba(255,255,255,0.06)',
+                  background: 'var(--fill-1)',
+                  border: '1px solid var(--border-subtle)',
                   display: 'flex', flexDirection: 'column', gap: 6,
                   marginTop: 4,
                 }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, color: '#9898b8' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, color: 'var(--text-secondary)' }}>
                     <span>Plan</span>
-                    <span style={{ color: '#f0f0fa' }}>{plan.name} ({plan.rate}%)</span>
+                    <span style={{ color: 'var(--text-primary)' }}>{plan.name} ({plan.rate}%)</span>
                   </div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, color: '#9898b8' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, color: 'var(--text-secondary)' }}>
                     <span>Expected profit</span>
                     <span style={{ color: '#16c784', fontWeight: 700 }}>
                       +{formatCurrency(expProfit)}
@@ -293,13 +293,13 @@ export default function InvestNowPage() {
                   </div>
                   <div style={{
                     display: 'flex', justifyContent: 'space-between',
-                    fontSize: 13, color: '#c9a84c', fontWeight: 700,
-                    paddingTop: 6, borderTop: '1px solid rgba(255,255,255,0.06)',
+                    fontSize: 13, color: 'var(--accent-primary)', fontWeight: 700,
+                    paddingTop: 6, borderTop: '1px solid var(--border-subtle)',
                   }}>
                     <span>Total at maturity</span>
                     <span>{formatCurrency(expReturn)}</span>
                   </div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, color: '#6a6a88' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, color: 'var(--text-muted)' }}>
                     <span>Duration</span>
                     <span>{plan.duration} days</span>
                   </div>
@@ -312,7 +312,7 @@ export default function InvestNowPage() {
               padding: '12px 16px', borderRadius: 10,
               background: 'rgba(52,184,166,0.06)',
               border: '1px solid rgba(52,184,166,0.15)',
-              fontSize: 12.5, color: '#9898b8', lineHeight: 1.6,
+              fontSize: 12.5, color: 'var(--text-secondary)', lineHeight: 1.6,
             }}>
               <FaIcon className="fas fa-circle-info" style={{ color: '#34b8a6', marginRight: 8 }} />
               The amount is taken from your available balance when you submit. Admin will
@@ -329,7 +329,7 @@ export default function InvestNowPage() {
                 fontSize: 14, fontWeight: 700,
                 background: submitting
                   ? 'rgba(201,168,76,0.4)'
-                  : 'linear-gradient(135deg, #c9a84c, #a8722a)',
+                  : 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
                 color: '#0a0a0f', border: 'none',
                 cursor: submitting ? 'not-allowed' : 'pointer',
                 display: 'flex', alignItems: 'center',

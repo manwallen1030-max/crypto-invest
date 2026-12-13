@@ -9,7 +9,7 @@ export default function SiteLayout({ children }) {
   return (
     <>
       <Navbar />
-      <main style={{ background: '#0a0a0f', minHeight: '100vh' }}>{children}</main>
+      <main style={{ background: 'var(--bg-primary)', minHeight: '100vh' }}>{children}</main>
       <Footer />
     </>
   );

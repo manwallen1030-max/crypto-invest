@@ -218,7 +218,7 @@ export default function HeroSection() {
         ref={tickerBarRef}
         className="hero-ticker"
         style={{
-          background: 'rgba(16,16,26,0.95)',
+          background: 'color-mix(in srgb, var(--bg-surface) 95%, transparent)',
           borderTop: '1px solid rgba(201,168,76,0.1)',
           borderBottom: '1px solid rgba(201,168,76,0.1)',
           padding: '10px 0',
@@ -230,13 +230,13 @@ export default function HeroSection() {
         {/* Left fade */}
         <div style={{
           position: 'absolute', left: 0, top: 0, bottom: 0, width: 80, zIndex: 2,
-          background: 'linear-gradient(90deg, #10101a, transparent)',
+          background: 'linear-gradient(90deg, var(--bg-surface), transparent)',
           pointerEvents: 'none',
         }} />
         {/* Right fade */}
         <div style={{
           position: 'absolute', right: 0, top: 0, bottom: 0, width: 80, zIndex: 2,
-          background: 'linear-gradient(-90deg, #10101a, transparent)',
+          background: 'linear-gradient(-90deg, var(--bg-surface), transparent)',
           pointerEvents: 'none',
         }} />
 
@@ -254,7 +254,7 @@ export default function HeroSection() {
                   alignItems: 'center',
                   gap: 8,
                   padding: '0 28px',
-                  borderRight: '1px solid rgba(255,255,255,0.04)',
+                  borderRight: '1px solid var(--fill-2)',
                 }}
               >
                 {/* Coin icon */}
@@ -262,8 +262,8 @@ export default function HeroSection() {
                   width: 26,
                   height: 26,
                   borderRadius: '50%',
-                  background: `${coinColors[coin.symbol]}22`,
-                  border: `1px solid ${coinColors[coin.symbol]}44`,
+                  background: `color-mix(in srgb, ${coinColors[coin.symbol]} 13%, transparent)`,
+                  border: `1px solid color-mix(in srgb, ${coinColors[coin.symbol]} 27%, transparent)`,
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -276,12 +276,12 @@ export default function HeroSection() {
                 </div>
 
                 {/* Symbol */}
-                <span style={{ fontSize: 13, fontWeight: 700, color: '#e8e8f0' }}>
+                <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-primary)' }}>
                   {coin.symbol}
                 </span>
 
                 {/* Price */}
-                <span style={{ fontSize: 13, color: '#9898b8' }}>
+                <span style={{ fontSize: 13, color: 'var(--text-secondary)' }}>
                   {coin.price}
                 </span>
 
@@ -317,7 +317,7 @@ export default function HeroSection() {
               border: '1px solid rgba(201,168,76,0.2)',
               fontSize: 12,
               fontWeight: 600,
-              color: '#c9a84c',
+              color: 'var(--accent-primary)',
               letterSpacing: '0.04em',
             }}>
               <span style={{
@@ -338,7 +338,7 @@ export default function HeroSection() {
               fontWeight: 900,
               lineHeight: 1.1,
               letterSpacing: '-0.02em',
-              color: '#f0f0fa',
+              color: 'var(--text-primary)',
               marginBottom: 4,
             }}>
               Start Your Journey
@@ -351,9 +351,9 @@ export default function HeroSection() {
               letterSpacing: '-0.02em',
               marginBottom: 16,
             }}>
-              <span style={{ color: '#f0f0fa' }}>with</span>
+              <span style={{ color: 'var(--text-primary)' }}>with</span>
               <span style={{
-                background: 'linear-gradient(135deg, #c9a84c, #e8c96a)',
+                background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-light))',
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
                 backgroundClip: 'text',
@@ -363,11 +363,11 @@ export default function HeroSection() {
               opacity: 0,
               fontSize: 'clamp(15px, 2vw, 18px)',
               fontWeight: 500,
-              color: '#9898b8',
+              color: 'var(--text-secondary)',
               lineHeight: 1.5,
             }}>
               VAULTEX is the most trusted{' '}
-              <span style={{ color: '#c9a84c', fontWeight: 600 }}>
+              <span style={{ color: 'var(--accent-primary)', fontWeight: 600 }}>
                 Crypto Investment Platform
               </span>
             </div>
@@ -400,9 +400,9 @@ export default function HeroSection() {
                   justifyContent: 'center',
                   flexShrink: 0,
                 }}>
-                  <i className="fas fa-chevron-right" style={{ fontSize: 8, color: '#c9a84c' }}></i>
+                  <i className="fas fa-chevron-right" style={{ fontSize: 8, color: 'var(--accent-primary)' }}></i>
                 </div>
-                <span style={{ fontSize: 15, color: '#b8b8d0', fontWeight: 500 }}>
+                <span style={{ fontSize: 15, color: 'var(--text-secondary)', fontWeight: 500 }}>
                   {point}
                 </span>
               </div>
@@ -422,7 +422,7 @@ export default function HeroSection() {
                   fontSize: 15,
                   fontWeight: 700,
                   cursor: 'pointer',
-                  background: 'linear-gradient(135deg, #c9a84c, #a8722a)',
+                  background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
                   color: '#0a0a0f',
                   border: 'none',
                   display: 'flex',
@@ -462,8 +462,8 @@ export default function HeroSection() {
                   fontWeight: 600,
                   cursor: 'pointer',
                   background: 'transparent',
-                  color: '#9898b8',
-                  border: '1px solid rgba(255,255,255,0.1)',
+                  color: 'var(--text-secondary)',
+                  border: '1px solid var(--border-strong)',
                   display: 'flex',
                   alignItems: 'center',
                   gap: 10,
@@ -473,13 +473,13 @@ export default function HeroSection() {
                 }}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.borderColor = 'rgba(201,168,76,0.4)';
-                  e.currentTarget.style.color = '#c9a84c';
+                  e.currentTarget.style.color = 'var(--accent-primary)';
                   e.currentTarget.style.transform = 'translateY(-3px)';
                   e.currentTarget.style.background = 'rgba(201,168,76,0.05)';
                 }}
                 onMouseLeave={(e) => {
-                  e.currentTarget.style.borderColor = 'rgba(255,255,255,0.1)';
-                  e.currentTarget.style.color = '#9898b8';
+                  e.currentTarget.style.borderColor = 'var(--border-strong)';
+                  e.currentTarget.style.color = 'var(--text-secondary)';
                   e.currentTarget.style.transform = 'translateY(0)';
                   e.currentTarget.style.background = 'transparent';
                 }}
@@ -521,7 +521,7 @@ export default function HeroSection() {
         .hero-root {
           position: relative;
           overflow: hidden;
-          background: #0a0a0f;
+          background: var(--bg-primary);
           padding-top: 80px;
         }
         .hero-ticker { position: relative; z-index: 2; }
@@ -559,7 +559,7 @@ export default function HeroSection() {
         }
         .hero-bg-wrap::after {
           content: ''; position: absolute; inset: 0; pointer-events: none;
-          background: linear-gradient(180deg, rgba(10,10,15,0.5) 0%, rgba(10,10,15,0) 14%);
+          background: linear-gradient(180deg, color-mix(in srgb, var(--bg-primary) 50%, transparent) 0%, color-mix(in srgb, var(--bg-primary) 0%, transparent) 14%);
         }
         .hero-bg-float { position: absolute; inset: -3%; }
         .hero-bg-img {
@@ -570,8 +570,8 @@ export default function HeroSection() {
         .hero-bg-shade {
           position: absolute; inset: 0;
           background:
-            linear-gradient(90deg, #0a0a0f 0%, rgba(10,10,15,0.6) 40%, rgba(10,10,15,0) 70%),
-            linear-gradient(180deg, rgba(10,10,15,0) 70%, #0a0a0f 100%);
+            linear-gradient(90deg, var(--bg-primary) 0%, color-mix(in srgb, var(--bg-primary) 60%, transparent) 40%, color-mix(in srgb, var(--bg-primary) 0%, transparent) 70%),
+            linear-gradient(180deg, color-mix(in srgb, var(--bg-primary) 0%, transparent) 70%, var(--bg-primary) 100%);
         }
 
         .hero-grid {
@@ -595,18 +595,18 @@ export default function HeroSection() {
           transform: translateX(-50%);
           display: flex; flex-direction: column; align-items: center; gap: 8px;
           background: none; border: none; cursor: pointer;
-          color: #9898b8; font-size: 10.5px; font-weight: 600;
+          color: var(--text-secondary); font-size: 10.5px; font-weight: 600;
           letter-spacing: 0.24em; text-transform: uppercase;
           transition: color .25s ease;
         }
-        .hero-scroll-cue:hover { color: #c9a84c; }
+        .hero-scroll-cue:hover { color: var(--accent-primary); }
         .hero-scroll-line {
           position: relative; display: block; overflow: hidden;
           width: 1px; height: 36px; background: rgba(201,168,76,0.25);
         }
         .hero-scroll-line::after {
           content: ''; position: absolute; left: 0; top: -100%;
-          width: 100%; height: 100%; background: #c9a84c;
+          width: 100%; height: 100%; background: var(--accent-primary);
           animation: heroScrollCue 1.9s ease-in-out infinite;
         }
         @keyframes heroScrollCue {
@@ -623,7 +623,7 @@ export default function HeroSection() {
             -webkit-mask-image: none; mask-image: none;
           }
           .hero-bg-wrap::after {
-            background: linear-gradient(180deg, rgba(10,10,15,0.55) 0, rgba(10,10,15,0) 140px, rgba(10,10,15,0) 250px, rgba(10,10,15,0.85) 470px, #0a0a0f 640px);
+            background: linear-gradient(180deg, color-mix(in srgb, var(--bg-primary) 55%, transparent) 0, color-mix(in srgb, var(--bg-primary) 0%, transparent) 140px, color-mix(in srgb, var(--bg-primary) 0%, transparent) 250px, color-mix(in srgb, var(--bg-primary) 85%, transparent) 470px, var(--bg-primary) 640px);
           }
           .hero-bg-shade { display: none; }
           .hero-bg-ambient { display: none; }

@@ -18,10 +18,10 @@ const TX_META = {
   DEPOSIT:             { label: 'Deposit',       icon: ArrowDown,         color: '#16c784' },
   WITHDRAWAL:          { label: 'Withdrawal',    icon: ArrowUp,           color: '#ea3943' },
   INVESTMENT:          { label: 'Investment',    icon: Sprout,            color: '#34b8a6' },
-  PROFIT:              { label: 'Profit',        icon: TrendingUp,        color: '#c9a84c' },
+  PROFIT:              { label: 'Profit',        icon: TrendingUp,        color: 'var(--accent-primary)' },
   REFERRAL_COMMISSION: { label: 'Referral Bonus', icon: UserPlus,         color: '#f97316' },
   REFUND:              { label: 'Refund',        icon: RotateCcw,         color: '#eab308' },
-  ADJUSTMENT:          { label: 'Adjustment',    icon: SlidersHorizontal, color: '#6a6a88' },
+  ADJUSTMENT:          { label: 'Adjustment',    icon: SlidersHorizontal, color: 'var(--text-muted)' },
 };
 
 export default function DashboardPage() {
@@ -73,14 +73,14 @@ export default function DashboardPage() {
 
   const stats = [
     { label: 'Total Profit',       value: val(user?.totalProfit),    icon: Trophy,          color: '#16c784' },
-    { label: 'Total Deposited',    value: val(user?.totalDeposited), icon: ArrowDownToLine, color: '#c9a84c' },
+    { label: 'Total Deposited',    value: val(user?.totalDeposited), icon: ArrowDownToLine, color: 'var(--accent-primary)' },
     { label: 'Active Investments', value: user?.activeInvestments ?? 0, icon: Layers,       color: '#34b8a6' },
     { label: 'Total Withdrawn',    value: val(user?.totalWithdrawn), icon: ArrowUpFromLine, color: '#f97316' },
   ];
 
   const actions = [
     { label: 'Deposit',  href: '/dashboard/deposit/new',        icon: ArrowDownToLine, color: '#16c784' },
-    { label: 'Invest',   href: '/dashboard/investments/invest', icon: TrendingUp,      color: '#c9a84c' },
+    { label: 'Invest',   href: '/dashboard/investments/invest', icon: TrendingUp,      color: 'var(--accent-primary)' },
     { label: 'Withdraw', href: '/dashboard/withdraw/new',       icon: ArrowUpFromLine, color: '#34b8a6' },
   ];
 
@@ -107,12 +107,12 @@ export default function DashboardPage() {
                 <div style={{
                   width: 36, height: 36, borderRadius: 10, marginBottom: 12, display: 'flex',
                   alignItems: 'center', justifyContent: 'center',
-                  background: `${s.color}18`, border: `1px solid ${s.color}30`,
+                  background: `color-mix(in srgb, ${s.color} 9%, transparent)`, border: `1px solid color-mix(in srgb, ${s.color} 19%, transparent)`,
                 }}>
                   <Icon size={17} color={s.color} />
                 </div>
-                <div style={{ fontSize: 11.5, color: '#6a6a88', fontWeight: 500, marginBottom: 4 }}>{s.label}</div>
-                <div style={{ fontSize: 'clamp(16px, 4.4vw, 20px)', fontWeight: 800, color: '#fff', letterSpacing: '-0.02em', fontVariantNumeric: 'tabular-nums' }}>
+                <div style={{ fontSize: 11.5, color: 'var(--text-muted)', fontWeight: 500, marginBottom: 4 }}>{s.label}</div>
+                <div style={{ fontSize: 'clamp(16px, 4.4vw, 20px)', fontWeight: 800, color: 'var(--text-primary)', letterSpacing: '-0.02em', fontVariantNumeric: 'tabular-nums' }}>
                   {s.value}
                 </div>
               </div>
@@ -129,12 +129,12 @@ export default function DashboardPage() {
             <Link key={a.href} href={a.href} className="quick-action" style={{ textDecoration: 'none' }}>
               <span style={{
                 width: 40, height: 40, borderRadius: 12, flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center',
-                background: `${a.color}18`, border: `1px solid ${a.color}30`,
+                background: `color-mix(in srgb, ${a.color} 9%, transparent)`, border: `1px solid color-mix(in srgb, ${a.color} 19%, transparent)`,
               }}>
                 <Icon size={18} color={a.color} />
               </span>
-              <span style={{ fontSize: 13.5, fontWeight: 700, color: '#f0f0fa' }}>{a.label}</span>
-              <ArrowRight size={15} color="#5a5a78" style={{ marginLeft: 'auto' }} />
+              <span style={{ fontSize: 13.5, fontWeight: 700, color: 'var(--text-primary)' }}>{a.label}</span>
+              <ArrowRight size={15} color="var(--text-muted)" style={{ marginLeft: 'auto' }} />
             </Link>
           );
         })}
@@ -148,9 +148,9 @@ export default function DashboardPage() {
 
       {/* Recent transactions */}
       <section data-reveal className="panel">
-        <div style={{ padding: '16px 18px', borderBottom: '1px solid rgba(255,255,255,0.05)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <div style={{ fontSize: 15, fontWeight: 700, color: '#f0f0fa' }}>Recent Transactions</div>
-          <Link href="/dashboard/transactions" style={{ fontSize: 12.5, color: '#c9a84c', textDecoration: 'none', fontWeight: 700 }}>
+        <div style={{ padding: '16px 18px', borderBottom: '1px solid var(--fill-2)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+          <div style={{ fontSize: 15, fontWeight: 700, color: 'var(--text-primary)' }}>Recent Transactions</div>
+          <Link href="/dashboard/transactions" style={{ fontSize: 12.5, color: 'var(--accent-primary)', textDecoration: 'none', fontWeight: 700 }}>
             View all
           </Link>
         </div>
@@ -165,10 +165,10 @@ export default function DashboardPage() {
               width: 56, height: 56, borderRadius: '50%', margin: '0 auto 14px', display: 'flex', alignItems: 'center', justifyContent: 'center',
               background: 'rgba(201,168,76,0.1)', border: '1px solid rgba(201,168,76,0.2)',
             }}>
-              <Receipt size={22} color="#c9a84c" />
+              <Receipt size={22} color="var(--accent-primary)" />
             </div>
-            <div style={{ fontSize: 15, fontWeight: 700, color: '#f0f0fa', marginBottom: 6 }}>No transactions yet</div>
-            <div style={{ fontSize: 13, color: '#6a6a88', marginBottom: 20 }}>Make your first deposit to get started</div>
+            <div style={{ fontSize: 15, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 6 }}>No transactions yet</div>
+            <div style={{ fontSize: 13, color: 'var(--text-muted)', marginBottom: 20 }}>Make your first deposit to get started</div>
             <Link href="/dashboard/deposit/new" className="btn-solid"><Plus size={15} /> Make a deposit</Link>
           </div>
         ) : (
@@ -179,19 +179,19 @@ export default function DashboardPage() {
             return (
               <div key={tx.id} style={{
                 display: 'flex', alignItems: 'center', gap: 14, padding: '13px 18px',
-                borderBottom: i < txs.length - 1 ? '1px solid rgba(255,255,255,0.04)' : 'none',
+                borderBottom: i < txs.length - 1 ? '1px solid var(--fill-2)' : 'none',
               }}>
                 <div style={{
                   width: 38, height: 38, borderRadius: 10, flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  background: `${meta.color}15`, border: `1px solid ${meta.color}30`,
+                  background: `color-mix(in srgb, ${meta.color} 8%, transparent)`, border: `1px solid color-mix(in srgb, ${meta.color} 19%, transparent)`,
                 }}>
                   <Icon size={16} color={meta.color} />
                 </div>
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ fontSize: 13.5, fontWeight: 600, color: '#f0f0fa', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                  <div style={{ fontSize: 13.5, fontWeight: 600, color: 'var(--text-primary)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                     {tx.description || meta.label}
                   </div>
-                  <div style={{ fontSize: 11.5, color: '#6a6a88', marginTop: 2 }}>{new Date(tx.createdAt).toLocaleString()}</div>
+                  <div style={{ fontSize: 11.5, color: 'var(--text-muted)', marginTop: 2 }}>{new Date(tx.createdAt).toLocaleString()}</div>
                 </div>
                 <div style={{ fontSize: 14, fontWeight: 700, color: positive ? '#16c784' : '#ea3943', fontVariantNumeric: 'tabular-nums' }}>
                   {hidden ? '••••' : `${positive ? '+' : ''}${formatCurrency(tx.amount)}`}

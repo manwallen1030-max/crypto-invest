@@ -10,25 +10,25 @@ import { formatCurrency } from '@/lib/currency';
 
 function DepositRow({ d }) {
   const method = PAYMENT_METHODS[d.method];
-  const color = method?.color || '#9898b8';
+  const color = method?.color || 'var(--text-secondary)';
   return (
     <>
       <div style={{
         width: 38, height: 38, borderRadius: 10, flexShrink: 0,
-        background: `${color}15`, border: `1px solid ${color}30`,
+        background: `color-mix(in srgb, ${color} 8%, transparent)`, border: `1px solid color-mix(in srgb, ${color} 19%, transparent)`,
         display: 'flex', alignItems: 'center', justifyContent: 'center',
       }}>
         <FaIcon className={method?.icon || 'fas fa-coins'} style={{ fontSize: 14, color }} />
       </div>
 
       <div style={{ flex: 1, minWidth: 0 }}>
-        <div style={{ fontSize: 13.5, fontWeight: 600, color: '#f0f0fa' }}>{formatCurrency(d.amount)}</div>
-        <div style={{ fontSize: 11.5, color: '#6a6a88', marginTop: 2 }}>
+        <div style={{ fontSize: 13.5, fontWeight: 600, color: 'var(--text-primary)' }}>{formatCurrency(d.amount)}</div>
+        <div style={{ fontSize: 11.5, color: 'var(--text-muted)', marginTop: 2 }}>
           {method?.label || d.method} · {new Date(d.createdAt).toLocaleString()}
         </div>
         {d.txHash && (
           <div style={{
-            fontSize: 11, color: '#6a6a88', marginTop: 2, fontFamily: 'monospace',
+            fontSize: 11, color: 'var(--text-muted)', marginTop: 2, fontFamily: 'monospace',
             overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
           }}>
             Ref: {d.txHash}

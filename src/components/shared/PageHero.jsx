@@ -35,11 +35,12 @@ export default function PageHero({ eyebrow, title, subtitle, icon, breadcrumb = 
   return (
     <section
       ref={ref}
+      {...(hasPhoto ? { 'data-theme': 'dark', 'data-photo-hero': '' } : {})} 
       style={{
         position: 'relative',
         overflow: 'hidden',
         padding: hasPhoto ? 'clamp(150px, 22vw, 210px) 24px clamp(90px, 12vw, 130px)' : '150px 24px 64px',
-        background: '#0a0a0f',
+        background: 'var(--bg-primary)',
         borderBottom: '1px solid rgba(201,168,76,0.08)',
       }}
     >
@@ -58,7 +59,7 @@ export default function PageHero({ eyebrow, title, subtitle, icon, breadcrumb = 
           {/* Dark overlay: keeps the white text readable and fades into the page below */}
           <div aria-hidden="true" style={{
             position: 'absolute', inset: 0,
-            background: 'linear-gradient(180deg, rgba(10,10,15,0.72) 0%, rgba(10,10,15,0.5) 45%, rgba(10,10,15,0.92) 100%)',
+            background: 'linear-gradient(180deg, color-mix(in srgb, var(--bg-primary) 72%, transparent) 0%, color-mix(in srgb, var(--bg-primary) 50%, transparent) 45%, color-mix(in srgb, var(--bg-primary) 92%, transparent) 100%)',
           }} />
         </>
       )}
@@ -77,15 +78,15 @@ export default function PageHero({ eyebrow, title, subtitle, icon, breadcrumb = 
             className="hero-item"
             style={{
               opacity: 0, display: 'flex', justifyContent: 'center', alignItems: 'center',
-              gap: 8, fontSize: 12.5, color: hasPhoto ? '#b4b4cc' : '#5a5a78', marginBottom: 28, flexWrap: 'wrap',
+              gap: 8, fontSize: 12.5, color: hasPhoto ? '#b4b4cc' : 'var(--text-muted)', marginBottom: 28, flexWrap: 'wrap',
             }}
           >
             {breadcrumb.map((crumb, i) => (
               <span key={crumb.label} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                 {crumb.href ? (
-                  <Link href={crumb.href} style={{ color: '#8888a8', textDecoration: 'none' }}>{crumb.label}</Link>
+                  <Link href={crumb.href} style={{ color: 'var(--text-secondary)', textDecoration: 'none' }}>{crumb.label}</Link>
                 ) : (
-                  <span style={{ color: '#c9a84c' }}>{crumb.label}</span>
+                  <span style={{ color: 'var(--accent-primary)' }}>{crumb.label}</span>
                 )}
                 {i < breadcrumb.length - 1 && <i className="fas fa-chevron-right" style={{ fontSize: 8 }}></i>}
               </span>
@@ -100,14 +101,14 @@ export default function PageHero({ eyebrow, title, subtitle, icon, breadcrumb = 
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             boxShadow: '0 0 40px rgba(201,168,76,0.12)',
           }}>
-            <i className={icon} style={{ color: '#c9a84c', fontSize: 24 }}></i>
+            <i className={icon} style={{ color: 'var(--accent-primary)', fontSize: 24 }}></i>
           </div>
         )}
 
         {eyebrow && (
           <div className="hero-item" style={{
             opacity: 0, fontSize: 12, fontWeight: 700, letterSpacing: '0.14em',
-            textTransform: 'uppercase', color: '#c9a84c', marginBottom: 14,
+            textTransform: 'uppercase', color: 'var(--accent-primary)', marginBottom: 14,
           }}>
             {eyebrow}
           </div>
@@ -116,7 +117,7 @@ export default function PageHero({ eyebrow, title, subtitle, icon, breadcrumb = 
         <h1 className="hero-item" style={{
           opacity: 0, fontSize: 'clamp(32px, 5vw, 52px)', fontWeight: 800,
           letterSpacing: '-0.03em', lineHeight: 1.1, marginBottom: 18,
-          background: 'linear-gradient(135deg, #f0f0fa 0%, #c9a84c 85%)',
+          background: 'linear-gradient(135deg, var(--text-primary) 0%, var(--accent-primary) 85%)',
           WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text',
           filter: hasPhoto ? 'drop-shadow(0 2px 16px rgba(0,0,0,0.55))' : undefined,
         }}>
@@ -125,7 +126,7 @@ export default function PageHero({ eyebrow, title, subtitle, icon, breadcrumb = 
 
         {subtitle && (
           <p className="hero-item" style={{
-            opacity: 0, fontSize: 16.5, color: hasPhoto ? '#d0d0e2' : '#8888a8', lineHeight: 1.75,
+            opacity: 0, fontSize: 16.5, color: hasPhoto ? 'var(--text-primary)' : 'var(--text-secondary)', lineHeight: 1.75,
             maxWidth: 640, margin: '0 auto',
             textShadow: hasPhoto ? '0 1px 12px rgba(0,0,0,0.7)' : undefined,
           }}>
@@ -136,10 +137,10 @@ export default function PageHero({ eyebrow, title, subtitle, icon, breadcrumb = 
         {meta && (
           <div className="hero-item" style={{
             opacity: 0, display: 'inline-flex', alignItems: 'center', gap: 8, marginTop: 26,
-            padding: '7px 16px', borderRadius: 999, fontSize: 12.5, color: '#9898b8',
-            background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)',
+            padding: '7px 16px', borderRadius: 999, fontSize: 12.5, color: 'var(--text-secondary)',
+            background: 'var(--fill-1)', border: '1px solid var(--border-strong)',
           }}>
-            <i className="far fa-clock" style={{ fontSize: 11, color: '#c9a84c' }}></i>
+            <i className="far fa-clock" style={{ fontSize: 11, color: 'var(--accent-primary)' }}></i>
             {meta}
           </div>
         )}

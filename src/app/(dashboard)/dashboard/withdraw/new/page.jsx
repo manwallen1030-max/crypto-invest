@@ -92,24 +92,24 @@ export default function WithdrawNowPage() {
     <div ref={pageRef} style={{ maxWidth: 640 }}>
 
       <div className="withdraw-section" style={{ marginBottom: 20 }}>
-        <h1 style={{ fontSize: 24, fontWeight: 800, color: '#f0f0fa', marginBottom: 4, letterSpacing: '-0.02em' }}>
+        <h1 style={{ fontSize: 24, fontWeight: 800, color: 'var(--text-primary)', marginBottom: 4, letterSpacing: '-0.02em' }}>
           Withdraw Funds
         </h1>
-        <p style={{ fontSize: 13.5, color: '#6a6a88' }}>
-          Available balance: <span style={{ color: '#c9a84c', fontWeight: 700 }}>{formatCurrency(balance)}</span>
+        <p style={{ fontSize: 13.5, color: 'var(--text-muted)' }}>
+          Available balance: <span style={{ color: 'var(--accent-primary)', fontWeight: 700 }}>{formatCurrency(balance)}</span>
         </p>
       </div>
 
       <div className="withdraw-section" style={{
-        background: '#13131f',
-        border: '1px solid rgba(255,255,255,0.06)',
+        background: 'var(--bg-card)',
+        border: '1px solid var(--border-subtle)',
         borderRadius: 16, padding: '26px', marginBottom: 20,
       }}>
         <form onSubmit={handleSubmit}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-              <label style={{ fontSize: 13, fontWeight: 600, color: '#9898b8' }}>Payment Method</label>
+              <label style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-secondary)' }}>Payment Method</label>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(110px, 1fr))', gap: 8 }}>
                 {Object.entries(PAYMENT_METHODS).map(([key, m]) => (
                   <button
@@ -117,14 +117,14 @@ export default function WithdrawNowPage() {
                     onClick={() => { setMethod(key); setErrors((p) => ({ ...p, method: '' })); }}
                     style={{
                       padding: '12px 10px', borderRadius: 10, cursor: 'pointer',
-                      background: method === key ? `${m.color}18` : 'rgba(255,255,255,0.03)',
-                      border: `1px solid ${method === key ? `${m.color}60` : 'rgba(255,255,255,0.08)'}`,
+                      background: method === key ? `color-mix(in srgb, ${m.color} 9%, transparent)` : 'var(--fill-1)',
+                      border: `1px solid ${method === key ? `color-mix(in srgb, ${m.color} 38%, transparent)` : 'var(--border-strong)'}`,
                       display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6,
                       transition: 'all 0.2s ease',
                     }}
                   >
-                    <FaIcon className={m.icon} style={{ fontSize: 16, color: method === key ? m.color : '#9898b8' }} />
-                    <span style={{ fontSize: 11, fontWeight: 600, color: method === key ? m.color : '#9898b8' }}>
+                    <FaIcon className={m.icon} style={{ fontSize: 16, color: method === key ? m.color : 'var(--text-secondary)' }} />
+                    <span style={{ fontSize: 11, fontWeight: 600, color: method === key ? m.color : 'var(--text-secondary)' }}>
                       {m.label}
                     </span>
                   </button>
@@ -134,25 +134,25 @@ export default function WithdrawNowPage() {
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-              <label style={{ fontSize: 13, fontWeight: 600, color: '#9898b8' }}>Destination Address</label>
+              <label style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-secondary)' }}>Destination Address</label>
               <input
                 value={walletAddress}
                 onChange={(e) => { setWalletAddress(e.target.value); setErrors((p) => ({ ...p, walletAddress: '' })); }}
                 placeholder="Wallet address to receive funds"
                 style={{
                   padding: '12px 14px', borderRadius: 10,
-                  background: 'rgba(255,255,255,0.04)',
-                  border: `1px solid ${errors.walletAddress ? 'rgba(234,57,67,0.5)' : 'rgba(255,255,255,0.08)'}`,
-                  color: '#f0f0fa', fontSize: 13.5, outline: 'none', fontFamily: 'monospace',
+                  background: 'var(--fill-2)',
+                  border: `1px solid ${errors.walletAddress ? 'rgba(234,57,67,0.5)' : 'var(--border-strong)'}`,
+                  color: 'var(--text-primary)', fontSize: 13.5, outline: 'none', fontFamily: 'monospace',
                 }}
               />
               {errors.walletAddress && <span style={{ fontSize: 12, color: '#ea3943' }}>{errors.walletAddress}</span>}
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-              <label style={{ fontSize: 13, fontWeight: 600, color: '#9898b8' }}>Amount (USD)</label>
+              <label style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-secondary)' }}>Amount (USD)</label>
               <div style={{ position: 'relative' }}>
-                <span style={{ position: 'absolute', left: 14, top: '50%', transform: 'translateY(-50%)', color: '#6a6a88', fontSize: 14 }}>$</span>
+                <span style={{ position: 'absolute', left: 14, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)', fontSize: 14 }}>$</span>
                 <input
                   type="number" min="10" step="0.01"
                   value={amount}
@@ -160,9 +160,9 @@ export default function WithdrawNowPage() {
                   placeholder="0.00"
                   style={{
                     width: '100%', padding: '12px 14px 12px 28px', borderRadius: 10,
-                    background: 'rgba(255,255,255,0.04)',
-                    border: `1px solid ${errors.amount ? 'rgba(234,57,67,0.5)' : 'rgba(255,255,255,0.08)'}`,
-                    color: '#f0f0fa', fontSize: 14, outline: 'none',
+                    background: 'var(--fill-2)',
+                    border: `1px solid ${errors.amount ? 'rgba(234,57,67,0.5)' : 'var(--border-strong)'}`,
+                    color: 'var(--text-primary)', fontSize: 14, outline: 'none',
                   }}
                 />
               </div>
@@ -173,16 +173,16 @@ export default function WithdrawNowPage() {
             {method && amountCents > 0 && (
               <div style={{
                 padding: '14px 16px', borderRadius: 12,
-                background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.06)',
+                background: 'var(--fill-1)', border: '1px solid var(--border-subtle)',
                 display: 'flex', flexDirection: 'column', gap: 6,
               }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12.5, color: '#9898b8' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12.5, color: 'var(--text-secondary)' }}>
                   <span>Amount</span><span>{formatCurrency(amountCents)}</span>
                 </div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12.5, color: '#9898b8' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12.5, color: 'var(--text-secondary)' }}>
                   <span>Network fee</span><span>-{formatCurrency(fee)}</span>
                 </div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13.5, fontWeight: 700, color: '#c9a84c', paddingTop: 6, borderTop: '1px solid rgba(255,255,255,0.06)' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13.5, fontWeight: 700, color: 'var(--accent-primary)', paddingTop: 6, borderTop: '1px solid var(--border-subtle)' }}>
                   <span>You&apos;ll receive</span><span>{formatCurrency(Math.max(netAmount, 0))}</span>
                 </div>
               </div>
@@ -193,7 +193,7 @@ export default function WithdrawNowPage() {
               disabled={submitting}
               style={{
                 padding: '13px', borderRadius: 10, fontSize: 14, fontWeight: 700,
-                background: submitting ? 'rgba(201,168,76,0.4)' : 'linear-gradient(135deg, #c9a84c, #a8722a)',
+                background: submitting ? 'rgba(201,168,76,0.4)' : 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
                 color: '#0a0a0f', border: 'none', cursor: submitting ? 'not-allowed' : 'pointer',
                 display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
               }}

@@ -22,14 +22,14 @@ function FormInput({
       <label style={{
         fontSize: 13,
         fontWeight: 600,
-        color: '#9898b8',
+        color: 'var(--text-secondary)',
         display: 'flex',
         alignItems: 'center',
         gap: 4,
       }}>
         {label}
         {required && (
-          <span style={{ color: '#c9a84c', fontSize: 12 }}>*</span>
+          <span style={{ color: 'var(--accent-primary)', fontSize: 12 }}>*</span>
         )}
       </label>
 
@@ -40,7 +40,7 @@ function FormInput({
             left: 14,
             top: '50%',
             transform: 'translateY(-50%)',
-            color: error ? '#ef4444' : '#5a5a78',
+            color: error ? '#ef4444' : 'var(--text-muted)',
             fontSize: 13,
             zIndex: 1,
             transition: 'color 0.2s',
@@ -58,10 +58,10 @@ function FormInput({
           style={{
             width: '100%',
             padding: `13px ${isPassword ? '44px' : '14px'} 13px ${icon ? '40px' : '14px'}`,
-            background: 'rgba(255,255,255,0.04)',
-            border: `1px solid ${error ? 'rgba(239,68,68,0.5)' : 'rgba(255,255,255,0.08)'}`,
+            background: 'var(--fill-2)',
+            border: `1px solid ${error ? 'rgba(239,68,68,0.5)' : 'var(--border-strong)'}`,
             borderRadius: 10,
-            color: '#f0f0fa',
+            color: 'var(--text-primary)',
             fontSize: 14,
             outline: 'none',
             transition: 'all 0.2s ease',
@@ -70,13 +70,13 @@ function FormInput({
             e.currentTarget.style.borderColor = error
               ? 'rgba(239,68,68,0.6)'
               : 'rgba(201,168,76,0.5)';
-            e.currentTarget.style.background = 'rgba(255,255,255,0.06)';
+            e.currentTarget.style.background = 'var(--border-subtle)';
           }}
           onBlur={(e) => {
             e.currentTarget.style.borderColor = error
               ? 'rgba(239,68,68,0.5)'
-              : 'rgba(255,255,255,0.08)';
-            e.currentTarget.style.background = 'rgba(255,255,255,0.04)';
+              : 'var(--border-strong)';
+            e.currentTarget.style.background = 'var(--fill-2)';
           }}
         />
 
@@ -91,14 +91,14 @@ function FormInput({
               transform: 'translateY(-50%)',
               background: 'none',
               border: 'none',
-              color: '#5a5a78',
+              color: 'var(--text-muted)',
               cursor: 'pointer',
               fontSize: 13,
               padding: 0,
               transition: 'color 0.2s',
             }}
-            onMouseEnter={(e) => { e.currentTarget.style.color = '#c9a84c'; }}
-            onMouseLeave={(e) => { e.currentTarget.style.color = '#5a5a78'; }}
+            onMouseEnter={(e) => { e.currentTarget.style.color = 'var(--accent-primary)'; }}
+            onMouseLeave={(e) => { e.currentTarget.style.color = 'var(--text-muted)'; }}
           >
             <i className={showPassword ? 'fas fa-eye-slash' : 'fas fa-eye'}></i>
           </button>
@@ -119,7 +119,7 @@ function FormInput({
       )}
 
       {hint && !error && (
-        <div style={{ fontSize: 12, color: '#5a5a78' }}>{hint}</div>
+        <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>{hint}</div>
       )}
     </div>
   );
@@ -225,7 +225,7 @@ export default function LoginPage() {
       ref={pageRef}
       style={{
         minHeight: '100vh',
-        background: '#0a0a0f',
+        background: 'var(--bg-primary)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -252,7 +252,7 @@ export default function LoginPage() {
           <Link href="/" style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 10 }}>
             <div style={{
               width: 36, height: 36, borderRadius: 10,
-              background: 'linear-gradient(135deg, #c9a84c, #a8722a)',
+              background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               boxShadow: '0 0 20px rgba(201,168,76,0.3)',
             }}>
@@ -260,7 +260,7 @@ export default function LoginPage() {
             </div>
             <span style={{
               fontSize: 20, fontWeight: 900, letterSpacing: '-0.02em',
-              background: 'linear-gradient(135deg, #f0f0fa 0%, #c9a84c 60%)',
+              background: 'linear-gradient(135deg, var(--text-primary) 0%, var(--accent-primary) 60%)',
               WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text',
             }}>
               VAULTEX
@@ -272,7 +272,7 @@ export default function LoginPage() {
         <div
           ref={cardRef}
           style={{
-            background: 'linear-gradient(145deg, rgba(20,20,36,0.98), rgba(12,12,22,0.99))',
+            background: 'linear-gradient(145deg, color-mix(in srgb, var(--bg-card) 98%, transparent), color-mix(in srgb, var(--bg-surface) 99%, transparent))',
             border: '1px solid rgba(201,168,76,0.15)',
             borderRadius: '4px 24px 24px 24px',
             padding: '40px 36px',
@@ -286,22 +286,22 @@ export default function LoginPage() {
             top: 0, left: 0, right: 0, height: 2,
             borderRadius: '4px 24px 0 0',
             overflow: 'hidden',
-            background: 'linear-gradient(90deg, transparent, #c9a84c, transparent)',
+            background: 'linear-gradient(90deg, transparent, var(--accent-primary), transparent)',
           }} />
 
           {/* Header */}
           <div style={{ marginBottom: 32 }}>
             <h1 style={{
               fontSize: 24, fontWeight: 800,
-              color: '#f0f0fa', marginBottom: 6,
+              color: 'var(--text-primary)', marginBottom: 6,
               letterSpacing: '-0.02em',
             }}>
               Welcome back
             </h1>
-            <p style={{ fontSize: 14, color: '#5a5a78' }}>
+            <p style={{ fontSize: 14, color: 'var(--text-muted)' }}>
               Don&apos;t have an account?{' '}
               <Link href="/register" style={{
-                color: '#c9a84c', textDecoration: 'none', fontWeight: 600,
+                color: 'var(--accent-primary)', textDecoration: 'none', fontWeight: 600,
               }}>
                 Create one
               </Link>
@@ -343,8 +343,8 @@ export default function LoginPage() {
                     onClick={() => setRemember(!remember)}
                     style={{
                       width: 16, height: 16, borderRadius: 4, flexShrink: 0,
-                      background: remember ? 'linear-gradient(135deg, #c9a84c, #a8722a)' : 'transparent',
-                      border: `1px solid ${remember ? '#c9a84c' : 'rgba(255,255,255,0.15)'}`,
+                      background: remember ? 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))' : 'transparent',
+                      border: `1px solid ${remember ? 'var(--accent-primary)' : 'var(--border-strong)'}`,
                       display: 'flex', alignItems: 'center', justifyContent: 'center',
                       transition: 'all 0.2s ease',
                     }}
@@ -353,16 +353,16 @@ export default function LoginPage() {
                       <i className="fas fa-check" style={{ fontSize: 8, color: '#0a0a0f' }}></i>
                     )}
                   </div>
-                  <span style={{ fontSize: 13, color: '#5a5a78' }}>Remember me</span>
+                  <span style={{ fontSize: 13, color: 'var(--text-muted)' }}>Remember me</span>
                 </label>
 
                               <Link href="/forgot-password" style={{
-                  fontSize: 13, color: '#c9a84c', textDecoration: 'none', fontWeight: 600,
+                  fontSize: 13, color: 'var(--accent-primary)', textDecoration: 'none', fontWeight: 600,
                 }}>
                   Forgot password?
                 </Link>
                                 <Link href="/resend-verification" style={{
-                  fontSize: 13, color: '#c9a84c', textDecoration: 'none', fontWeight: 600, marginLeft: 12,
+                  fontSize: 13, color: 'var(--accent-primary)', textDecoration: 'none', fontWeight: 600, marginLeft: 12,
                 }}>
                   Didn't verify email?
                 </Link>
@@ -382,7 +382,7 @@ export default function LoginPage() {
                     cursor: loading ? 'not-allowed' : 'pointer',
                     background: loading
                       ? 'rgba(201,168,76,0.4)'
-                      : 'linear-gradient(135deg, #c9a84c, #a8722a)',
+                      : 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
                     color: '#0a0a0f',
                     border: 'none',
                     display: 'flex',
@@ -425,11 +425,11 @@ export default function LoginPage() {
         {/* Footer note */}
         <p style={{
           textAlign: 'center', fontSize: 12,
-          color: '#5a5a78', marginTop: 20,
+          color: 'var(--text-muted)', marginTop: 20,
           display: 'flex', alignItems: 'center',
           justifyContent: 'center', gap: 6,
         }}>
-          <i className="fas fa-shield-alt" style={{ color: '#c9a84c' }}></i>
+          <i className="fas fa-shield-alt" style={{ color: 'var(--accent-primary)' }}></i>
           Your data is encrypted and secure
         </p>
 

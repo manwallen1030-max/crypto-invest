@@ -15,7 +15,7 @@ const DOC_TYPES = [
 ];
 
 const STATUS_META = {
-  NOT_SUBMITTED:       { label: 'Not Submitted',       color: '#6a6a88', icon: 'fas fa-circle-minus' },
+  NOT_SUBMITTED:       { label: 'Not Submitted',       color: 'var(--text-muted)', icon: 'fas fa-circle-minus' },
   PENDING:              { label: 'Under Review',        color: '#eab308', icon: 'fas fa-clock' },
   APPROVED:             { label: 'Verified',             color: '#16c784', icon: 'fas fa-circle-check' },
   REJECTED:              { label: 'Rejected',             color: '#ea3943', icon: 'fas fa-circle-xmark' },
@@ -28,16 +28,16 @@ function FileDropSlot({ label, hint, file, onChange, error, accept }) {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-      <label style={{ fontSize: 13, fontWeight: 600, color: '#9898b8' }}>{label}</label>
+      <label style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-secondary)' }}>{label}</label>
       <div
         onClick={() => inputRef.current?.click()}
         style={{
-          border: `1.5px dashed ${error ? 'rgba(234,57,67,0.5)' : file ? 'rgba(201,168,76,0.4)' : 'rgba(255,255,255,0.15)'}`,
+          border: `1.5px dashed ${error ? 'rgba(234,57,67,0.5)' : file ? 'rgba(201,168,76,0.4)' : 'var(--border-strong)'}`,
           borderRadius: 12,
           padding: file ? 12 : '28px 16px',
           textAlign: 'center',
           cursor: 'pointer',
-          background: file ? 'rgba(201,168,76,0.04)' : 'rgba(255,255,255,0.02)',
+          background: file ? 'rgba(201,168,76,0.04)' : 'var(--fill-1)',
           transition: 'all 0.2s ease',
         }}
       >
@@ -52,20 +52,20 @@ function FileDropSlot({ label, hint, file, onChange, error, accept }) {
                 background: 'rgba(201,168,76,0.1)', display: 'flex',
                 alignItems: 'center', justifyContent: 'center',
               }}>
-                <FaIcon className="fas fa-file-pdf" style={{ color: '#c9a84c', fontSize: 18 }} />
+                <FaIcon className="fas fa-file-pdf" style={{ color: 'var(--accent-primary)', fontSize: 18 }} />
               </div>
             )}
             <div style={{ textAlign: 'left', flex: 1, minWidth: 0 }}>
-              <div style={{ fontSize: 13, color: '#f0f0fa', fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+              <div style={{ fontSize: 13, color: 'var(--text-primary)', fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                 {file.name}
               </div>
-              <div style={{ fontSize: 11, color: '#6a6a88' }}>Tap to change</div>
+              <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>Tap to change</div>
             </div>
           </div>
         ) : (
           <>
-            <FaIcon className="fas fa-cloud-arrow-up" style={{ fontSize: 22, color: '#6a6a88', marginBottom: 8, display: 'block' }} />
-            <div style={{ fontSize: 12.5, color: '#9898b8' }}>{hint}</div>
+            <FaIcon className="fas fa-cloud-arrow-up" style={{ fontSize: 22, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }} />
+            <div style={{ fontSize: 12.5, color: 'var(--text-secondary)' }}>{hint}</div>
           </>
         )}
         <input
@@ -174,7 +174,7 @@ export default function KycPage() {
   if (loading) {
     return (
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '60vh' }}>
-        <FaIcon className="fas fa-spinner fa-spin" style={{ color: '#c9a84c', fontSize: 20 }} />
+        <FaIcon className="fas fa-spinner fa-spin" style={{ color: 'var(--accent-primary)', fontSize: 20 }} />
       </div>
     );
   }
@@ -186,18 +186,18 @@ export default function KycPage() {
     <div ref={pageRef} style={{ maxWidth: 640 }}>
 
       <div style={{ marginBottom: 28 }}>
-        <h1 style={{ fontSize: 24, fontWeight: 800, color: '#f0f0fa', marginBottom: 4, letterSpacing: '-0.02em' }}>
+        <h1 style={{ fontSize: 24, fontWeight: 800, color: 'var(--text-primary)', marginBottom: 4, letterSpacing: '-0.02em' }}>
           Identity Verification
         </h1>
-        <p style={{ fontSize: 13.5, color: '#6a6a88' }}>
+        <p style={{ fontSize: 13.5, color: 'var(--text-muted)' }}>
           Verify your identity to unlock full withdrawal limits.
         </p>
       </div>
 
       {/* Status card */}
       <div className="kyc-section" style={{
-        background: '#13131f',
-        border: `1px solid ${meta.color}30`,
+        background: 'var(--bg-card)',
+        border: `1px solid color-mix(in srgb, ${meta.color} 19%, transparent)`,
         borderRadius: 16,
         padding: '24px 26px',
         marginBottom: 20,
@@ -205,14 +205,14 @@ export default function KycPage() {
       }}>
         <div style={{
           width: 46, height: 46, borderRadius: '50%', flexShrink: 0,
-          background: `${meta.color}18`, border: `1px solid ${meta.color}40`,
+          background: `color-mix(in srgb, ${meta.color} 9%, transparent)`, border: `1px solid color-mix(in srgb, ${meta.color} 25%, transparent)`,
           display: 'flex', alignItems: 'center', justifyContent: 'center',
         }}>
           <FaIcon className={meta.icon} style={{ fontSize: 18, color: meta.color }} />
         </div>
         <div style={{ flex: 1, minWidth: 200 }}>
           <div style={{ fontSize: 15, fontWeight: 700, color: meta.color }}>{meta.label}</div>
-          <div style={{ fontSize: 12.5, color: '#6a6a88', marginTop: 2 }}>
+          <div style={{ fontSize: 12.5, color: 'var(--text-muted)', marginTop: 2 }}>
             {kycStatus === 'NOT_SUBMITTED' && "You haven't submitted any verification documents yet."}
             {kycStatus === 'PENDING' && `Submitted ${latest ? new Date(latest.createdAt).toLocaleDateString() : ''} — our team typically reviews within 24–48 hours.`}
             {kycStatus === 'APPROVED' && 'Your identity has been verified. Full account limits are unlocked.'}
@@ -226,7 +226,7 @@ export default function KycPage() {
             onClick={() => setShowForm(true)}
             style={{
               padding: '10px 18px', borderRadius: 9, fontSize: 13, fontWeight: 700,
-              background: 'linear-gradient(135deg, #c9a84c, #a8722a)',
+              background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
               color: '#0a0a0f', border: 'none', cursor: 'pointer',
               display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0,
             }}
@@ -247,7 +247,7 @@ export default function KycPage() {
             const isDone = i < activeIdx || (kycStatus === 'APPROVED' && i <= 2);
             const isActive = i === activeIdx;
             const stepColor = (kycStatus === 'REJECTED' && i === 2) ? '#ea3943'
-              : (isDone || isActive) ? '#c9a84c' : '#3a3a52';
+              : (isDone || isActive) ? 'var(--accent-primary)' : 'var(--text-faint)';
             return (
               <div key={step} style={{ display: 'flex', alignItems: 'center', flex: i < 2 ? 1 : 'none' }}>
                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
@@ -262,7 +262,7 @@ export default function KycPage() {
                   <span style={{ fontSize: 10.5, color: stepColor, whiteSpace: 'nowrap' }}>{step}</span>
                 </div>
                 {i < 2 && (
-                  <div style={{ flex: 1, height: 2, background: i < activeIdx ? '#c9a84c' : '#2a2a3e', margin: '0 6px', marginBottom: 16 }} />
+                  <div style={{ flex: 1, height: 2, background: i < activeIdx ? 'var(--accent-primary)' : 'var(--border-strong)', margin: '0 6px', marginBottom: 16 }} />
                 )}
               </div>
             );
@@ -273,8 +273,8 @@ export default function KycPage() {
       {/* Upload form */}
       {showForm && canSubmit && (
         <div className="kyc-section" style={{
-          background: '#13131f',
-          border: '1px solid rgba(255,255,255,0.06)',
+          background: 'var(--bg-card)',
+          border: '1px solid var(--border-subtle)',
           borderRadius: 16,
           padding: '26px',
         }}>
@@ -282,15 +282,15 @@ export default function KycPage() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-                <label style={{ fontSize: 13, fontWeight: 600, color: '#9898b8' }}>Document Type</label>
+                <label style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-secondary)' }}>Document Type</label>
                 <select
                   value={docType}
                   onChange={(e) => { setDocType(e.target.value); setErrors((p) => ({ ...p, docType: '' })); }}
                   style={{
                     width: '100%', padding: '12px 14px', borderRadius: 10,
-                    background: 'rgba(255,255,255,0.04)',
-                    border: `1px solid ${errors.docType ? 'rgba(234,57,67,0.5)' : 'rgba(255,255,255,0.08)'}`,
-                    color: docType ? '#f0f0fa' : '#6a6a88', fontSize: 14, outline: 'none',
+                    background: 'var(--fill-2)',
+                    border: `1px solid ${errors.docType ? 'rgba(234,57,67,0.5)' : 'var(--border-strong)'}`,
+                    color: docType ? 'var(--text-primary)' : 'var(--text-muted)', fontSize: 14, outline: 'none',
                   }}
                 >
                   <option value="">Select a document type...</option>
@@ -340,7 +340,7 @@ export default function KycPage() {
                   disabled={submitting}
                   style={{
                     flex: 1, padding: '13px', borderRadius: 10, fontSize: 14, fontWeight: 700,
-                    background: submitting ? 'rgba(201,168,76,0.4)' : 'linear-gradient(135deg, #c9a84c, #a8722a)',
+                    background: submitting ? 'rgba(201,168,76,0.4)' : 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
                     color: '#0a0a0f', border: 'none',
                     cursor: submitting ? 'not-allowed' : 'pointer',
                     display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
@@ -356,8 +356,8 @@ export default function KycPage() {
                   disabled={submitting}
                   style={{
                     padding: '13px 20px', borderRadius: 10, fontSize: 14, fontWeight: 700,
-                    background: 'transparent', color: '#9898b8',
-                    border: '1px solid rgba(255,255,255,0.08)', cursor: 'pointer',
+                    background: 'transparent', color: 'var(--text-secondary)',
+                    border: '1px solid var(--border-strong)', cursor: 'pointer',
                   }}
                 >
                   Cancel
@@ -375,8 +375,8 @@ export default function KycPage() {
           padding: '14px 16px', borderRadius: 12,
           background: 'rgba(201,168,76,0.04)', border: '1px solid rgba(201,168,76,0.12)',
         }}>
-          <FaIcon className="fas fa-circle-info" style={{ color: '#c9a84c', fontSize: 13, marginTop: 2 }} />
-          <span style={{ fontSize: 12.5, color: '#9898b8', lineHeight: 1.6 }}>
+          <FaIcon className="fas fa-circle-info" style={{ color: 'var(--accent-primary)', fontSize: 13, marginTop: 2 }} />
+          <span style={{ fontSize: 12.5, color: 'var(--text-secondary)', lineHeight: 1.6 }}>
             All documents are transmitted securely and only used to verify your identity.
             We never share your documents with third parties.
           </span>

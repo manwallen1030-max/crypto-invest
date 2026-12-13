@@ -4,6 +4,7 @@ import SmoothScrollProvider from './providers/SmoothScrollProvider';
 import ChatWidgets from '../components/layout/ChatWidgets';
 import ScrollUI from '../components/layout/ScrollUI';
 import { Toaster } from 'react-hot-toast';
+import { ThemeProvider } from '@/lib/themeContext';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -28,26 +29,28 @@ export default function RootLayout({ children }) {
           crossOrigin="anonymous"
         />
       </head>
-      <body className="bg-navy-900 text-white antialiased overflow-x-hidden">
-        <SmoothScrollProvider>
-          {children}
-           <ChatWidgets />
-          <ScrollUI />
-        </SmoothScrollProvider>
+      <body className="antialiased overflow-x-hidden">
+        <ThemeProvider>
+          <SmoothScrollProvider>
+            {children}
+            <ChatWidgets />
+            <ScrollUI />
+          </SmoothScrollProvider>
+        </ThemeProvider>
         {/* Toast notifications */}
         <Toaster
           position="top-right"
           toastOptions={{
             duration: 4000,
             style: {
-              background: '#16162a',
-              color: '#f0f0fa',
-              border: '1px solid rgba(255,255,255,0.1)',
+              background: 'var(--bg-elevated)',
+              color: 'var(--text-primary)',
+              border: '1px solid var(--border-strong)',
               borderRadius: '10px',
               fontSize: '13px',
             },
             success: {
-              iconTheme: { primary: '#16c784', secondary: '#0a0a0f' },
+              iconTheme: { primary: '#16c784', secondary: 'var(--bg-primary)' },
             },
             error: {
               iconTheme: { primary: '#ef4444', secondary: '#fff' },

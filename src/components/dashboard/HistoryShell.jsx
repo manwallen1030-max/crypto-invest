@@ -100,15 +100,15 @@ export default function HistoryShell({
         marginBottom: 20, flexWrap: 'wrap', gap: 12,
       }}>
         <div>
-          <h1 style={{ fontSize: 24, fontWeight: 800, color: '#f0f0fa', marginBottom: 4, letterSpacing: '-0.02em' }}>
+          <h1 style={{ fontSize: 24, fontWeight: 800, color: 'var(--text-primary)', marginBottom: 4, letterSpacing: '-0.02em' }}>
             {title}
           </h1>
-          <p style={{ fontSize: 13.5, color: '#6a6a88' }}>{subtitle}</p>
+          <p style={{ fontSize: 13.5, color: 'var(--text-muted)' }}>{subtitle}</p>
         </div>
         {actionHref && (
           <Link href={actionHref} style={{
             padding: '10px 20px', borderRadius: 10, fontSize: 13, fontWeight: 700,
-            background: 'linear-gradient(135deg, #c9a84c, #a8722a)', color: '#0a0a0f',
+            background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))', color: '#0a0a0f',
             textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 8,
           }}>
             <FaIcon className="fas fa-plus" />
@@ -122,7 +122,7 @@ export default function HistoryShell({
         display: 'flex', gap: 8, marginBottom: 18, overflowX: 'auto', paddingBottom: 4,
       }}>
         {filters.map((f) => {
-          const meta = f === 'ALL' ? { label: 'All', color: '#c9a84c' } : statusMeta[f];
+          const meta = f === 'ALL' ? { label: 'All', color: 'var(--accent-primary)' } : statusMeta[f];
           const active = filter === f;
           const count = f === 'ALL' ? items.length : countByStatus[f] || 0;
           return (
@@ -131,9 +131,9 @@ export default function HistoryShell({
               onClick={() => setFilter(f)}
               style={{
                 flexShrink: 0, padding: '8px 14px', borderRadius: 100, fontSize: 12.5, fontWeight: 600,
-                background: active ? `${meta.color}18` : 'rgba(255,255,255,0.03)',
-                border: `1px solid ${active ? `${meta.color}50` : 'rgba(255,255,255,0.08)'}`,
-                color: active ? meta.color : '#9898b8',
+                background: active ? `color-mix(in srgb, ${meta.color} 9%, transparent)` : 'var(--fill-1)',
+                border: `1px solid ${active ? `color-mix(in srgb, ${meta.color} 31%, transparent)` : 'var(--border-strong)'}`,
+                color: active ? meta.color : 'var(--text-secondary)',
                 cursor: 'pointer', whiteSpace: 'nowrap', transition: 'all 0.2s ease',
               }}
             >
@@ -147,15 +147,15 @@ export default function HistoryShell({
       <div className="hs-section">
         {loading ? (
           <div style={{ display: 'flex', justifyContent: 'center', padding: '40px 0' }}>
-            <FaIcon className="fas fa-spinner fa-spin" style={{ color: '#c9a84c', fontSize: 18 }} />
+            <FaIcon className="fas fa-spinner fa-spin" style={{ color: 'var(--accent-primary)', fontSize: 18 }} />
           </div>
         ) : visible.length === 0 ? (
           <div style={{
             textAlign: 'center', padding: '48px 20px',
-            background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.06)', borderRadius: 16,
+            background: 'var(--fill-1)', border: '1px solid var(--border-subtle)', borderRadius: 16,
           }}>
-            <FaIcon className={icon} style={{ fontSize: 26, color: '#3a3a52', marginBottom: 12, display: 'block' }} />
-            <div style={{ fontSize: 14, color: '#9898b8' }}>
+            <FaIcon className={icon} style={{ fontSize: 26, color: 'var(--text-faint)', marginBottom: 12, display: 'block' }} />
+            <div style={{ fontSize: 14, color: 'var(--text-secondary)' }}>
               {filter === 'ALL'
                 ? `No ${noun} yet`
                 : `No ${statusMeta[filter].label.toLowerCase()} ${noun}`}
@@ -163,13 +163,13 @@ export default function HistoryShell({
           </div>
         ) : (
           <div style={{
-            background: '#13131f',
-            border: '1px solid rgba(255,255,255,0.06)', borderRadius: 16, overflow: 'hidden',
+            background: 'var(--bg-card)',
+            border: '1px solid var(--border-subtle)', borderRadius: 16, overflow: 'hidden',
           }}>
             {visible.map((item, i) => (
               <div key={item.id} style={{
                 display: 'flex', alignItems: 'center', gap: 14, padding: '14px 20px',
-                borderBottom: i < visible.length - 1 ? '1px solid rgba(255,255,255,0.05)' : 'none',
+                borderBottom: i < visible.length - 1 ? '1px solid var(--fill-2)' : 'none',
               }}>
                 {renderItem(item)}
               </div>

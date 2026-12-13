@@ -19,7 +19,7 @@ function StatusPill({ status }) {
   return (
     <span style={{
       fontSize: 11, fontWeight: 700, color: meta.color,
-      background: `${meta.color}18`, border: `1px solid ${meta.color}35`,
+      background: `color-mix(in srgb, ${meta.color} 9%, transparent)`, border: `1px solid color-mix(in srgb, ${meta.color} 21%, transparent)`,
       padding: '3px 10px', borderRadius: 100, whiteSpace: 'nowrap',
     }}>
       {meta.label}
@@ -101,10 +101,10 @@ export default function AdminWithdrawalsPage() {
   return (
     <div ref={pageRef}>
       <div style={{ marginBottom: 24 }}>
-        <h1 style={{ fontSize: 24, fontWeight: 800, color: '#f0f0fa', marginBottom: 4, letterSpacing: '-0.02em' }}>
+        <h1 style={{ fontSize: 24, fontWeight: 800, color: 'var(--text-primary)', marginBottom: 4, letterSpacing: '-0.02em' }}>
           Withdrawal Requests
         </h1>
-        <p style={{ fontSize: 13.5, color: '#5a5a78' }}>
+        <p style={{ fontSize: 13.5, color: 'var(--text-muted)' }}>
           Send crypto to user's wallet address, then approve here with the TX hash.
         </p>
       </div>
@@ -114,9 +114,9 @@ export default function AdminWithdrawalsPage() {
         {Object.entries(STATUS_META).map(([key, meta]) => (
           <button key={key} onClick={() => setFilter(key)} style={{
             flexShrink: 0, padding: '8px 16px', borderRadius: 100, fontSize: 12.5, fontWeight: 600,
-            background: filter === key ? `${meta.color}18` : 'rgba(255,255,255,0.03)',
-            border: `1px solid ${filter === key ? `${meta.color}50` : 'rgba(255,255,255,0.08)'}`,
-            color: filter === key ? meta.color : '#9898b8', cursor: 'pointer',
+            background: filter === key ? `color-mix(in srgb, ${meta.color} 9%, transparent)` : 'var(--fill-1)',
+            border: `1px solid ${filter === key ? `color-mix(in srgb, ${meta.color} 31%, transparent)` : 'var(--border-strong)'}`,
+            color: filter === key ? meta.color : 'var(--text-secondary)', cursor: 'pointer',
             transition: 'all 0.2s ease',
           }}>
             {meta.label}
@@ -124,9 +124,9 @@ export default function AdminWithdrawalsPage() {
         ))}
         <button onClick={() => setFilter('ALL')} style={{
           flexShrink: 0, padding: '8px 16px', borderRadius: 100, fontSize: 12.5, fontWeight: 600,
-          background: filter === 'ALL' ? 'rgba(201,168,76,0.18)' : 'rgba(255,255,255,0.03)',
-          border: `1px solid ${filter === 'ALL' ? 'rgba(201,168,76,0.5)' : 'rgba(255,255,255,0.08)'}`,
-          color: filter === 'ALL' ? '#c9a84c' : '#9898b8', cursor: 'pointer',
+          background: filter === 'ALL' ? 'rgba(201,168,76,0.18)' : 'var(--fill-1)',
+          border: `1px solid ${filter === 'ALL' ? 'rgba(201,168,76,0.5)' : 'var(--border-strong)'}`,
+          color: filter === 'ALL' ? 'var(--accent-primary)' : 'var(--text-secondary)', cursor: 'pointer',
         }}>
           All
         </button>
@@ -134,16 +134,16 @@ export default function AdminWithdrawalsPage() {
 
       {loading ? (
         <div style={{ display: 'flex', justifyContent: 'center', padding: '60px 0' }}>
-          <i className="fas fa-spinner fa-spin" style={{ color: '#c9a84c', fontSize: 20 }}></i>
+          <i className="fas fa-spinner fa-spin" style={{ color: 'var(--accent-primary)', fontSize: 20 }}></i>
         </div>
       ) : withdrawals.length === 0 ? (
         <div style={{
           textAlign: 'center', padding: '60px 20px',
-          background: 'rgba(255,255,255,0.02)',
-          border: '1px solid rgba(255,255,255,0.06)', borderRadius: 16,
+          background: 'var(--fill-1)',
+          border: '1px solid var(--border-subtle)', borderRadius: 16,
         }}>
-          <i className="fas fa-circle-arrow-up" style={{ fontSize: 28, color: '#3a3a52', marginBottom: 12, display: 'block' }}></i>
-          <div style={{ fontSize: 14, color: '#5a5a78' }}>No {filter.toLowerCase()} withdrawals</div>
+          <i className="fas fa-circle-arrow-up" style={{ fontSize: 28, color: 'var(--text-faint)', marginBottom: 12, display: 'block' }}></i>
+          <div style={{ fontSize: 14, color: 'var(--text-muted)' }}>No {filter.toLowerCase()} withdrawals</div>
         </div>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
@@ -151,8 +151,8 @@ export default function AdminWithdrawalsPage() {
             const pm = PAYMENT_METHODS[wd.method];
             return (
               <div key={wd.id} className="wd-row" style={{
-                background: 'linear-gradient(145deg, rgba(20,20,36,0.95), rgba(12,12,22,0.98))',
-                border: '1px solid rgba(255,255,255,0.06)',
+                background: 'linear-gradient(145deg, color-mix(in srgb, var(--bg-card) 95%, transparent), color-mix(in srgb, var(--bg-surface) 98%, transparent))',
+                border: '1px solid var(--border-subtle)',
                 borderRadius: 14, padding: '20px', opacity: 0,
               }}>
                 {/* Header */}
@@ -161,11 +161,11 @@ export default function AdminWithdrawalsPage() {
                   justifyContent: 'space-between', gap: 12, marginBottom: 14, flexWrap: 'wrap',
                 }}>
                   <div>
-                    <div style={{ fontSize: 15, fontWeight: 700, color: '#f0f0fa', marginBottom: 3 }}>
+                    <div style={{ fontSize: 15, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 3 }}>
                       {wd.user.firstName} {wd.user.lastName}
                     </div>
-                    <div style={{ fontSize: 12, color: '#5a5a78', marginBottom: 2 }}>{wd.user.email}</div>
-                    <div style={{ fontSize: 12, color: '#5a5a78' }}>{new Date(wd.createdAt).toLocaleString()}</div>
+                    <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 2 }}>{wd.user.email}</div>
+                    <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>{new Date(wd.createdAt).toLocaleString()}</div>
                   </div>
                   <StatusPill status={wd.status} />
                 </div>
@@ -176,17 +176,17 @@ export default function AdminWithdrawalsPage() {
                   gridTemplateColumns: 'repeat(auto-fill, minmax(130px, 1fr))',
                   gap: 12, marginBottom: 14,
                   padding: '14px 16px',
-                  background: 'rgba(255,255,255,0.02)',
-                  border: '1px solid rgba(255,255,255,0.05)', borderRadius: 10,
+                  background: 'var(--fill-1)',
+                  border: '1px solid var(--fill-2)', borderRadius: 10,
                 }}>
                   {[
-                    { label: 'Amount',     value: formatCurrency(wd.amount),    color: '#f0f0fa' },
-                    { label: 'Net Payout', value: formatCurrency(wd.netAmount), color: '#c9a84c' },
-                    { label: 'Fee',        value: formatCurrency(wd.networkFee), color: '#5a5a78' },
-                    { label: 'Method',     value: pm?.label || wd.method,       color: '#9898b8' },
+                    { label: 'Amount',     value: formatCurrency(wd.amount),    color: 'var(--text-primary)' },
+                    { label: 'Net Payout', value: formatCurrency(wd.netAmount), color: 'var(--accent-primary)' },
+                    { label: 'Fee',        value: formatCurrency(wd.networkFee), color: 'var(--text-muted)' },
+                    { label: 'Method',     value: pm?.label || wd.method,       color: 'var(--text-secondary)' },
                   ].map((item, i) => (
                     <div key={i}>
-                      <div style={{ fontSize: 10, color: '#5a5a78', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: 3 }}>
+                      <div style={{ fontSize: 10, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: 3 }}>
                         {item.label}
                       </div>
                       <div style={{ fontSize: 14, fontWeight: 700, color: item.color }}>
@@ -199,14 +199,14 @@ export default function AdminWithdrawalsPage() {
                 {/* Destination address */}
                 <div style={{
                   padding: '12px 14px', borderRadius: 10, marginBottom: 14,
-                  background: 'rgba(255,255,255,0.02)',
-                  border: '1px solid rgba(255,255,255,0.06)',
+                  background: 'var(--fill-1)',
+                  border: '1px solid var(--border-subtle)',
                 }}>
-                  <div style={{ fontSize: 11, color: '#5a5a78', marginBottom: 4, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                  <div style={{ fontSize: 11, color: 'var(--text-muted)', marginBottom: 4, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                     Send {pm?.label || wd.method} to this address
                   </div>
                   <div style={{
-                    fontSize: 13, color: '#f0f0fa', fontFamily: 'monospace',
+                    fontSize: 13, color: 'var(--text-primary)', fontFamily: 'monospace',
                     wordBreak: 'break-all', lineHeight: 1.6,
                   }}>
                     {wd.walletAddress}
@@ -218,7 +218,7 @@ export default function AdminWithdrawalsPage() {
                   <div style={{
                     padding: '10px 14px', borderRadius: 8, marginBottom: 14,
                     background: 'rgba(34,197,94,0.06)', border: '1px solid rgba(34,197,94,0.15)',
-                    fontSize: 12, color: '#9898b8', fontFamily: 'monospace',
+                    fontSize: 12, color: 'var(--text-secondary)', fontFamily: 'monospace',
                   }}>
                     <i className="fas fa-link" style={{ color: '#22c55e', marginRight: 6 }}></i>
                     TX: {wd.txHash}
@@ -230,7 +230,7 @@ export default function AdminWithdrawalsPage() {
                   <div style={{
                     padding: '10px 14px', borderRadius: 8, marginBottom: 14,
                     background: 'rgba(239,68,68,0.06)', border: '1px solid rgba(239,68,68,0.15)',
-                    fontSize: 12, color: '#9898b8',
+                    fontSize: 12, color: 'var(--text-secondary)',
                   }}>
                     <i className="fas fa-note-sticky" style={{ color: '#ef4444', marginRight: 6 }}></i>
                     {wd.adminNote}
@@ -286,7 +286,7 @@ export default function AdminWithdrawalsPage() {
           display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 24,
         }}>
           <div style={{
-            background: '#16162a', border: '1px solid rgba(201,168,76,0.2)',
+            background: 'var(--bg-elevated)', border: '1px solid rgba(201,168,76,0.2)',
             borderRadius: 16, padding: '32px', width: '100%', maxWidth: 440, position: 'relative',
           }}>
             <div style={{
@@ -295,26 +295,26 @@ export default function AdminWithdrawalsPage() {
               background: 'linear-gradient(90deg, transparent, #22c55e, transparent)',
             }} />
 
-            <h3 style={{ fontSize: 18, fontWeight: 800, color: '#f0f0fa', marginBottom: 6 }}>
+            <h3 style={{ fontSize: 18, fontWeight: 800, color: 'var(--text-primary)', marginBottom: 6 }}>
               Approve Withdrawal
             </h3>
-            <p style={{ fontSize: 13, color: '#5a5a78', marginBottom: 20, lineHeight: 1.6 }}>
-              You have sent <strong style={{ color: '#c9a84c' }}>{formatCurrency(approveModal.netAmount)}</strong> to{' '}
-              <strong style={{ color: '#f0f0fa' }}>{approveModal.user.firstName}</strong>'s wallet.
+            <p style={{ fontSize: 13, color: 'var(--text-muted)', marginBottom: 20, lineHeight: 1.6 }}>
+              You have sent <strong style={{ color: 'var(--accent-primary)' }}>{formatCurrency(approveModal.netAmount)}</strong> to{' '}
+              <strong style={{ color: 'var(--text-primary)' }}>{approveModal.user.firstName}</strong>'s wallet.
               Enter the transaction hash below to confirm.
             </p>
 
             {/* Destination reminder */}
             <div style={{
               padding: '10px 14px', borderRadius: 8, marginBottom: 18,
-              background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.06)',
-              fontSize: 12, color: '#9898b8', fontFamily: 'monospace', wordBreak: 'break-all',
+              background: 'var(--fill-1)', border: '1px solid var(--border-subtle)',
+              fontSize: 12, color: 'var(--text-secondary)', fontFamily: 'monospace', wordBreak: 'break-all',
             }}>
               {approveModal.walletAddress}
             </div>
 
             <div style={{ marginBottom: 20 }}>
-              <label style={{ fontSize: 13, fontWeight: 600, color: '#9898b8', display: 'block', marginBottom: 6 }}>
+              <label style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-secondary)', display: 'block', marginBottom: 6 }}>
                 Transaction Hash (optional)
               </label>
               <input
@@ -324,9 +324,9 @@ export default function AdminWithdrawalsPage() {
                 autoFocus
                 style={{
                   width: '100%', padding: '12px 14px', borderRadius: 10,
-                  background: 'rgba(255,255,255,0.05)',
-                  border: '1px solid rgba(255,255,255,0.1)',
-                  color: '#f0f0fa', fontSize: 13, outline: 'none', fontFamily: 'monospace',
+                  background: 'var(--fill-2)',
+                  border: '1px solid var(--border-strong)',
+                  color: 'var(--text-primary)', fontSize: 13, outline: 'none', fontFamily: 'monospace',
                 }}
               />
             </div>
@@ -353,8 +353,8 @@ export default function AdminWithdrawalsPage() {
                 style={{
                   padding: '13px 20px', borderRadius: 10,
                   fontSize: 14, fontWeight: 600, cursor: 'pointer',
-                  background: 'transparent', color: '#9898b8',
-                  border: '1px solid rgba(255,255,255,0.1)',
+                  background: 'transparent', color: 'var(--text-secondary)',
+                  border: '1px solid var(--border-strong)',
                 }}
               >
                 Cancel

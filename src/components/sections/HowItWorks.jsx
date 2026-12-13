@@ -29,7 +29,7 @@ const steps = [
     description:
       'Browse our investment plans, select your preferred amount, and send payment to our BTC wallet. Upload your proof.',
     icon: 'fas fa-wallet',
-    color: '#c9a84c',
+    color: 'var(--accent-primary)',
     coinImg: 'https://cryptologos.cc/logos/ethereum-eth-logo.png',
     coinName: 'ETH',
     points: [
@@ -155,7 +155,7 @@ export default function HowItWorks() {
       ref={sectionRef}
       id="how-it-works"
       style={{
-        background: '#0a0a0f',
+        background: 'var(--bg-primary)',
         padding: '100px 0 120px',
         position: 'relative',
         overflow: 'hidden',
@@ -214,8 +214,8 @@ export default function HowItWorks() {
         }
 
         .hiw-card-body {
-          background: linear-gradient(145deg, rgba(22,22,42,0.95) 0%, rgba(14,14,24,0.98) 100%);
-          border: 1px solid rgba(255,255,255,0.06);
+          background: linear-gradient(145deg, color-mix(in srgb, var(--bg-card) 95%, transparent) 0%, color-mix(in srgb, var(--bg-surface) 98%, transparent) 100%);
+          border: 1px solid var(--border-subtle);
           position: relative;
           overflow: hidden;
           transition: all 0.35s ease;
@@ -256,7 +256,7 @@ export default function HowItWorks() {
             border: '1px solid rgba(201,168,76,0.2)',
             fontSize: 11,
             fontWeight: 700,
-            color: '#c9a84c',
+            color: 'var(--accent-primary)',
             letterSpacing: '0.12em',
             textTransform: 'uppercase',
             marginBottom: 20,
@@ -269,13 +269,13 @@ export default function HowItWorks() {
             fontSize: 'clamp(28px, 4vw, 46px)',
             fontWeight: 900,
             letterSpacing: '-0.02em',
-            color: '#f0f0fa',
+            color: 'var(--text-primary)',
             marginBottom: 14,
             lineHeight: 1.1,
           }}>
             How It{' '}
             <span style={{
-              background: 'linear-gradient(135deg, #c9a84c, #e8c96a)',
+              background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-light))',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
               backgroundClip: 'text',
@@ -286,7 +286,7 @@ export default function HowItWorks() {
 
           <p style={{
             fontSize: 16,
-            color: '#5a5a78',
+            color: 'var(--text-muted)',
             maxWidth: 460,
             margin: '0 auto',
             lineHeight: 1.7,
@@ -306,7 +306,7 @@ export default function HowItWorks() {
         >
           <div style={{
             height: 1,
-            background: 'rgba(255,255,255,0.04)',
+            background: 'var(--fill-2)',
             position: 'relative',
             overflow: 'hidden',
           }}>
@@ -315,7 +315,7 @@ export default function HowItWorks() {
               style={{
                 position: 'absolute',
                 inset: 0,
-                background: 'linear-gradient(90deg, #818cf8, #c9a84c, #22c55e)',
+                background: 'linear-gradient(90deg, #818cf8, var(--accent-primary), #22c55e)',
                 transformOrigin: 'left',
                 transform: 'scaleX(0)',
                 boxShadow: '0 0 10px rgba(201,168,76,0.3)',
@@ -344,7 +344,7 @@ export default function HowItWorks() {
                   height: 54,
                   zIndex: 4,
                   opacity: 0,
-                  filter: `drop-shadow(0 8px 20px ${step.color}70)`,
+                  filter: `drop-shadow(0 8px 20px color-mix(in srgb, ${step.color} 44%, transparent))`,
                 }}
               >
                 <img
@@ -365,12 +365,12 @@ export default function HowItWorks() {
                 <div style={{
                   width: 56,
                   height: 56,
-                  background: `linear-gradient(135deg, ${step.color}cc, ${step.color}44)`,
+                  background: `linear-gradient(135deg, color-mix(in srgb, ${step.color} 80%, transparent), color-mix(in srgb, ${step.color} 27%, transparent))`,
                   clipPath: 'polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  boxShadow: `0 0 28px ${step.color}50`,
+                  boxShadow: `0 0 28px color-mix(in srgb, ${step.color} 31%, transparent)`,
                   position: 'relative',
                 }}>
                   <i
@@ -392,15 +392,15 @@ export default function HowItWorks() {
                     : 'polygon(0% 0%, 100% 0%, 100% 100%, 15% 100%, 0% 94%)',
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.borderColor = `${step.color}35`;
+                  e.currentTarget.style.borderColor = `color-mix(in srgb, ${step.color} 21%, transparent)`;
                   e.currentTarget.style.boxShadow = `
                     0 28px 60px rgba(0,0,0,0.4),
-                    0 0 0 1px ${step.color}15,
-                    inset 0 1px 0 ${step.color}18
+                    0 0 0 1px color-mix(in srgb, ${step.color} 8%, transparent),
+                    inset 0 1px 0 color-mix(in srgb, ${step.color} 9%, transparent)
                   `;
                 }}
                 onMouseLeave={(e) => {
-                  e.currentTarget.style.borderColor = 'rgba(255,255,255,0.06)';
+                  e.currentTarget.style.borderColor = 'var(--border-subtle)';
                   e.currentTarget.style.boxShadow = 'none';
                 }}
               >
@@ -409,7 +409,7 @@ export default function HowItWorks() {
                   position: 'absolute',
                   top: 0, left: 0, right: 0,
                   height: 2,
-                  background: `linear-gradient(90deg, transparent, ${step.color}90, transparent)`,
+                  background: `linear-gradient(90deg, transparent, color-mix(in srgb, ${step.color} 56%, transparent), transparent)`,
                 }} />
 
                 {/* Watermark */}
@@ -419,7 +419,7 @@ export default function HowItWorks() {
                   right: 10,
                   fontSize: 80,
                   fontWeight: 900,
-                  color: `${step.color}07`,
+                  color: `color-mix(in srgb, ${step.color} 3%, transparent)`,
                   lineHeight: 1,
                   pointerEvents: 'none',
                   userSelect: 'none',
@@ -434,7 +434,7 @@ export default function HowItWorks() {
                   <h3 style={{
                     fontSize: 'clamp(15px, 2vw, 18px)',
                     fontWeight: 800,
-                    color: '#f0f0fa',
+                    color: 'var(--text-primary)',
                     marginBottom: 10,
                     letterSpacing: '-0.01em',
                   }}>
@@ -444,7 +444,7 @@ export default function HowItWorks() {
                   {/* Description */}
                   <p style={{
                     fontSize: 'clamp(12px, 1.4vw, 13.5px)',
-                    color: '#5a5a78',
+                    color: 'var(--text-muted)',
                     lineHeight: 1.75,
                     marginBottom: 20,
                   }}>
@@ -454,7 +454,7 @@ export default function HowItWorks() {
                   {/* Divider */}
                   <div style={{
                     height: 1,
-                    background: `linear-gradient(90deg, ${step.color}30, transparent)`,
+                    background: `linear-gradient(90deg, color-mix(in srgb, ${step.color} 19%, transparent), transparent)`,
                     marginBottom: 18,
                   }} />
 
@@ -470,8 +470,8 @@ export default function HowItWorks() {
                         <div style={{
                           width: 20,
                           height: 20,
-                          background: `${step.color}18`,
-                          border: `1px solid ${step.color}40`,
+                          background: `color-mix(in srgb, ${step.color} 9%, transparent)`,
+                          border: `1px solid color-mix(in srgb, ${step.color} 25%, transparent)`,
                           clipPath: 'polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%)',
                           display: 'flex',
                           alignItems: 'center',
@@ -485,7 +485,7 @@ export default function HowItWorks() {
                         </div>
                         <span style={{
                           fontSize: 'clamp(11px, 1.3vw, 13px)',
-                          color: '#9898b8',
+                          color: 'var(--text-secondary)',
                           fontWeight: 500,
                         }}>
                           {point}

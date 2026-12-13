@@ -12,10 +12,10 @@ const TYPE_META = {
   DEPOSIT:              { label: 'Deposit',      icon: 'fas fa-arrow-down',       color: '#16c784' },
   WITHDRAWAL:           { label: 'Withdrawal',    icon: 'fas fa-arrow-up',          color: '#ea3943' },
   INVESTMENT:           { label: 'Investment',      icon: 'fas fa-seedling',           color: '#34b8a6' },
-  PROFIT:               { label: 'Profit',            icon: 'fas fa-chart-line',           color: '#c9a84c' },
+  PROFIT:               { label: 'Profit',            icon: 'fas fa-chart-line',           color: 'var(--accent-primary)' },
   REFERRAL_COMMISSION:  { label: 'Referral Bonus',      icon: 'fas fa-user-plus',              color: '#f97316' },
   REFUND:               { label: 'Refund',                icon: 'fas fa-rotate-left',              color: '#eab308' },
-  ADJUSTMENT:            { label: 'Adjustment',              icon: 'fas fa-sliders',                    color: '#6a6a88' },
+  ADJUSTMENT:            { label: 'Adjustment',              icon: 'fas fa-sliders',                    color: 'var(--text-muted)' },
 };
 
 const FILTERS = ['ALL', 'DEPOSIT', 'WITHDRAWAL', 'INVESTMENT', 'PROFIT', 'REFERRAL_COMMISSION', 'REFUND', 'ADJUSTMENT'];
@@ -57,10 +57,10 @@ export default function TransactionsPage() {
     <div ref={pageRef} style={{ maxWidth: 760 }}>
 
       <div className="tx-section" style={{ marginBottom: 20 }}>
-        <h1 style={{ fontSize: 24, fontWeight: 800, color: '#f0f0fa', marginBottom: 4, letterSpacing: '-0.02em' }}>
+        <h1 style={{ fontSize: 24, fontWeight: 800, color: 'var(--text-primary)', marginBottom: 4, letterSpacing: '-0.02em' }}>
           Transaction History
         </h1>
-        <p style={{ fontSize: 13.5, color: '#6a6a88' }}>
+        <p style={{ fontSize: 13.5, color: 'var(--text-muted)' }}>
           A complete record of everything that&apos;s happened on your account.
         </p>
       </div>
@@ -70,7 +70,7 @@ export default function TransactionsPage() {
         display: 'flex', gap: 8, marginBottom: 18, overflowX: 'auto', paddingBottom: 4,
       }}>
         {FILTERS.map((f) => {
-          const meta = f === 'ALL' ? { label: 'All', color: '#c9a84c' } : TYPE_META[f];
+          const meta = f === 'ALL' ? { label: 'All', color: 'var(--accent-primary)' } : TYPE_META[f];
           const active = filter === f;
           return (
             <button
@@ -78,9 +78,9 @@ export default function TransactionsPage() {
               onClick={() => setFilter(f)}
               style={{
                 flexShrink: 0, padding: '8px 14px', borderRadius: 100, fontSize: 12.5, fontWeight: 600,
-                background: active ? `${meta.color}18` : 'rgba(255,255,255,0.03)',
-                border: `1px solid ${active ? `${meta.color}50` : 'rgba(255,255,255,0.08)'}`,
-                color: active ? meta.color : '#9898b8',
+                background: active ? `color-mix(in srgb, ${meta.color} 9%, transparent)` : 'var(--fill-1)',
+                border: `1px solid ${active ? `color-mix(in srgb, ${meta.color} 31%, transparent)` : 'var(--border-strong)'}`,
+                color: active ? meta.color : 'var(--text-secondary)',
                 cursor: 'pointer', whiteSpace: 'nowrap', transition: 'all 0.2s ease',
               }}
             >
@@ -94,20 +94,20 @@ export default function TransactionsPage() {
       <div className="tx-section">
         {loading ? (
           <div style={{ display: 'flex', justifyContent: 'center', padding: '40px 0' }}>
-            <FaIcon className="fas fa-spinner fa-spin" style={{ color: '#c9a84c', fontSize: 18 }} />
+            <FaIcon className="fas fa-spinner fa-spin" style={{ color: 'var(--accent-primary)', fontSize: 18 }} />
           </div>
         ) : transactions.length === 0 ? (
           <div style={{
             textAlign: 'center', padding: '48px 20px',
-            background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.06)', borderRadius: 16,
+            background: 'var(--fill-1)', border: '1px solid var(--border-subtle)', borderRadius: 16,
           }}>
-            <FaIcon className="fas fa-receipt" style={{ fontSize: 26, color: '#3a3a52', marginBottom: 12, display: 'block' }} />
-            <div style={{ fontSize: 14, color: '#9898b8' }}>No transactions to show</div>
+            <FaIcon className="fas fa-receipt" style={{ fontSize: 26, color: 'var(--text-faint)', marginBottom: 12, display: 'block' }} />
+            <div style={{ fontSize: 14, color: 'var(--text-secondary)' }}>No transactions to show</div>
           </div>
         ) : (
           <div style={{
-            background: '#13131f',
-            border: '1px solid rgba(255,255,255,0.06)', borderRadius: 16, overflow: 'hidden',
+            background: 'var(--bg-card)',
+            border: '1px solid var(--border-subtle)', borderRadius: 16, overflow: 'hidden',
           }}>
             {transactions.map((tx, i) => {
               const meta = TYPE_META[tx.type] || TYPE_META.ADJUSTMENT;
@@ -115,21 +115,21 @@ export default function TransactionsPage() {
               return (
                 <div key={tx.id} style={{
                   display: 'flex', alignItems: 'center', gap: 14, padding: '14px 20px',
-                  borderBottom: i < transactions.length - 1 ? '1px solid rgba(255,255,255,0.05)' : 'none',
+                  borderBottom: i < transactions.length - 1 ? '1px solid var(--fill-2)' : 'none',
                 }}>
                   <div style={{
                     width: 38, height: 38, borderRadius: 10, flexShrink: 0,
-                    background: `${meta.color}15`, border: `1px solid ${meta.color}30`,
+                    background: `color-mix(in srgb, ${meta.color} 8%, transparent)`, border: `1px solid color-mix(in srgb, ${meta.color} 19%, transparent)`,
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                   }}>
                     <FaIcon className={meta.icon} style={{ fontSize: 14, color: meta.color }} />
                   </div>
 
                   <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{ fontSize: 13.5, fontWeight: 600, color: '#f0f0fa' }}>
+                    <div style={{ fontSize: 13.5, fontWeight: 600, color: 'var(--text-primary)' }}>
                       {tx.description || meta.label}
                     </div>
-                    <div style={{ fontSize: 11.5, color: '#6a6a88', marginTop: 2 }}>
+                    <div style={{ fontSize: 11.5, color: 'var(--text-muted)', marginTop: 2 }}>
                       {new Date(tx.createdAt).toLocaleString()}
                     </div>
                   </div>
@@ -138,7 +138,7 @@ export default function TransactionsPage() {
                     <div style={{ fontSize: 14, fontWeight: 700, color: isPositive ? '#16c784' : '#ea3943' }}>
                       {isPositive ? '+' : ''}{formatCurrency(tx.amount)}
                     </div>
-                    <div style={{ fontSize: 10.5, color: '#6a6a88', marginTop: 2 }}>
+                    <div style={{ fontSize: 10.5, color: 'var(--text-muted)', marginTop: 2 }}>
                       Bal: {formatCurrency(tx.balanceAfter)}
                     </div>
                   </div>

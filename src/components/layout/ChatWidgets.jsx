@@ -66,7 +66,7 @@ function Toast({ toast, onClose, onAction }) {
         gap: 10,
         padding: '9px 10px 9px 14px',
         maxWidth: 'min(260px, calc(100vw - 48px))',
-        background: 'rgba(22,22,42,0.92)',
+        background: 'color-mix(in srgb, var(--bg-card) 92%, transparent)',
         backdropFilter: 'blur(10px)',
         border: '1px solid rgba(201,168,76,0.22)',
         borderRadius: 999,
@@ -79,16 +79,16 @@ function Toast({ toast, onClose, onAction }) {
       onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'rgba(201,168,76,0.22)'; }}
     >
       <span style={{ fontSize: 15, lineHeight: 1 }}>{toast.icon}</span>
-      <span style={{ fontSize: 13, color: '#e4e4f0', fontWeight: 500, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+      <span style={{ fontSize: 13, color: 'var(--text-primary)', fontWeight: 500, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
         {toast.text}
       </span>
       <button
         onClick={(e) => { e.stopPropagation(); close(); }}
         aria-label="Dismiss"
         style={{
-          background: 'rgba(255,255,255,0.06)',
+          background: 'var(--border-subtle)',
           border: 'none',
-          color: '#8888a8',
+          color: 'var(--text-secondary)',
           cursor: 'pointer',
           width: 22,
           height: 22,
@@ -132,7 +132,7 @@ export default function ChatWidgets() {
     window._smartsupp = window._smartsupp || {};
     window._smartsupp.key = key;
     window._smartsupp.hideWidget = true; // hide Smartsupp's own bubble, we use our button
-    window._smartsupp.color = '#c9a84c'; // brand gold for the chat header and bubbles (dashboard settings may override)
+    window._smartsupp.color = 'var(--accent-primary)'; // brand gold for the chat header and bubbles (dashboard settings may override)
 
     // Queue stub so clicks before the script finishes loading are not lost
     const stub = function () { stub._.push(arguments); };
@@ -318,7 +318,7 @@ const openSmartsupp = () => {
           aria-label="Open live chat"
           style={{
             width: 52, height: 52, borderRadius: '50%',
-            background: 'linear-gradient(135deg, #c9a84c, #a8722a)',
+            background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
             border: 'none', cursor: 'pointer',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             fontSize: 22, color: '#0a0a0f',

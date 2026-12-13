@@ -45,7 +45,7 @@ export default function AdminPage() {
     { label: 'Review Deposits',     href: '/admin/deposits',    icon: 'fas fa-circle-arrow-down', color: '#22c55e', desc: 'Confirm payments and credit users' },
     { label: 'Review Withdrawals',  href: '/admin/withdrawals', icon: 'fas fa-circle-arrow-up',  color: '#ef4444', desc: 'Process and approve withdrawals' },
     { label: 'Manage Users',        href: '/admin/users',       icon: 'fas fa-users',             color: '#818cf8', desc: 'View, ban, freeze user accounts' },
-    { label: 'Manage Plans',        href: '/admin/plans',       icon: 'fas fa-layer-group',       color: '#c9a84c', desc: 'Create and edit investment plans' },
+    { label: 'Manage Plans',        href: '/admin/plans',       icon: 'fas fa-layer-group',       color: 'var(--accent-primary)', desc: 'Create and edit investment plans' },
     { label: 'Wallet Addresses',    href: '/admin/wallets',     icon: 'fas fa-wallet',            color: '#f97316', desc: 'Manage deposit wallet addresses' },
   ];
 
@@ -56,12 +56,12 @@ export default function AdminPage() {
       <div style={{ marginBottom: 28 }}>
         <h1 style={{
           fontSize: 24, fontWeight: 800,
-          color: '#f0f0fa', marginBottom: 4,
+          color: 'var(--text-primary)', marginBottom: 4,
           letterSpacing: '-0.02em',
         }}>
           Admin Dashboard
         </h1>
-        <p style={{ fontSize: 13.5, color: '#5a5a78' }}>
+        <p style={{ fontSize: 13.5, color: 'var(--text-muted)' }}>
           Full control over the platform. Every action is logged.
         </p>
       </div>
@@ -79,8 +79,8 @@ export default function AdminPage() {
             key={i}
             className="admin-card"
             style={{
-              background: 'linear-gradient(145deg, rgba(20,20,36,0.95), rgba(12,12,22,0.98))',
-              border: '1px solid rgba(255,255,255,0.06)',
+              background: 'linear-gradient(145deg, color-mix(in srgb, var(--bg-card) 95%, transparent), color-mix(in srgb, var(--bg-surface) 98%, transparent))',
+              border: '1px solid var(--border-subtle)',
               borderRadius: '4px 16px 16px 16px',
               padding: '20px',
               position: 'relative', overflow: 'hidden',
@@ -93,19 +93,19 @@ export default function AdminPage() {
             }} />
             <div style={{
               width: 38, height: 38, borderRadius: 10,
-              background: `${card.color}15`,
-              border: `1px solid ${card.color}25`,
+              background: `color-mix(in srgb, ${card.color} 8%, transparent)`,
+              border: `1px solid color-mix(in srgb, ${card.color} 15%, transparent)`,
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               marginBottom: 14,
             }}>
               <i className={card.icon} style={{ color: card.color, fontSize: 15 }}></i>
             </div>
-            <div style={{ fontSize: 11, color: '#5a5a78', marginBottom: 4, fontWeight: 500 }}>
+            <div style={{ fontSize: 11, color: 'var(--text-muted)', marginBottom: 4, fontWeight: 500 }}>
               {card.label}
             </div>
-            <div style={{ fontSize: 26, fontWeight: 800, color: '#f0f0fa' }}>
+            <div style={{ fontSize: 26, fontWeight: 800, color: 'var(--text-primary)' }}>
               {loading ? (
-                <i className="fas fa-spinner fa-spin" style={{ fontSize: 16, color: '#5a5a78' }}></i>
+                <i className="fas fa-spinner fa-spin" style={{ fontSize: 16, color: 'var(--text-muted)' }}></i>
               ) : card.value}
             </div>
           </div>
@@ -115,7 +115,7 @@ export default function AdminPage() {
       {/* Quick action links */}
       <div style={{
         fontSize: 15, fontWeight: 700,
-        color: '#f0f0fa', marginBottom: 14,
+        color: 'var(--text-primary)', marginBottom: 14,
       }}>
         Quick Actions
       </div>
@@ -132,8 +132,8 @@ export default function AdminPage() {
             <div
               className="admin-card"
               style={{
-                background: 'linear-gradient(145deg, rgba(20,20,36,0.95), rgba(12,12,22,0.98))',
-                border: '1px solid rgba(255,255,255,0.06)',
+                background: 'linear-gradient(145deg, color-mix(in srgb, var(--bg-card) 95%, transparent), color-mix(in srgb, var(--bg-surface) 98%, transparent))',
+                border: '1px solid var(--border-subtle)',
                 borderRadius: '16px 16px 4px 16px',
                 padding: '20px',
                 cursor: 'pointer',
@@ -142,12 +142,12 @@ export default function AdminPage() {
                 position: 'relative', overflow: 'hidden',
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = `${link.color}30`;
+                e.currentTarget.style.borderColor = `color-mix(in srgb, ${link.color} 19%, transparent)`;
                 e.currentTarget.style.transform = 'translateY(-4px)';
                 e.currentTarget.style.boxShadow = `0 16px 40px rgba(0,0,0,0.3)`;
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = 'rgba(255,255,255,0.06)';
+                e.currentTarget.style.borderColor = 'var(--border-subtle)';
                 e.currentTarget.style.transform = 'translateY(0)';
                 e.currentTarget.style.boxShadow = 'none';
               }}
@@ -157,21 +157,21 @@ export default function AdminPage() {
               }}>
                 <div style={{
                   width: 40, height: 40, borderRadius: 10,
-                  background: `${link.color}15`,
-                  border: `1px solid ${link.color}25`,
+                  background: `color-mix(in srgb, ${link.color} 8%, transparent)`,
+                  border: `1px solid color-mix(in srgb, ${link.color} 15%, transparent)`,
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   flexShrink: 0,
                 }}>
                   <i className={link.icon} style={{ color: link.color, fontSize: 16 }}></i>
                 </div>
-                <div style={{ fontSize: 14, fontWeight: 700, color: '#f0f0fa' }}>
+                <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-primary)' }}>
                   {link.label}
                 </div>
                 <i className="fas fa-arrow-right" style={{
-                  marginLeft: 'auto', color: '#5a5a78', fontSize: 12,
+                  marginLeft: 'auto', color: 'var(--text-muted)', fontSize: 12,
                 }}></i>
               </div>
-              <div style={{ fontSize: 12, color: '#5a5a78', lineHeight: 1.5 }}>
+              <div style={{ fontSize: 12, color: 'var(--text-muted)', lineHeight: 1.5 }}>
                 {link.desc}
               </div>
             </div>

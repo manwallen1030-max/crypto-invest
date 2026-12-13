@@ -19,11 +19,11 @@ const fieldBase = {
   padding: '13px 16px',
   borderRadius: 10,
   fontSize: 14,
-  color: '#f0f0fa',
-  background: 'rgba(10,10,15,0.6)',
+  color: 'var(--text-primary)',
+  background: 'color-mix(in srgb, var(--bg-primary) 60%, transparent)',
   borderWidth: 1,
   borderStyle: 'solid',
-  borderColor: 'rgba(255,255,255,0.1)',
+  borderColor: 'var(--border-strong)',
   outline: 'none',
   fontFamily: 'inherit',
   transition: 'border-color .2s ease, box-shadow .2s ease',
@@ -45,7 +45,7 @@ export default function ContactForm() {
     e.target.style.boxShadow = '0 0 0 3px rgba(201,168,76,0.08)';
   };
   const blur = (key) => (e) => {
-    e.target.style.borderColor = errors[key] ? 'rgba(239,68,68,0.6)' : 'rgba(255,255,255,0.1)';
+    e.target.style.borderColor = errors[key] ? 'rgba(239,68,68,0.6)' : 'var(--border-strong)';
     e.target.style.boxShadow = 'none';
   };
 
@@ -86,27 +86,27 @@ export default function ContactForm() {
     }
   };
 
-  const labelStyle = { display: 'block', fontSize: 12.5, fontWeight: 600, color: '#9898b8', marginBottom: 8 };
+  const labelStyle = { display: 'block', fontSize: 12.5, fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 8 };
   const errStyle = { fontSize: 12, color: '#ef4444', marginTop: 6 };
 
   if (status === 'sent') {
     return (
       <div style={{
         padding: '64px 32px', borderRadius: 22, textAlign: 'center',
-        background: 'linear-gradient(145deg, rgba(20,20,36,0.95), rgba(12,12,22,0.98))',
+        background: 'linear-gradient(145deg, color-mix(in srgb, var(--bg-card) 95%, transparent), color-mix(in srgb, var(--bg-surface) 98%, transparent))',
         border: '1px solid rgba(34,197,94,0.25)',
       }}>
         <div style={{ width: 64, height: 64, borderRadius: '50%', margin: '0 auto 20px', background: 'rgba(34,197,94,0.1)', border: '1px solid rgba(34,197,94,0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           <i className="fas fa-check" style={{ color: '#22c55e', fontSize: 24 }}></i>
         </div>
-        <h2 style={{ fontSize: 22, fontWeight: 700, color: '#f0f0fa', marginBottom: 10 }}>Message sent</h2>
-        <p style={{ fontSize: 14.5, color: '#8888a8', lineHeight: 1.7, maxWidth: 380, margin: '0 auto 24px' }}>
+        <h2 style={{ fontSize: 22, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 10 }}>Message sent</h2>
+        <p style={{ fontSize: 14.5, color: 'var(--text-secondary)', lineHeight: 1.7, maxWidth: 380, margin: '0 auto 24px' }}>
           Thanks for reaching out. We’ll reply to the email address you provided.
         </p>
         <button
           type="button"
           onClick={() => setStatus('idle')}
-          style={{ padding: '11px 24px', borderRadius: 10, fontSize: 13.5, fontWeight: 600, cursor: 'pointer', color: '#e4e4f0', background: 'transparent', border: '1px solid rgba(255,255,255,0.14)' }}
+          style={{ padding: '11px 24px', borderRadius: 10, fontSize: 13.5, fontWeight: 600, cursor: 'pointer', color: 'var(--text-primary)', background: 'transparent', border: '1px solid var(--border-strong)' }}
         >
           Send another message
         </button>
@@ -120,13 +120,13 @@ export default function ContactForm() {
       noValidate
       style={{
         padding: 32, borderRadius: 22, position: 'relative', overflow: 'hidden',
-        background: 'linear-gradient(145deg, rgba(20,20,36,0.95), rgba(12,12,22,0.98))',
+        background: 'linear-gradient(145deg, color-mix(in srgb, var(--bg-card) 95%, transparent), color-mix(in srgb, var(--bg-surface) 98%, transparent))',
         border: '1px solid rgba(201,168,76,0.15)',
       }}
     >
-      <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 2, background: 'linear-gradient(90deg, transparent, #c9a84c, transparent)' }} />
-      <h2 style={{ fontSize: 20, fontWeight: 700, color: '#f0f0fa', marginBottom: 6 }}>Send us a message</h2>
-      <p style={{ fontSize: 13.5, color: '#8888a8', marginBottom: 26 }}>All fields are required.</p>
+      <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 2, background: 'linear-gradient(90deg, transparent, var(--accent-primary), transparent)' }} />
+      <h2 style={{ fontSize: 20, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 6 }}>Send us a message</h2>
+      <p style={{ fontSize: 13.5, color: 'var(--text-secondary)', marginBottom: 26 }}>All fields are required.</p>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 18, marginBottom: 18 }}>
         <div>
@@ -144,7 +144,7 @@ export default function ContactForm() {
       <div style={{ marginBottom: 18 }}>
         <label htmlFor="cf-topic" style={labelStyle}>Topic</label>
         <select id="cf-topic" value={form.topic} onChange={set('topic')} onFocus={focus} onBlur={blur('topic')} style={{ ...fieldBase, appearance: 'none', cursor: 'pointer' }}>
-          {topics.map((t) => <option key={t} value={t} style={{ background: '#16162a' }}>{t}</option>)}
+          {topics.map((t) => <option key={t} value={t} style={{ background: 'var(--bg-elevated)' }}>{t}</option>)}
         </select>
       </div>
 
@@ -172,7 +172,7 @@ export default function ContactForm() {
         style={{
           width: '100%', padding: '14px 24px', borderRadius: 10, fontSize: 14.5, fontWeight: 700,
           cursor: status === 'sending' ? 'not-allowed' : 'pointer', border: 'none', color: '#0a0a0f',
-          background: 'linear-gradient(135deg, #c9a84c, #a8722a)', opacity: status === 'sending' ? 0.7 : 1,
+          background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))', opacity: status === 'sending' ? 0.7 : 1,
           display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10,
         }}
       >

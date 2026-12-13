@@ -9,7 +9,7 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const stats = [
   { icon: 'fas fa-sack-dollar',          value: 28.4,  decimals: 1, prefix: '$', suffix: 'M+', label: 'Total Invested',   color: '#818cf8' },
-  { icon: 'fas fa-users',                value: 12400, decimals: 0, prefix: '',  suffix: '+',  label: 'Active Investors', color: '#c9a84c' },
+  { icon: 'fas fa-users',                value: 12400, decimals: 0, prefix: '',  suffix: '+',  label: 'Active Investors', color: 'var(--accent-primary)' },
   { icon: 'fas fa-hand-holding-dollar',  value: 9.2,   decimals: 1, prefix: '$', suffix: 'M+', label: 'Total Paid Out',   color: '#22c55e' },
   { icon: 'fas fa-server',               value: 99.9,  decimals: 1, prefix: '',  suffix: '%',  label: 'Platform Uptime',  color: '#ef4444' },
 ];
@@ -23,7 +23,7 @@ const features = [
   },
   {
     icon: 'fas fa-bolt',
-    color: '#c9a84c',
+    color: 'var(--accent-primary)',
     title: 'Instant Withdrawals',
     description: 'Request a withdrawal and receive it in your wallet within hours — not days.',
   },
@@ -47,7 +47,7 @@ const features = [
   },
   {
     icon: 'fas fa-earth-americas',
-    color: '#c9a84c',
+    color: 'var(--accent-primary)',
     title: 'Global Access',
     description: 'Invest from anywhere in the world with support for all major cryptocurrencies.',
   },
@@ -156,7 +156,7 @@ export default function WhyUs() {
       ref={sectionRef}
       id="why-us"
       style={{
-        background: '#0a0a0f',
+        background: 'var(--bg-primary)',
         padding: '110px 0 120px',
         position: 'relative',
         overflow: 'hidden',
@@ -179,8 +179,8 @@ export default function WhyUs() {
         .whyus-feature-card { opacity: 0; }
 
         .whyus-stat-body {
-          background: linear-gradient(145deg, rgba(22,22,42,0.9) 0%, rgba(14,14,24,0.95) 100%);
-          border: 1px solid rgba(255,255,255,0.06);
+          background: linear-gradient(145deg, color-mix(in srgb, var(--bg-card) 90%, transparent) 0%, color-mix(in srgb, var(--bg-surface) 95%, transparent) 100%);
+          border: 1px solid var(--border-subtle);
           border-radius: 18px;
           padding: 28px 22px;
           position: relative;
@@ -192,8 +192,8 @@ export default function WhyUs() {
         }
 
         .whyus-feature-body {
-          background: linear-gradient(145deg, rgba(22,22,42,0.95) 0%, rgba(14,14,24,0.98) 100%);
-          border: 1px solid rgba(255,255,255,0.06);
+          background: linear-gradient(145deg, color-mix(in srgb, var(--bg-card) 95%, transparent) 0%, color-mix(in srgb, var(--bg-surface) 98%, transparent) 100%);
+          border: 1px solid var(--border-subtle);
           border-radius: 20px;
           padding: 32px 26px;
           position: relative;
@@ -247,7 +247,7 @@ export default function WhyUs() {
             border: '1px solid rgba(201,168,76,0.2)',
             fontSize: 11,
             fontWeight: 700,
-            color: '#c9a84c',
+            color: 'var(--accent-primary)',
             letterSpacing: '0.12em',
             textTransform: 'uppercase',
             marginBottom: 20,
@@ -260,13 +260,13 @@ export default function WhyUs() {
             fontSize: 'clamp(28px, 4vw, 46px)',
             fontWeight: 900,
             letterSpacing: '-0.02em',
-            color: '#f0f0fa',
+            color: 'var(--text-primary)',
             marginBottom: 14,
             lineHeight: 1.1,
           }}>
             Built On Trust &{' '}
             <span style={{
-              background: 'linear-gradient(135deg, #c9a84c, #e8c96a)',
+              background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-light))',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
               backgroundClip: 'text',
@@ -277,7 +277,7 @@ export default function WhyUs() {
 
           <p style={{
             fontSize: 16,
-            color: '#5a5a78',
+            color: 'var(--text-muted)',
             maxWidth: 480,
             margin: '0 auto',
             lineHeight: 1.7,
@@ -296,17 +296,17 @@ export default function WhyUs() {
             >
               <div
                 className="whyus-stat-body"
-                onMouseEnter={(e) => { e.currentTarget.style.borderColor = `${stat.color}40`; }}
-                onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'rgba(255,255,255,0.06)'; }}
+                onMouseEnter={(e) => { e.currentTarget.style.borderColor = `color-mix(in srgb, ${stat.color} 25%, transparent)`; }}
+                onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'var(--border-subtle)'; }}
               >
                 <div style={{
                   position: 'absolute', top: 0, left: 0, right: 0, height: 2,
-                  background: `linear-gradient(90deg, transparent, ${stat.color}80, transparent)`,
+                  background: `linear-gradient(90deg, transparent, color-mix(in srgb, ${stat.color} 50%, transparent), transparent)`,
                 }} />
                 <div style={{
                   width: 42, height: 42,
-                  background: `${stat.color}18`,
-                  border: `1px solid ${stat.color}40`,
+                  background: `color-mix(in srgb, ${stat.color} 9%, transparent)`,
+                  border: `1px solid color-mix(in srgb, ${stat.color} 25%, transparent)`,
                   clipPath: iconClip,
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   marginBottom: 16,
@@ -318,14 +318,14 @@ export default function WhyUs() {
                   style={{
                     fontSize: 'clamp(22px, 3vw, 30px)',
                     fontWeight: 800,
-                    color: '#f0f0fa',
+                    color: 'var(--text-primary)',
                     letterSpacing: '-0.02em',
                     marginBottom: 6,
                   }}
                 >
                   {stat.prefix}0{stat.suffix}
                 </div>
-                <div style={{ fontSize: 12.5, color: '#5a5a78', fontWeight: 500 }}>
+                <div style={{ fontSize: 12.5, color: 'var(--text-muted)', fontWeight: 500 }}>
                   {stat.label}
                 </div>
               </div>
@@ -344,15 +344,15 @@ export default function WhyUs() {
               <div
                 className="whyus-feature-body"
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.borderColor = `${feature.color}35`;
+                  e.currentTarget.style.borderColor = `color-mix(in srgb, ${feature.color} 21%, transparent)`;
                   e.currentTarget.style.boxShadow = `
                     0 24px 50px rgba(0,0,0,0.35),
-                    0 0 0 1px ${feature.color}15,
-                    inset 0 1px 0 ${feature.color}18
+                    0 0 0 1px color-mix(in srgb, ${feature.color} 8%, transparent),
+                    inset 0 1px 0 color-mix(in srgb, ${feature.color} 9%, transparent)
                   `;
                 }}
                 onMouseLeave={(e) => {
-                  e.currentTarget.style.borderColor = 'rgba(255,255,255,0.06)';
+                  e.currentTarget.style.borderColor = 'var(--border-subtle)';
                   e.currentTarget.style.boxShadow = 'none';
                 }}
               >
@@ -362,7 +362,7 @@ export default function WhyUs() {
                   bottom: -14, right: 6,
                   fontSize: 70,
                   fontWeight: 900,
-                  color: `${feature.color}06`,
+                  color: `color-mix(in srgb, ${feature.color} 2%, transparent)`,
                   lineHeight: 1,
                   pointerEvents: 'none',
                   userSelect: 'none',
@@ -374,10 +374,10 @@ export default function WhyUs() {
                   className="whyus-icon"
                   style={{
                     width: 52, height: 52,
-                    background: `linear-gradient(135deg, ${feature.color}cc, ${feature.color}44)`,
+                    background: `linear-gradient(135deg, color-mix(in srgb, ${feature.color} 80%, transparent), color-mix(in srgb, ${feature.color} 27%, transparent))`,
                     clipPath: iconClip,
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    boxShadow: `0 0 24px ${feature.color}40`,
+                    boxShadow: `0 0 24px color-mix(in srgb, ${feature.color} 25%, transparent)`,
                     marginBottom: 22,
                   }}
                 >
@@ -387,7 +387,7 @@ export default function WhyUs() {
                 <h3 style={{
                   fontSize: 17,
                   fontWeight: 800,
-                  color: '#f0f0fa',
+                  color: 'var(--text-primary)',
                   marginBottom: 10,
                   letterSpacing: '-0.01em',
                 }}>
@@ -396,7 +396,7 @@ export default function WhyUs() {
 
                 <p style={{
                   fontSize: 13.5,
-                  color: '#9898b8',
+                  color: 'var(--text-secondary)',
                   lineHeight: 1.75,
                 }}>
                   {feature.description}

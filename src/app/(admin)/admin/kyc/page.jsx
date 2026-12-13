@@ -58,13 +58,13 @@ function ReviewModal({ submission, onClose, onDone }) {
 
   return (
     <div style={{ position: 'fixed', inset: 0, zIndex: 200, background: 'rgba(0,0,0,0.75)', backdropFilter: 'blur(6px)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 24 }}>
-      <div style={{ background: '#16162a', border: '1px solid rgba(201,168,76,0.2)', borderRadius: 16, padding: '30px', width: '100%', maxWidth: 620, maxHeight: '90vh', overflowY: 'auto', position: 'relative' }}>
-        <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 2, borderRadius: '16px 16px 0 0', background: 'linear-gradient(90deg, transparent, #c9a84c, transparent)' }} />
+      <div style={{ background: 'var(--bg-elevated)', border: '1px solid rgba(201,168,76,0.2)', borderRadius: 16, padding: '30px', width: '100%', maxWidth: 620, maxHeight: '90vh', overflowY: 'auto', position: 'relative' }}>
+        <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 2, borderRadius: '16px 16px 0 0', background: 'linear-gradient(90deg, transparent, var(--accent-primary), transparent)' }} />
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 20 }}>
           <div style={{
             width: 44, height: 44, borderRadius: '50%', overflow: 'hidden', flexShrink: 0,
-            background: submission.user.avatarUrl ? 'transparent' : 'linear-gradient(135deg, #c9a84c, #a8722a)',
+            background: submission.user.avatarUrl ? 'transparent' : 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
             display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 15, fontWeight: 700, color: '#0a0a0f',
           }}>
             {submission.user.avatarUrl ? (
@@ -75,8 +75,8 @@ function ReviewModal({ submission, onClose, onDone }) {
             )}
           </div>
           <div>
-            <div style={{ fontSize: 16, fontWeight: 700, color: '#f0f0fa' }}>{submission.user.firstName} {submission.user.lastName}</div>
-            <div style={{ fontSize: 12, color: '#5a5a78' }}>{submission.user.email} · {DOC_LABELS[submission.docType] || submission.docType}</div>
+            <div style={{ fontSize: 16, fontWeight: 700, color: 'var(--text-primary)' }}>{submission.user.firstName} {submission.user.lastName}</div>
+            <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>{submission.user.email} · {DOC_LABELS[submission.docType] || submission.docType}</div>
           </div>
         </div>
 
@@ -84,12 +84,12 @@ function ReviewModal({ submission, onClose, onDone }) {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 12, marginBottom: 22 }}>
           {docs.map((d) => (
             <div key={d.label}>
-              <div style={{ fontSize: 11, color: '#9898b8', marginBottom: 6, fontWeight: 600 }}>{d.label}</div>
+              <div style={{ fontSize: 11, color: 'var(--text-secondary)', marginBottom: 6, fontWeight: 600 }}>{d.label}</div>
               {d.url.endsWith('.pdf') ? (
                 <a href={d.url} target="_blank" rel="noreferrer" style={{
                   display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
-                  height: 140, borderRadius: 10, background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)',
-                  color: '#c9a84c', textDecoration: 'none', fontSize: 12, gap: 8,
+                  height: 140, borderRadius: 10, background: 'var(--fill-1)', border: '1px solid var(--border-strong)',
+                  color: 'var(--accent-primary)', textDecoration: 'none', fontSize: 12, gap: 8,
                 }}>
                   <i className="fas fa-file-pdf" style={{ fontSize: 24 }}></i> View PDF
                 </a>
@@ -97,7 +97,7 @@ function ReviewModal({ submission, onClose, onDone }) {
                 <a href={d.url} target="_blank" rel="noreferrer">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={d.url} alt={d.label} style={{
-                    width: '100%', height: 140, objectFit: 'cover', borderRadius: 10, border: '1px solid rgba(255,255,255,0.08)',
+                    width: '100%', height: 140, objectFit: 'cover', borderRadius: 10, border: '1px solid var(--border-strong)',
                   }} />
                 </a>
               )}
@@ -107,7 +107,7 @@ function ReviewModal({ submission, onClose, onDone }) {
 
         {/* Note */}
         <div style={{ marginBottom: 18 }}>
-          <label style={{ fontSize: 12.5, fontWeight: 600, color: '#9898b8', display: 'block', marginBottom: 6 }}>
+          <label style={{ fontSize: 12.5, fontWeight: 600, color: 'var(--text-secondary)', display: 'block', marginBottom: 6 }}>
             Note (required for reject / resubmit — shown to the user)
           </label>
           <textarea
@@ -115,8 +115,8 @@ function ReviewModal({ submission, onClose, onDone }) {
             placeholder="e.g. Document photo is blurry, please retake in better lighting"
             style={{
               width: '100%', padding: '11px 14px', borderRadius: 9, resize: 'vertical',
-              background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)',
-              color: '#f0f0fa', fontSize: 13, outline: 'none', fontFamily: 'inherit',
+              background: 'var(--fill-2)', border: '1px solid var(--border-strong)',
+              color: 'var(--text-primary)', fontSize: 13, outline: 'none', fontFamily: 'inherit',
             }}
           />
         </div>
@@ -150,7 +150,7 @@ function ReviewModal({ submission, onClose, onDone }) {
 
         <button onClick={onClose} disabled={!!submitting} style={{
           width: '100%', marginTop: 10, padding: '10px', borderRadius: 9, fontSize: 13, fontWeight: 600,
-          background: 'transparent', color: '#5a5a78', border: '1px solid rgba(255,255,255,0.08)', cursor: 'pointer',
+          background: 'transparent', color: 'var(--text-muted)', border: '1px solid var(--border-strong)', cursor: 'pointer',
         }}>
           Close
         </button>
@@ -194,20 +194,20 @@ export default function AdminKycPage() {
   return (
     <div ref={pageRef}>
       <div style={{ marginBottom: 24 }}>
-        <h1 style={{ fontSize: 24, fontWeight: 800, color: '#f0f0fa', marginBottom: 4, letterSpacing: '-0.02em' }}>Identity Verification</h1>
-        <p style={{ fontSize: 13.5, color: '#5a5a78' }}>Review submitted documents and approve or reject KYC requests.</p>
+        <h1 style={{ fontSize: 24, fontWeight: 800, color: 'var(--text-primary)', marginBottom: 4, letterSpacing: '-0.02em' }}>Identity Verification</h1>
+        <p style={{ fontSize: 13.5, color: 'var(--text-muted)' }}>Review submitted documents and approve or reject KYC requests.</p>
       </div>
 
       <div style={{ display: 'flex', gap: 8, marginBottom: 20, overflowX: 'auto', paddingBottom: 4 }}>
         {['ALL', ...Object.keys(STATUS_META)].map((s) => {
-          const meta = s === 'ALL' ? { label: 'All', color: '#c9a84c' } : STATUS_META[s];
+          const meta = s === 'ALL' ? { label: 'All', color: 'var(--accent-primary)' } : STATUS_META[s];
           const active = status === s;
           return (
             <button key={s} onClick={() => setStatus(s)} style={{
               flexShrink: 0, padding: '8px 16px', borderRadius: 100, fontSize: 12.5, fontWeight: 600,
-              background: active ? `${meta.color}18` : 'rgba(255,255,255,0.03)',
-              border: `1px solid ${active ? `${meta.color}50` : 'rgba(255,255,255,0.08)'}`,
-              color: active ? meta.color : '#9898b8', cursor: 'pointer', whiteSpace: 'nowrap',
+              background: active ? `color-mix(in srgb, ${meta.color} 9%, transparent)` : 'var(--fill-1)',
+              border: `1px solid ${active ? `color-mix(in srgb, ${meta.color} 31%, transparent)` : 'var(--border-strong)'}`,
+              color: active ? meta.color : 'var(--text-secondary)', cursor: 'pointer', whiteSpace: 'nowrap',
             }}>
               {meta.label}
             </button>
@@ -217,28 +217,28 @@ export default function AdminKycPage() {
 
       {loading ? (
         <div style={{ display: 'flex', justifyContent: 'center', padding: '60px 0' }}>
-          <i className="fas fa-spinner fa-spin" style={{ color: '#c9a84c', fontSize: 20 }}></i>
+          <i className="fas fa-spinner fa-spin" style={{ color: 'var(--accent-primary)', fontSize: 20 }}></i>
         </div>
       ) : submissions.length === 0 ? (
-        <div style={{ textAlign: 'center', padding: '60px 20px', background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.06)', borderRadius: 16 }}>
-          <i className="fas fa-id-card" style={{ fontSize: 28, color: '#3a3a52', marginBottom: 12, display: 'block' }}></i>
-          <div style={{ fontSize: 14, color: '#5a5a78' }}>No submissions to review</div>
+        <div style={{ textAlign: 'center', padding: '60px 20px', background: 'var(--fill-1)', border: '1px solid var(--border-subtle)', borderRadius: 16 }}>
+          <i className="fas fa-id-card" style={{ fontSize: 28, color: 'var(--text-faint)', marginBottom: 12, display: 'block' }}></i>
+          <div style={{ fontSize: 14, color: 'var(--text-muted)' }}>No submissions to review</div>
         </div>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
           {submissions.map((s) => (
             <div key={s.id} className="kyc-row" onClick={() => setActiveSubmission(s)} style={{
-              background: 'linear-gradient(145deg, rgba(20,20,36,0.95), rgba(12,12,22,0.98))',
-              border: '1px solid rgba(255,255,255,0.06)', borderRadius: 14, padding: '16px 20px',
+              background: 'linear-gradient(145deg, color-mix(in srgb, var(--bg-card) 95%, transparent), color-mix(in srgb, var(--bg-surface) 98%, transparent))',
+              border: '1px solid var(--border-subtle)', borderRadius: 14, padding: '16px 20px',
               display: 'flex', alignItems: 'center', gap: 14, cursor: 'pointer', opacity: 0,
               transition: 'border-color 0.2s ease',
             }}
             onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'rgba(201,168,76,0.3)'; }}
-            onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'rgba(255,255,255,0.06)'; }}
+            onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'var(--border-subtle)'; }}
             >
               <div style={{
                 width: 40, height: 40, borderRadius: '50%', flexShrink: 0, overflow: 'hidden',
-                background: s.user.avatarUrl ? 'transparent' : 'linear-gradient(135deg, #c9a84c, #a8722a)',
+                background: s.user.avatarUrl ? 'transparent' : 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
                 display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13, fontWeight: 700, color: '#0a0a0f',
               }}>
                 {s.user.avatarUrl ? (
@@ -249,19 +249,19 @@ export default function AdminKycPage() {
                 )}
               </div>
               <div style={{ flex: 1, minWidth: 0 }}>
-                <div style={{ fontSize: 14, fontWeight: 600, color: '#f0f0fa' }}>{s.user.firstName} {s.user.lastName}</div>
-                <div style={{ fontSize: 12, color: '#5a5a78', marginTop: 2 }}>
+                <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--text-primary)' }}>{s.user.firstName} {s.user.lastName}</div>
+                <div style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 2 }}>
                   {DOC_LABELS[s.docType] || s.docType} · {s.user.country || 'Unknown'} · Submitted {new Date(s.createdAt).toLocaleDateString()}
                 </div>
               </div>
               <span style={{
                 fontSize: 11, fontWeight: 700, color: STATUS_META[s.status].color,
-                background: `${STATUS_META[s.status].color}18`, border: `1px solid ${STATUS_META[s.status].color}35`,
+                background: `color-mix(in srgb, ${STATUS_META[s.status].color} 9%, transparent)`, border: `1px solid color-mix(in srgb, ${STATUS_META[s.status].color} 21%, transparent)`,
                 padding: '3px 10px', borderRadius: 100, whiteSpace: 'nowrap',
               }}>
                 {STATUS_META[s.status].label}
               </span>
-              <i className="fas fa-chevron-right" style={{ fontSize: 11, color: '#5a5a78' }}></i>
+              <i className="fas fa-chevron-right" style={{ fontSize: 11, color: 'var(--text-muted)' }}></i>
             </div>
           ))}
         </div>

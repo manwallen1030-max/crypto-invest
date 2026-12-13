@@ -24,8 +24,8 @@ function ChartSkeleton() {
     <div
       aria-hidden="true"
       style={{
-        minHeight: 640, borderRadius: 18, background: '#13131f',
-        border: '1px solid rgba(255,255,255,0.06)', padding: 18,
+        minHeight: 640, borderRadius: 18, background: 'var(--bg-card)',
+        border: '1px solid var(--border-subtle)', padding: 18,
       }}
     >
       <div className="skeleton" style={{ height: 34, width: '60%', marginBottom: 22 }} />
@@ -83,24 +83,24 @@ export default function LiveMarketSection() {
     <section
       ref={sectionRef}
       id="live-market"
-      style={{ background: '#0a0a0f', padding: '30px 24px 90px', position: 'relative' }}
+      style={{ background: 'var(--bg-primary)', padding: '30px 24px 90px', position: 'relative' }}
     >
       <div style={{ maxWidth: 1100, margin: '0 auto' }}>
         <div className="lm-head" style={{ textAlign: 'center', marginBottom: 38 }}>
           <span style={{
             display: 'inline-flex', alignItems: 'center', gap: 8, padding: '6px 14px', borderRadius: 100,
             background: 'rgba(201,168,76,0.08)', border: '1px solid rgba(201,168,76,0.2)',
-            color: '#c9a84c', fontSize: 11.5, fontWeight: 700, letterSpacing: '0.12em',
+            color: 'var(--accent-primary)', fontSize: 11.5, fontWeight: 700, letterSpacing: '0.12em',
           }}>
             <Radio size={13} /> LIVE MARKETS
           </span>
           <h2 style={{
             margin: '16px 0 10px', fontSize: 'clamp(26px, 4.2vw, 40px)', fontWeight: 800,
-            letterSpacing: '-0.02em', color: '#f0f0fa',
+            letterSpacing: '-0.02em', color: 'var(--text-primary)',
           }}>
             Watch the market move in real time
           </h2>
-          <p style={{ margin: '0 auto', maxWidth: 560, fontSize: 15, lineHeight: 1.6, color: '#9898b8' }}>
+          <p style={{ margin: '0 auto', maxWidth: 560, fontSize: 15, lineHeight: 1.6, color: 'var(--text-secondary)' }}>
             Live prices and charts for the top cryptocurrencies. Pick a coin, change the time range,
             and see exactly what the market is doing right now.
           </p>
